@@ -5,6 +5,7 @@ import 'package:sasacation/core/app_locale.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/repo/ai_repository.dart';
 import 'package:sasacation/data/repo/auth_repository.dart';
+import 'package:sasacation/data/repo/booking_repository.dart';
 import 'package:sasacation/data/repo/checkout_repository.dart';
 import 'package:sasacation/data/repo/explore_repository.dart';
 import 'package:sasacation/data/repo/hotel_repository.dart';

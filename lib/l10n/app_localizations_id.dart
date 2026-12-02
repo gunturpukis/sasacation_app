@@ -1689,4 +1689,215 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fun_interestIslands => 'Pulau';
+
+  @override
+  String get pkg_title => 'Paket Travel';
+
+  @override
+  String get pkg_bannerSubtitle =>
+      'Jelajahi paket perjalanan dari operator lokal';
+
+  @override
+  String get pkg_myBookingsTooltip => 'Paket Saya';
+
+  @override
+  String get pkg_searchHint => 'Cari paket atau destinasi';
+
+  @override
+  String get pkg_emptyTitle => 'Belum ada paket';
+
+  @override
+  String get pkg_emptySubtitle => 'Coba kata kunci atau destinasi lain.';
+
+  @override
+  String pkg_durationDays(int days) {
+    return '$days hari';
+  }
+
+  @override
+  String get pkg_fromPrice => 'Mulai dari';
+
+  @override
+  String get pkg_perPerson => '/ orang';
+
+  @override
+  String get pkg_loginToBook => 'Masuk untuk memesan';
+
+  @override
+  String get pkg_loginToBookMessage =>
+      'Kamu perlu masuk untuk membuat booking paket.';
+
+  @override
+  String get pkg_notFound => 'Paket tidak ditemukan.';
+
+  @override
+  String get pkg_overview => 'Ringkasan';
+
+  @override
+  String get pkg_inclusions => 'Termasuk';
+
+  @override
+  String get pkg_exclusions => 'Tidak termasuk';
+
+  @override
+  String get pkg_itinerary => 'Itinerary';
+
+  @override
+  String pkg_day(int n) {
+    return 'Hari $n';
+  }
+
+  @override
+  String get pkg_departures => 'Jadwal Keberangkatan';
+
+  @override
+  String get pkg_noDepartures => 'Belum ada jadwal keberangkatan.';
+
+  @override
+  String pkg_seatsLeft(int count) {
+    return '$count kursi tersisa';
+  }
+
+  @override
+  String get pkg_soldOut => 'Penuh';
+
+  @override
+  String get pkg_bookNow => 'Pesan Sekarang';
+
+  @override
+  String get pkg_bookingTitle => 'Pesan Paket';
+
+  @override
+  String get pkg_pricePerPerson => 'Harga per peserta';
+
+  @override
+  String get pkg_participants => 'Peserta';
+
+  @override
+  String get pkg_addParticipant => 'Tambah peserta';
+
+  @override
+  String get pkg_totalAtServer =>
+      'Total akhir dihitung oleh server saat booking dibuat.';
+
+  @override
+  String get pkg_submitBooking => 'Buat Booking';
+
+  @override
+  String get pkg_bookingCreated => 'Booking berhasil dibuat.';
+
+  @override
+  String pkg_bookingCodeValue(String code) {
+    return 'Kode booking: $code';
+  }
+
+  @override
+  String get pkg_bookingFailed => 'Gagal membuat booking.';
+
+  @override
+  String pkg_participantNumber(int n) {
+    return 'Peserta $n';
+  }
+
+  @override
+  String get pkg_fullName => 'Nama lengkap';
+
+  @override
+  String get pkg_fullNameRequired => 'Nama lengkap wajib diisi.';
+
+  @override
+  String get pkg_emailOptional => 'Email (opsional)';
+
+  @override
+  String get pkg_phoneOptional => 'Telepon (opsional)';
+
+  @override
+  String get pkg_myTitle => 'Paket Saya';
+
+  @override
+  String get pkg_cancelTitle => 'Batalkan booking?';
+
+  @override
+  String get pkg_cancelConfirm => 'Kursi akan dilepas kembali.';
+
+  @override
+  String get pkg_cancelAction => 'Batalkan';
+
+  @override
+  String get pkg_cancelSuccess => 'Booking dibatalkan.';
+
+  @override
+  String get pkg_cancelFailed => 'Gagal membatalkan booking.';
+
+  @override
+  String get pkg_noBookings => 'Belum ada booking paket.';
+
+  @override
+  String get pkg_statusPending => 'Menunggu';
+
+  @override
+  String get pkg_statusConfirmed => 'Terkonfirmasi';
+
+  @override
+  String get pkg_statusCancelled => 'Dibatalkan';
+
+  @override
+  String get pkg_statusExpired => 'Kedaluwarsa';
+
+  @override
+  String get pkg_statusCompleted => 'Selesai';
+
+  @override
+  String pkg_participantCount(int count) {
+    return '$count peserta';
+  }
+
+  @override
+  String get pkg_participantsTitle => 'Daftar Peserta';
+
+  @override
+  String get pkg_historyTitle => 'Riwayat Status';
+
+  @override
+  String get pkg_paymentNotAvailable =>
+      'Pembayaran paket belum tersedia pada versi ini.';
+
+  @override
+  String get pkg_payNow => 'Bayar Sekarang';
+
+  @override
+  String get pkg_payLaunchFailed => 'Tidak bisa membuka halaman pembayaran.';
+
+  @override
+  String get pkg_payAfterLaunch =>
+      'Selesaikan pembayaran di browser. Status akan diperbarui otomatis setelah pembayaran terkonfirmasi.';
+
+  @override
+  String get pkg_paymentStatus => 'Status pembayaran';
+
+  @override
+  String get pkg_payStatusPaid => 'Lunas';
+
+  @override
+  String get pkg_payStatusFailed => 'Gagal';
+
+  @override
+  String get pkg_payStatusRefunded => 'Dikembalikan';
+
+  @override
+  String get pkg_payFailed => 'Gagal membuat pembayaran.';
+
+  @override
+  String pkg_expiresAt(String time) {
+    return 'Berlaku hingga $time';
+  }
+
+  @override
+  String get pkg_subtotal => 'Subtotal';
+
+  @override
+  String get pkg_discount => 'Diskon';
+
+  @override
+  String get pkg_tax => 'Pajak';
 }

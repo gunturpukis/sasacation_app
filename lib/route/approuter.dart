@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sasacation/core/session_store.dart';
 import 'package:sasacation/data/model/ai_model.dart';
 import 'package:sasacation/data/model/checkout_model.dart';
 import 'package:sasacation/data/model/explore_model.dart';
 import 'package:sasacation/data/model/hotel_model.dart';
+import 'package:sasacation/data/model/package_model.dart';
 import 'package:sasacation/ui/ai/agent_trip_plan_result_screen.dart';
 import 'package:sasacation/ui/ai/ai_chat_screen.dart';
 import 'package:sasacation/ui/ai/compare_screen.dart';
@@ -21,6 +23,11 @@ import 'package:sasacation/ui/login/login_page.dart';
 import 'package:sasacation/ui/main_navigation_page.dart';
 import 'package:sasacation/ui/hotels/detail_hotels_page.dart';
 import 'package:sasacation/ui/payment/payment_history_screen.dart';
+import 'package:sasacation/ui/packages/package_booking_detail_screen.dart';
+import 'package:sasacation/ui/packages/package_booking_screen.dart';
+import 'package:sasacation/ui/packages/package_bookings_screen.dart';
+import 'package:sasacation/ui/packages/package_detail_screen.dart';
+import 'package:sasacation/ui/packages/package_list_screen.dart';
 import 'package:sasacation/ui/search/search_results_page.dart';
 import 'package:sasacation/ui/sustainibility/sustainibility_screen.dart';
 import 'package:sasacation/viewmodel/search/hotel_search_cubit.dart';
@@ -68,6 +75,12 @@ class AppRouter {
   static const String tripPlanResult = '/ai/trip-plan-result';
   // Explore
   static const String destinationDetail = '/destination-detail';
+  // Paket travel (operator)
+  static const String packages = '/packages';
+  static const String packageDetail = '/packages/:id';
+  static const String packageBook = '/packages/:id/book';
+  static const String packageBookings = '/package-bookings';
+  static const String packageBookingDetail = '/package-bookings/:id';
   // Trip Management
   static const String tripManagement = '/trip-management';
   static const String tripDetail = '/trip-detail/:id';
@@ -87,6 +100,12 @@ class AppRouter {
       pollDetail.replaceFirst(':id', id);
   static String groupDetailPath(String id) =>
       groupDetail.replaceFirst(':id', id);
+  static String packageDetailPath(String id) =>
+      packageDetail.replaceFirst(':id', id);
+  static String packageBookPath(String id) =>
+      packageBook.replaceFirst(':id', id);
+  static String packageBookingDetailPath(String id) =>
+      packageBookingDetail.replaceFirst(':id', id);
 
   /// Rute yang boleh diakses tanpa login (guest browsing), meniru pola OTA:
   /// pengguna bisa melihat-lihat hotel bebas, login baru wajib saat mau
@@ -106,6 +125,7 @@ class AppRouter {
     home,
     searchResults,
     wishlist,
+    packages,
   };
 }
 
@@ -149,6 +169,47 @@ class Routes {
           }
           return DestinationDetailScreen(item: item);
         },
+      ),
+
+      // ─── Paket travel (operator) ──────────────────────────────────────────
+      // Discovery publik (guest boleh lihat). Booking & "Paket Saya" butuh
+      // akun — tidak masuk guestAccessible, jadi guard redirect ke login.
+      GoRoute(
+        path: AppRouter.packages,
+        builder: (_, _) => const PackageListScreen(),
+      ),
+      GoRoute(
+        path: AppRouter.packageDetail,
+        builder: (_, state) =>
+            PackageDetailScreen(packageId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRouter.packageBook,
+        builder: (_, state) {
+          final data = state.extra as Map<String, dynamic>?;
+          if (data == null ||
+              data['package'] is! TravelPackage ||
+              data['departure'] is! Departure) {
+            return const _MissingExtraScreen(
+              message:
+                  'Data paket tidak lengkap. Silakan pilih ulang keberangkatan.',
+            );
+          }
+          return PackageBookingScreen(
+            package: data['package'] as TravelPackage,
+            departure: data['departure'] as Departure,
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRouter.packageBookings,
+        builder: (_, _) => const PackageBookingsScreen(),
+      ),
+      GoRoute(
+        path: AppRouter.packageBookingDetail,
+        builder: (_, state) => PackageBookingDetailScreen(
+          bookingId: state.pathParameters['id']!,
+        ),
       ),
       GoRoute(
         path: AppRouter.tripPlanResult,
@@ -321,8 +382,12 @@ class Routes {
  
       // hotel-detail dipetakan dengan path parameter (/hotel-detail/:id), jadi
       // dicek lewat prefix, bukan exact-match seperti rute statis lainnya.
+      // Paket travel: detail boleh dijelajah guest, tetapi `/book` butuh akun.
+      final isPackageDiscovery = loc.startsWith('/packages/') &&
+          !loc.endsWith('/book');
       final isGuestAccessible = AppRouter.guestAccessible.contains(loc) ||
-          loc.startsWith('/hotel-detail/');
+          loc.startsWith('/hotel-detail/') ||
+          isPackageDiscovery;
  
       if (!hasSeenOnboarding && loc != AppRouter.onboarding && loc != AppRouter.splash) {
         return AppRouter.onboarding;
@@ -339,10 +404,7 @@ class Routes {
     },
   );
  
-  static Future<bool> _checkAuthStatus() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool('is_logged_in') ?? false;
-  }
+  static Future<bool> _checkAuthStatus() => SessionStore.isLoggedIn();
  
   static Future<bool> _checkOnboardingStatus() async {
     final prefs = await SharedPreferences.getInstance();

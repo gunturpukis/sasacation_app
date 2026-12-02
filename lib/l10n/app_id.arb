@@ -963,5 +963,118 @@
   "fun_interestCulinary": "Kuliner",
   "fun_interestAdventure": "Petualangan",
   "fun_interestCulture": "Budaya",
-  "fun_interestIslands": "Pulau"
+  "fun_interestIslands": "Pulau",
+  "pkg_title": "Paket Travel",
+  "pkg_bannerSubtitle": "Jelajahi paket perjalanan dari operator lokal",
+  "pkg_myBookingsTooltip": "Paket Saya",
+  "pkg_searchHint": "Cari paket atau destinasi",
+  "pkg_emptyTitle": "Belum ada paket",
+  "pkg_emptySubtitle": "Coba kata kunci atau destinasi lain.",
+  "pkg_durationDays": "{days} hari",
+  "@pkg_durationDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pkg_fromPrice": "Mulai dari",
+  "pkg_perPerson": "/ orang",
+  "pkg_loginToBook": "Masuk untuk memesan",
+  "pkg_loginToBookMessage": "Kamu perlu masuk untuk membuat booking paket.",
+  "pkg_notFound": "Paket tidak ditemukan.",
+  "pkg_overview": "Ringkasan",
+  "pkg_inclusions": "Termasuk",
+  "pkg_exclusions": "Tidak termasuk",
+  "pkg_itinerary": "Itinerary",
+  "pkg_day": "Hari {n}",
+  "@pkg_day": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pkg_departures": "Jadwal Keberangkatan",
+  "pkg_noDepartures": "Belum ada jadwal keberangkatan.",
+  "pkg_seatsLeft": "{count} kursi tersisa",
+  "@pkg_seatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pkg_soldOut": "Penuh",
+  "pkg_bookNow": "Pesan Sekarang",
+  "pkg_bookingTitle": "Pesan Paket",
+  "pkg_pricePerPerson": "Harga per peserta",
+  "pkg_participants": "Peserta",
+  "pkg_addParticipant": "Tambah peserta",
+  "pkg_totalAtServer": "Total akhir dihitung oleh server saat booking dibuat.",
+  "pkg_submitBooking": "Buat Booking",
+  "pkg_bookingCreated": "Booking berhasil dibuat.",
+  "pkg_bookingCodeValue": "Kode booking: {code}",
+  "@pkg_bookingCodeValue": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "pkg_bookingFailed": "Gagal membuat booking.",
+  "pkg_participantNumber": "Peserta {n}",
+  "@pkg_participantNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pkg_fullName": "Nama lengkap",
+  "pkg_fullNameRequired": "Nama lengkap wajib diisi.",
+  "pkg_emailOptional": "Email (opsional)",
+  "pkg_phoneOptional": "Telepon (opsional)",
+  "pkg_myTitle": "Paket Saya",
+  "pkg_cancelTitle": "Batalkan booking?",
+  "pkg_cancelConfirm": "Kursi akan dilepas kembali.",
+  "pkg_cancelAction": "Batalkan",
+  "pkg_cancelSuccess": "Booking dibatalkan.",
+  "pkg_cancelFailed": "Gagal membatalkan booking.",
+  "pkg_noBookings": "Belum ada booking paket.",
+  "pkg_statusPending": "Menunggu",
+  "pkg_statusConfirmed": "Terkonfirmasi",
+  "pkg_statusCancelled": "Dibatalkan",
+  "pkg_statusExpired": "Kedaluwarsa",
+  "pkg_statusCompleted": "Selesai",
+  "pkg_participantCount": "{count} peserta",
+  "@pkg_participantCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pkg_participantsTitle": "Daftar Peserta",
+  "pkg_historyTitle": "Riwayat Status",
+  "pkg_paymentNotAvailable": "Pembayaran paket belum tersedia pada versi ini.",
+  "pkg_payNow": "Bayar Sekarang",
+  "pkg_payLaunchFailed": "Tidak bisa membuka halaman pembayaran.",
+  "pkg_payAfterLaunch": "Selesaikan pembayaran di browser. Status akan diperbarui otomatis setelah pembayaran terkonfirmasi.",
+  "pkg_paymentStatus": "Status pembayaran",
+  "pkg_payStatusPaid": "Lunas",
+  "pkg_payStatusFailed": "Gagal",
+  "pkg_payStatusRefunded": "Dikembalikan",
+  "pkg_payFailed": "Gagal membuat pembayaran.",
+  "pkg_expiresAt": "Berlaku hingga {time}",
+  "@pkg_expiresAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pkg_subtotal": "Subtotal",
+  "pkg_discount": "Diskon",
+  "pkg_tax": "Pajak"
 }

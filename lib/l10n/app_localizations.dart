@@ -3139,6 +3139,390 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Pulau'**
   String get fun_interestIslands;
+
+  /// No description provided for @pkg_title.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket Travel'**
+  String get pkg_title;
+
+  /// No description provided for @pkg_bannerSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelajahi paket perjalanan dari operator lokal'**
+  String get pkg_bannerSubtitle;
+
+  /// No description provided for @pkg_myBookingsTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket Saya'**
+  String get pkg_myBookingsTooltip;
+
+  /// No description provided for @pkg_searchHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Cari paket atau destinasi'**
+  String get pkg_searchHint;
+
+  /// No description provided for @pkg_emptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada paket'**
+  String get pkg_emptyTitle;
+
+  /// No description provided for @pkg_emptySubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba kata kunci atau destinasi lain.'**
+  String get pkg_emptySubtitle;
+
+  /// No description provided for @pkg_durationDays.
+  ///
+  /// In id, this message translates to:
+  /// **'{days} hari'**
+  String pkg_durationDays(int days);
+
+  /// No description provided for @pkg_fromPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai dari'**
+  String get pkg_fromPrice;
+
+  /// No description provided for @pkg_perPerson.
+  ///
+  /// In id, this message translates to:
+  /// **'/ orang'**
+  String get pkg_perPerson;
+
+  /// No description provided for @pkg_loginToBook.
+  ///
+  /// In id, this message translates to:
+  /// **'Masuk untuk memesan'**
+  String get pkg_loginToBook;
+
+  /// No description provided for @pkg_loginToBookMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Kamu perlu masuk untuk membuat booking paket.'**
+  String get pkg_loginToBookMessage;
+
+  /// No description provided for @pkg_notFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket tidak ditemukan.'**
+  String get pkg_notFound;
+
+  /// No description provided for @pkg_overview.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan'**
+  String get pkg_overview;
+
+  /// No description provided for @pkg_inclusions.
+  ///
+  /// In id, this message translates to:
+  /// **'Termasuk'**
+  String get pkg_inclusions;
+
+  /// No description provided for @pkg_exclusions.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak termasuk'**
+  String get pkg_exclusions;
+
+  /// No description provided for @pkg_itinerary.
+  ///
+  /// In id, this message translates to:
+  /// **'Itinerary'**
+  String get pkg_itinerary;
+
+  /// No description provided for @pkg_day.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {n}'**
+  String pkg_day(int n);
+
+  /// No description provided for @pkg_departures.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadwal Keberangkatan'**
+  String get pkg_departures;
+
+  /// No description provided for @pkg_noDepartures.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada jadwal keberangkatan.'**
+  String get pkg_noDepartures;
+
+  /// No description provided for @pkg_seatsLeft.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} kursi tersisa'**
+  String pkg_seatsLeft(int count);
+
+  /// No description provided for @pkg_soldOut.
+  ///
+  /// In id, this message translates to:
+  /// **'Penuh'**
+  String get pkg_soldOut;
+
+  /// No description provided for @pkg_bookNow.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesan Sekarang'**
+  String get pkg_bookNow;
+
+  /// No description provided for @pkg_bookingTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesan Paket'**
+  String get pkg_bookingTitle;
+
+  /// No description provided for @pkg_pricePerPerson.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga per peserta'**
+  String get pkg_pricePerPerson;
+
+  /// No description provided for @pkg_participants.
+  ///
+  /// In id, this message translates to:
+  /// **'Peserta'**
+  String get pkg_participants;
+
+  /// No description provided for @pkg_addParticipant.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah peserta'**
+  String get pkg_addParticipant;
+
+  /// No description provided for @pkg_totalAtServer.
+  ///
+  /// In id, this message translates to:
+  /// **'Total akhir dihitung oleh server saat booking dibuat.'**
+  String get pkg_totalAtServer;
+
+  /// No description provided for @pkg_submitBooking.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat Booking'**
+  String get pkg_submitBooking;
+
+  /// No description provided for @pkg_bookingCreated.
+  ///
+  /// In id, this message translates to:
+  /// **'Booking berhasil dibuat.'**
+  String get pkg_bookingCreated;
+
+  /// No description provided for @pkg_bookingCodeValue.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode booking: {code}'**
+  String pkg_bookingCodeValue(String code);
+
+  /// No description provided for @pkg_bookingFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal membuat booking.'**
+  String get pkg_bookingFailed;
+
+  /// No description provided for @pkg_participantNumber.
+  ///
+  /// In id, this message translates to:
+  /// **'Peserta {n}'**
+  String pkg_participantNumber(int n);
+
+  /// No description provided for @pkg_fullName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama lengkap'**
+  String get pkg_fullName;
+
+  /// No description provided for @pkg_fullNameRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama lengkap wajib diisi.'**
+  String get pkg_fullNameRequired;
+
+  /// No description provided for @pkg_emailOptional.
+  ///
+  /// In id, this message translates to:
+  /// **'Email (opsional)'**
+  String get pkg_emailOptional;
+
+  /// No description provided for @pkg_phoneOptional.
+  ///
+  /// In id, this message translates to:
+  /// **'Telepon (opsional)'**
+  String get pkg_phoneOptional;
+
+  /// No description provided for @pkg_myTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket Saya'**
+  String get pkg_myTitle;
+
+  /// No description provided for @pkg_cancelTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan booking?'**
+  String get pkg_cancelTitle;
+
+  /// No description provided for @pkg_cancelConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Kursi akan dilepas kembali.'**
+  String get pkg_cancelConfirm;
+
+  /// No description provided for @pkg_cancelAction.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan'**
+  String get pkg_cancelAction;
+
+  /// No description provided for @pkg_cancelSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Booking dibatalkan.'**
+  String get pkg_cancelSuccess;
+
+  /// No description provided for @pkg_cancelFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal membatalkan booking.'**
+  String get pkg_cancelFailed;
+
+  /// No description provided for @pkg_noBookings.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada booking paket.'**
+  String get pkg_noBookings;
+
+  /// No description provided for @pkg_statusPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu'**
+  String get pkg_statusPending;
+
+  /// No description provided for @pkg_statusConfirmed.
+  ///
+  /// In id, this message translates to:
+  /// **'Terkonfirmasi'**
+  String get pkg_statusConfirmed;
+
+  /// No description provided for @pkg_statusCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get pkg_statusCancelled;
+
+  /// No description provided for @pkg_statusExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Kedaluwarsa'**
+  String get pkg_statusExpired;
+
+  /// No description provided for @pkg_statusCompleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai'**
+  String get pkg_statusCompleted;
+
+  /// No description provided for @pkg_participantCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} peserta'**
+  String pkg_participantCount(int count);
+
+  /// No description provided for @pkg_participantsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftar Peserta'**
+  String get pkg_participantsTitle;
+
+  /// No description provided for @pkg_historyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat Status'**
+  String get pkg_historyTitle;
+
+  /// No description provided for @pkg_paymentNotAvailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayaran paket belum tersedia pada versi ini.'**
+  String get pkg_paymentNotAvailable;
+
+  /// No description provided for @pkg_payNow.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar Sekarang'**
+  String get pkg_payNow;
+
+  /// No description provided for @pkg_payLaunchFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak bisa membuka halaman pembayaran.'**
+  String get pkg_payLaunchFailed;
+
+  /// No description provided for @pkg_payAfterLaunch.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesaikan pembayaran di browser. Status akan diperbarui otomatis setelah pembayaran terkonfirmasi.'**
+  String get pkg_payAfterLaunch;
+
+  /// No description provided for @pkg_paymentStatus.
+  ///
+  /// In id, this message translates to:
+  /// **'Status pembayaran'**
+  String get pkg_paymentStatus;
+
+  /// No description provided for @pkg_payStatusPaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Lunas'**
+  String get pkg_payStatusPaid;
+
+  /// No description provided for @pkg_payStatusFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal'**
+  String get pkg_payStatusFailed;
+
+  /// No description provided for @pkg_payStatusRefunded.
+  ///
+  /// In id, this message translates to:
+  /// **'Dikembalikan'**
+  String get pkg_payStatusRefunded;
+
+  /// No description provided for @pkg_payFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal membuat pembayaran.'**
+  String get pkg_payFailed;
+
+  /// No description provided for @pkg_expiresAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku hingga {time}'**
+  String pkg_expiresAt(String time);
+
+  /// No description provided for @pkg_subtotal.
+  ///
+  /// In id, this message translates to:
+  /// **'Subtotal'**
+  String get pkg_subtotal;
+
+  /// No description provided for @pkg_discount.
+  ///
+  /// In id, this message translates to:
+  /// **'Diskon'**
+  String get pkg_discount;
+
+  /// No description provided for @pkg_tax.
+  ///
+  /// In id, this message translates to:
+  /// **'Pajak'**
+  String get pkg_tax;
 }
 
 class _AppLocalizationsDelegate

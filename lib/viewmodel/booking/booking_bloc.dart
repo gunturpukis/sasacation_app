@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sasacation/data/model/explore_model.dart';
-import 'package:sasacation/data/repo/explore_repository.dart';
+import 'package:sasacation/data/repo/booking_repository.dart';
 
 part 'booking_event.dart';
 part 'booking_state.dart';

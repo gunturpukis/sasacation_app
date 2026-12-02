@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sasacation/core/session_store.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../api/api_client.dart';
 import '../model/user_model.dart';
@@ -141,22 +141,13 @@ class AuthRepository {
   Future<void> logout() async {
     await _googleSignIn.signOut().catchError((_) => null);
     await _firebaseAuth.signOut().catchError((_) => null);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('auth_token');
-    await prefs.remove('user_id');
-    await prefs.setBool('is_logged_in', false);
+    await SessionStore.clear();
   }
 
-  Future<bool> isLoggedIn() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool('is_logged_in') ?? false;
-  }
+  Future<bool> isLoggedIn() => SessionStore.isLoggedIn();
 
   Future<void> _saveSession(String token, Map<String, dynamic> user) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('auth_token', token);
-    await prefs.setString('user_id', user['id']);
-    await prefs.setBool('is_logged_in', true);
+    await SessionStore.saveSession(token: token, userId: '${user['id']}');
   }
 
   String _msg(DioException e) => e.response?.data?['message'] ?? 'Terjadi kesalahan jaringan';

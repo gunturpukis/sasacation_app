@@ -1689,4 +1689,214 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fun_interestIslands => 'Islands';
+
+  @override
+  String get pkg_title => 'Travel Packages';
+
+  @override
+  String get pkg_bannerSubtitle => 'Explore trips from local operators';
+
+  @override
+  String get pkg_myBookingsTooltip => 'My Packages';
+
+  @override
+  String get pkg_searchHint => 'Search packages or destinations';
+
+  @override
+  String get pkg_emptyTitle => 'No packages yet';
+
+  @override
+  String get pkg_emptySubtitle => 'Try another keyword or destination.';
+
+  @override
+  String pkg_durationDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get pkg_fromPrice => 'From';
+
+  @override
+  String get pkg_perPerson => '/ person';
+
+  @override
+  String get pkg_loginToBook => 'Sign in to book';
+
+  @override
+  String get pkg_loginToBookMessage =>
+      'You need to sign in to create a package booking.';
+
+  @override
+  String get pkg_notFound => 'Package not found.';
+
+  @override
+  String get pkg_overview => 'Overview';
+
+  @override
+  String get pkg_inclusions => 'Included';
+
+  @override
+  String get pkg_exclusions => 'Not included';
+
+  @override
+  String get pkg_itinerary => 'Itinerary';
+
+  @override
+  String pkg_day(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String get pkg_departures => 'Departures';
+
+  @override
+  String get pkg_noDepartures => 'No departures available yet.';
+
+  @override
+  String pkg_seatsLeft(int count) {
+    return '$count seats left';
+  }
+
+  @override
+  String get pkg_soldOut => 'Sold out';
+
+  @override
+  String get pkg_bookNow => 'Book Now';
+
+  @override
+  String get pkg_bookingTitle => 'Book Package';
+
+  @override
+  String get pkg_pricePerPerson => 'Price per person';
+
+  @override
+  String get pkg_participants => 'Participants';
+
+  @override
+  String get pkg_addParticipant => 'Add participant';
+
+  @override
+  String get pkg_totalAtServer =>
+      'The final total is calculated by the server when the booking is created.';
+
+  @override
+  String get pkg_submitBooking => 'Create Booking';
+
+  @override
+  String get pkg_bookingCreated => 'Booking created successfully.';
+
+  @override
+  String pkg_bookingCodeValue(String code) {
+    return 'Booking code: $code';
+  }
+
+  @override
+  String get pkg_bookingFailed => 'Failed to create booking.';
+
+  @override
+  String pkg_participantNumber(int n) {
+    return 'Participant $n';
+  }
+
+  @override
+  String get pkg_fullName => 'Full name';
+
+  @override
+  String get pkg_fullNameRequired => 'Full name is required.';
+
+  @override
+  String get pkg_emailOptional => 'Email (optional)';
+
+  @override
+  String get pkg_phoneOptional => 'Phone (optional)';
+
+  @override
+  String get pkg_myTitle => 'My Packages';
+
+  @override
+  String get pkg_cancelTitle => 'Cancel booking?';
+
+  @override
+  String get pkg_cancelConfirm => 'Seats will be released.';
+
+  @override
+  String get pkg_cancelAction => 'Cancel';
+
+  @override
+  String get pkg_cancelSuccess => 'Booking cancelled.';
+
+  @override
+  String get pkg_cancelFailed => 'Failed to cancel booking.';
+
+  @override
+  String get pkg_noBookings => 'No package bookings yet.';
+
+  @override
+  String get pkg_statusPending => 'Pending';
+
+  @override
+  String get pkg_statusConfirmed => 'Confirmed';
+
+  @override
+  String get pkg_statusCancelled => 'Cancelled';
+
+  @override
+  String get pkg_statusExpired => 'Expired';
+
+  @override
+  String get pkg_statusCompleted => 'Completed';
+
+  @override
+  String pkg_participantCount(int count) {
+    return '$count participants';
+  }
+
+  @override
+  String get pkg_participantsTitle => 'Participants';
+
+  @override
+  String get pkg_historyTitle => 'Status History';
+
+  @override
+  String get pkg_paymentNotAvailable =>
+      'Package payment is not available in this version.';
+
+  @override
+  String get pkg_payNow => 'Pay Now';
+
+  @override
+  String get pkg_payLaunchFailed => 'Unable to open the payment page.';
+
+  @override
+  String get pkg_payAfterLaunch =>
+      'Complete the payment in your browser. Status updates automatically once payment is confirmed.';
+
+  @override
+  String get pkg_paymentStatus => 'Payment status';
+
+  @override
+  String get pkg_payStatusPaid => 'Paid';
+
+  @override
+  String get pkg_payStatusFailed => 'Failed';
+
+  @override
+  String get pkg_payStatusRefunded => 'Refunded';
+
+  @override
+  String get pkg_payFailed => 'Failed to create payment.';
+
+  @override
+  String pkg_expiresAt(String time) {
+    return 'Expires at $time';
+  }
+
+  @override
+  String get pkg_subtotal => 'Subtotal';
+
+  @override
+  String get pkg_discount => 'Discount';
+
+  @override
+  String get pkg_tax => 'Tax';
 }

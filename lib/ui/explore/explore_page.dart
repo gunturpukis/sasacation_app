@@ -76,6 +76,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ),
           ),
 
+          // Paket travel dari operator — pintu masuk discovery baru.
+          const SliverToBoxAdapter(child: _PackageBanner()),
+
           // Cuaca lokasi saat ini (opsi 1): suhu selalu tampil bila
           // lokasi + API berhasil; kartu alert hanya bila ada alert.
           // Tanpa izin lokasi / gagal muat: section hilang total.
@@ -121,6 +124,72 @@ class _ExploreScreenState extends State<ExploreScreen> {
             sliver: SliverToBoxAdapter(child: ExploreGrid()),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Kartu pintu masuk discovery paket travel dari operator.
+class _PackageBanner extends StatelessWidget {
+  const _PackageBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+        onTap: () => context.push(AppRouter.packages),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [AppTheme.primaryContainer, AppTheme.tertiaryContainer],
+            ),
+            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+            boxShadow: AppTheme.softCardShadow,
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.luggage_outlined,
+                    color: Colors.white, size: 24),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.pkg_title,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.pkg_bannerSubtitle,
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.9),
+                          fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.arrow_forward_ios,
+                  size: 16, color: Colors.white),
+            ],
+          ),
+        ),
       ),
     );
   }

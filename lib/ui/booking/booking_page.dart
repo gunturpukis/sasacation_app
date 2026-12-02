@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/explore_model.dart';
-import 'package:sasacation/data/repo/explore_repository.dart';
+import 'package:sasacation/data/repo/booking_repository.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/booking/booking_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
