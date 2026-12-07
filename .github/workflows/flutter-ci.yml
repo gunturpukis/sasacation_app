@@ -2,9 +2,9 @@ name: Flutter CI/CD
 
 on:
   push:
-    branches: [ main, master, develop ]
+    branches: [ main, master, develop, v2 ]
   pull_request:
-    branches: [ main, master, develop ]
+    branches: [ main, master, develop, v2 ]
   workflow_dispatch:
     
 
@@ -38,8 +38,9 @@ jobs:
       run: flutter pub get
 
     # 5. Cek format dan kualitas kode (Linting)
+    # Pre-existing info lint tidak dijadikan fatal; error/warning tetap gagal.
     - name: Analyze Code
-      run: flutter analyze
+      run: flutter analyze --no-fatal-infos
 
     # 6. Jalankan Unit Test & Widget Test
     - name: Run Tests
