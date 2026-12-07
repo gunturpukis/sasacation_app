@@ -452,6 +452,57 @@ class PackagePaymentAttempt {
   }
 }
 
+class PackageTripStatus {
+  final String id;
+  final String status;
+  final DateTime? startedAt;
+  final DateTime? completedAt;
+  final DateTime? cancelledAt;
+
+  const PackageTripStatus({
+    required this.id,
+    required this.status,
+    this.startedAt,
+    this.completedAt,
+    this.cancelledAt,
+  });
+
+  factory PackageTripStatus.fromJson(Map<String, dynamic> json) {
+    return PackageTripStatus(
+      id: '${json['id']}',
+      status: _str(json['status']) ?? 'planning',
+      startedAt: _parseDate(json['started_at']),
+      completedAt: _parseDate(json['completed_at']),
+      cancelledAt: _parseDate(json['cancelled_at']),
+    );
+  }
+}
+
+/// Info read-only perjalanan (trip operations) untuk booking traveler.
+/// `trip` null bila operator belum membuat trip untuk departure tersebut.
+class PackageBookingTrip {
+  final String bookingId;
+  final String bookingStatus;
+  final PackageTripStatus? trip;
+
+  const PackageBookingTrip({
+    required this.bookingId,
+    required this.bookingStatus,
+    this.trip,
+  });
+
+  factory PackageBookingTrip.fromJson(Map<String, dynamic> json) {
+    final rawTrip = json['trip'];
+    return PackageBookingTrip(
+      bookingId: '${json['booking_id']}',
+      bookingStatus: _str(json['booking_status']) ?? '',
+      trip: rawTrip is Map
+          ? PackageTripStatus.fromJson(Map<String, dynamic>.from(rawTrip))
+          : null,
+    );
+  }
+}
+
 class PackageBookingDetail {
   final PackageBooking booking;
   final List<BookingParticipant> participants;

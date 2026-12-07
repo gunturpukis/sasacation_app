@@ -1858,10 +1858,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pkg_historyTitle => 'Status History';
 
   @override
-  String get pkg_paymentNotAvailable =>
-      'Package payment is not available in this version.';
-
-  @override
   String get pkg_payNow => 'Pay Now';
 
   @override
@@ -1899,4 +1895,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pkg_tax => 'Tax';
+
+  @override
+  String get pkg_tripStatusTitle => 'Trip status';
+
+  @override
+  String get pkg_tripPlanning => 'Planning';
+
+  @override
+  String get pkg_tripReady => 'Ready';
+
+  @override
+  String get pkg_tripInProgress => 'In progress';
+
+  @override
+  String get pkg_tripCompleted => 'Completed';
+
+  @override
+  String get pkg_tripCancelled => 'Cancelled';
 }

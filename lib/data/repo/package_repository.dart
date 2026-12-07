@@ -199,4 +199,19 @@ class PackageRepository {
       return [];
     }
   }
+
+  /// Status perjalanan (trip operations) untuk booking ini. Mengembalikan null
+  /// bila gagal; `trip` di dalamnya bisa null bila operator belum membuat trip.
+  Future<PackageBookingTrip?> getBookingTrip(String bookingId) async {
+    try {
+      final res = await ApiClient.get(
+        '/traveler/package-bookings/$bookingId/trip',
+      );
+      final raw = res.data['data'];
+      if (raw is! Map) return null;
+      return PackageBookingTrip.fromJson(Map<String, dynamic>.from(raw));
+    } catch (_) {
+      return null;
+    }
+  }
 }

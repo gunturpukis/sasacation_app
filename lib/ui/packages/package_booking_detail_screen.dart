@@ -23,6 +23,7 @@ class _PackageBookingDetailScreenState
   bool _cancelling = false;
   bool _paying = false;
   PackageBookingDetail? _detail;
+  PackageBookingTrip? _tripInfo;
 
   @override
   void initState() {
@@ -51,9 +52,11 @@ class _PackageBookingDetailScreenState
   Future<void> _load() async {
     setState(() => _loading = true);
     final detail = await _repo.getMyBooking(widget.bookingId);
+    final tripInfo = await _repo.getBookingTrip(widget.bookingId);
     if (!mounted) return;
     setState(() {
       _detail = detail;
+      _tripInfo = tripInfo;
       _loading = false;
     });
   }
@@ -184,6 +187,17 @@ class _PackageBookingDetailScreenState
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
                     children: [
                       _buildHeader(context, l10n, detail),
+                      if (_tripInfo?.trip != null) ...[
+                        const SizedBox(height: 20),
+                        _SectionTitle(l10n.pkg_tripStatusTitle),
+                        const SizedBox(height: 8),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: PackageTripBadge(
+                            status: _tripInfo!.trip!.status,
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 20),
                       _buildMoney(context, l10n, detail.booking),
                       const SizedBox(height: 20),

@@ -108,6 +108,68 @@ class PackageStatusBadge extends StatelessWidget {
   }
 }
 
+/// Label status trip operations (read-only untuk traveler).
+String packageTripStatusLabel(AppLocalizations l10n, String status) {
+  switch (status) {
+    case 'planning':
+      return l10n.pkg_tripPlanning;
+    case 'ready':
+      return l10n.pkg_tripReady;
+    case 'in_progress':
+      return l10n.pkg_tripInProgress;
+    case 'completed':
+      return l10n.pkg_tripCompleted;
+    case 'cancelled':
+      return l10n.pkg_tripCancelled;
+    default:
+      if (status.isEmpty) return status;
+      return status[0].toUpperCase() + status.substring(1);
+  }
+}
+
+Color packageTripStatusColor(String status) {
+  switch (status) {
+    case 'planning':
+      return AppTheme.secondaryContainer;
+    case 'ready':
+      return AppTheme.successColor;
+    case 'in_progress':
+      return AppTheme.primaryContainer;
+    case 'completed':
+      return AppTheme.outline;
+    case 'cancelled':
+      return AppTheme.error;
+    default:
+      return AppTheme.outline;
+  }
+}
+
+class PackageTripBadge extends StatelessWidget {
+  final String status;
+  const PackageTripBadge({super.key, required this.status});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final color = packageTripStatusColor(status);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+      ),
+      child: Text(
+        packageTripStatusLabel(l10n, status),
+        style: TextStyle(
+          color: color,
+          fontWeight: FontWeight.w600,
+          fontSize: 12,
+        ),
+      ),
+    );
+  }
+}
+
 /// Gambar cover paket. `storage_key` bisa berupa URL penuh; bila bukan URL
 /// (mis. key storage tanpa endpoint publik) tampilkan placeholder jujur.
 class PackageCover extends StatelessWidget {

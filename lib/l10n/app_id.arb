@@ -1057,7 +1057,6 @@
   },
   "pkg_participantsTitle": "Daftar Peserta",
   "pkg_historyTitle": "Riwayat Status",
-  "pkg_paymentNotAvailable": "Pembayaran paket belum tersedia pada versi ini.",
   "pkg_payNow": "Bayar Sekarang",
   "pkg_payLaunchFailed": "Tidak bisa membuka halaman pembayaran.",
   "pkg_payAfterLaunch": "Selesaikan pembayaran di browser. Status akan diperbarui otomatis setelah pembayaran terkonfirmasi.",
@@ -1076,5 +1075,11 @@
   },
   "pkg_subtotal": "Subtotal",
   "pkg_discount": "Diskon",
-  "pkg_tax": "Pajak"
+  "pkg_tax": "Pajak",
+  "pkg_tripStatusTitle": "Status perjalanan",
+  "pkg_tripPlanning": "Direncanakan",
+  "pkg_tripReady": "Siap",
+  "pkg_tripInProgress": "Berlangsung",
+  "pkg_tripCompleted": "Selesai",
+  "pkg_tripCancelled": "Dibatalkan"
 }

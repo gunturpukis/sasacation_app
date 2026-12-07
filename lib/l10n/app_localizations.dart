@@ -3446,12 +3446,6 @@ abstract class AppLocalizations {
   /// **'Riwayat Status'**
   String get pkg_historyTitle;
 
-  /// No description provided for @pkg_paymentNotAvailable.
-  ///
-  /// In id, this message translates to:
-  /// **'Pembayaran paket belum tersedia pada versi ini.'**
-  String get pkg_paymentNotAvailable;
-
   /// No description provided for @pkg_payNow.
   ///
   /// In id, this message translates to:
@@ -3523,6 +3517,42 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Pajak'**
   String get pkg_tax;
+
+  /// No description provided for @pkg_tripStatusTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Status perjalanan'**
+  String get pkg_tripStatusTitle;
+
+  /// No description provided for @pkg_tripPlanning.
+  ///
+  /// In id, this message translates to:
+  /// **'Direncanakan'**
+  String get pkg_tripPlanning;
+
+  /// No description provided for @pkg_tripReady.
+  ///
+  /// In id, this message translates to:
+  /// **'Siap'**
+  String get pkg_tripReady;
+
+  /// No description provided for @pkg_tripInProgress.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlangsung'**
+  String get pkg_tripInProgress;
+
+  /// No description provided for @pkg_tripCompleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai'**
+  String get pkg_tripCompleted;
+
+  /// No description provided for @pkg_tripCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get pkg_tripCancelled;
 }
 
 class _AppLocalizationsDelegate

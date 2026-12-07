@@ -206,6 +206,15 @@ Kolom baru: `package_payment_attempts.payout_paid_at/payout_reference/payout_not
 tabel `package_refunds` + `package_payouts`. Migrasi: `db:migrate:org-payouts`,
 `db:migrate:org-refunds`.
 
+### 3.12 `GET /api/traveler/package-bookings/:bookingId/trip`
+
+Auth + ownership (non-owner → 404). Read-only trip operations info untuk
+traveler: `{ booking_id, booking_status, departure{ id, departure_at,
+return_at, package_title, destination }, trip | null }`. `trip` null bila
+operator belum membuat trip untuk departure tersebut (trip dibuat manual via
+`POST /api/organizations/:id/trips { departure_id }`). Hanya status & timestamp
+trip yang diekspos — tanpa notes/tasks/assignment/payout operator.
+
 ## 4. Authorization & security invariants
 
 1. Public endpoints expose only `published` packages; never drafts/archived.

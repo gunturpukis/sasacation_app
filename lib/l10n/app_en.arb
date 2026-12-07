@@ -565,7 +565,6 @@
   "pkg_participantCount": "{count} participants",
   "pkg_participantsTitle": "Participants",
   "pkg_historyTitle": "Status History",
-  "pkg_paymentNotAvailable": "Package payment is not available in this version.",
   "pkg_payNow": "Pay Now",
   "pkg_payLaunchFailed": "Unable to open the payment page.",
   "pkg_payAfterLaunch": "Complete the payment in your browser. Status updates automatically once payment is confirmed.",
@@ -577,5 +576,11 @@
   "pkg_expiresAt": "Expires at {time}",
   "pkg_subtotal": "Subtotal",
   "pkg_discount": "Discount",
-  "pkg_tax": "Tax"
+  "pkg_tax": "Tax",
+  "pkg_tripStatusTitle": "Trip status",
+  "pkg_tripPlanning": "Planning",
+  "pkg_tripReady": "Ready",
+  "pkg_tripInProgress": "In progress",
+  "pkg_tripCompleted": "Completed",
+  "pkg_tripCancelled": "Cancelled"
 }

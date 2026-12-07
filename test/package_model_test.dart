@@ -189,4 +189,38 @@ void main() {
       expect(a.paidAt, isNull);
     });
   });
+
+  group('PackageBookingTrip.fromJson', () {
+    test('trip null saat operator belum membuat trip', () {
+      final t = PackageBookingTrip.fromJson({
+        'booking_id': 'bk-1',
+        'booking_status': 'confirmed',
+        'departure': {'id': 'dep-1'},
+        'trip': null,
+      });
+
+      expect(t.bookingId, 'bk-1');
+      expect(t.bookingStatus, 'confirmed');
+      expect(t.trip, isNull);
+    });
+
+    test('parses status trip dan timestamp opsional', () {
+      final t = PackageBookingTrip.fromJson({
+        'booking_id': 'bk-1',
+        'booking_status': 'confirmed',
+        'trip': {
+          'id': 'trip-1',
+          'status': 'in_progress',
+          'started_at': '2030-08-01T08:00:00.000Z',
+          'completed_at': null,
+        },
+      });
+
+      expect(t.trip, isNotNull);
+      expect(t.trip!.id, 'trip-1');
+      expect(t.trip!.status, 'in_progress');
+      expect(t.trip!.startedAt, isNotNull);
+      expect(t.trip!.completedAt, isNull);
+    });
+  });
 }

@@ -1859,10 +1859,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get pkg_historyTitle => 'Riwayat Status';
 
   @override
-  String get pkg_paymentNotAvailable =>
-      'Pembayaran paket belum tersedia pada versi ini.';
-
-  @override
   String get pkg_payNow => 'Bayar Sekarang';
 
   @override
@@ -1900,4 +1896,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get pkg_tax => 'Pajak';
+
+  @override
+  String get pkg_tripStatusTitle => 'Status perjalanan';
+
+  @override
+  String get pkg_tripPlanning => 'Direncanakan';
+
+  @override
+  String get pkg_tripReady => 'Siap';
+
+  @override
+  String get pkg_tripInProgress => 'Berlangsung';
+
+  @override
+  String get pkg_tripCompleted => 'Selesai';
+
+  @override
+  String get pkg_tripCancelled => 'Dibatalkan';
 }
