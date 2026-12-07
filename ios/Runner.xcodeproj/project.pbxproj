@@ -207,6 +207,7 @@
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				3CFFDC172DEECB3003B045C8 /* [CP] Embed Pods Frameworks */,
 				38A0C8C247B3DC023A019005 /* [CP] Copy Pods Resources */,
+				9F2E7C4B1A3D5086C2E9F7A1 /* Run Crashlytics dSYM Upload */,
 			);
 			buildRules = (
 			);
@@ -279,6 +280,21 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		9F2E7C4B1A3D5086C2E9F7A1 /* Run Crashlytics dSYM Upload */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Run Crashlytics dSYM Upload";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Unggah dSYM ke Crashlytics agar crash di build Release/Profile tersimbolkan.\n# Dilewati saat Debug dan bila FirebaseCrashlytics belum terpasang (pod install).\nif [ \"$CONFIGURATION\" = \"Release\" ] || [ \"$CONFIGURATION\" = \"Profile\" ]; then\n  if [ -f \"${PODS_ROOT}/FirebaseCrashlytics/run\" ]; then\n    \"${PODS_ROOT}/FirebaseCrashlytics/run\"\n  fi\nfi\n";
+		};
 		38A0C8C247B3DC023A019005 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
