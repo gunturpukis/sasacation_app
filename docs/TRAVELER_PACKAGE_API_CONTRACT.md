@@ -1,6 +1,6 @@
 # Traveler Package API — Contract (Prerequisite for Flutter Fase 1)
 
-> Status: **Approved — discovery + booking + payment intent implemented** — 02 Desember 2026
+> Status: **Approved — discovery + booking + payment + refund/payout implemented** — 07 Desember 2026
 > Owner: Backend · Consumer: Flutter traveler app (`sasacation`, branch `v2`)
 > Principle: additive; do **not** change existing `/api/*` contracts or the
 > organization-scoped APIs. Evolve the existing schema.
@@ -11,8 +11,10 @@
 > `orgPaymentsController` scoped helpers; the Midtrans webhook is unchanged
 > and remains the source of truth.
 >
-> Still deferred: settlement/payout, refund policy automation, tax. Decision:
-> **Sasacation is merchant of record** (collects traveler funds).
+> Settlement finalization: **Sasacation is merchant of record** (collects
+> traveler funds). Payout operator + refund traceability implemented in
+> `orgPaymentsController` (operator-scoped). Tax/refund **policy automation**
+> still deferred; refund booking-status tetap ditangani manual oleh operator.
 
 ## 1. Why this exists
 
@@ -176,7 +178,33 @@ Auth + ownership. List payment attempts for the booking.
 
 `POST /api/package-payments/webhook/midtrans` stays as-is. It already verifies
 the Midtrans signature, dedupes events, and transitions bookings idempotently.
-No new webhook route.
+No new webhook route. For `transaction_status` `refund`/`partial_refund` it now
+also reconciles the refund ledger and reverses an unpaid payout (see 3.11).
+
+### 3.11 Operator refund & payout (organization-scoped, Phase 3 completion)
+
+Semua di bawah `/api/organizations/:organizationId` (butuh `organizationAccess`).
+Nominal uang dari server, bukan client.
+
+- `POST /bookings/:bookingId/refunds` — body opsional `{ amount?, reason? }`.
+  Syarat: booking IDR & punya attempt `settlement`/`capture`/`partial_refund`.
+  Default `amount` = sisa yang belum direfund. Membuat baris `package_refunds`
+  (`status='processing'`, `provider_refund_id` dari gateway) dan memanggil
+  `packagePaymentService.refundTransaction`. Status final datang dari webhook
+  (`refund`/`partial_refund`) → `status='succeeded'`, `gateway_status`, `resolved_at`.
+  Refund penuh membatalkan payout yang masih `pending` (`payout_status='failed'`).
+  Booking status **tidak** diubah otomatis (kebijakan manual operator).
+- `GET /bookings/:bookingId/refunds` — daftar refund ledger booking.
+- `GET /payouts` — daftar attempt dengan `payout_status IN ('pending','paid','failed')`
+  + ringkasan (`pending_net`, `paid_net`, `failed_net`, `count`).
+- `POST /payouts/:attemptId/settle` — body `{ status: 'paid'|'failed', reference?, note? }`.
+  Hanya untuk attempt lunas dengan `payout_status='pending'`; menulis state ke
+  attempt (`payout_status`, `payout_paid_at`, `payout_reference`, `payout_note`)
+  dan baris ledger append-only `package_payouts`.
+
+Kolom baru: `package_payment_attempts.payout_paid_at/payout_reference/payout_note`,
+tabel `package_refunds` + `package_payouts`. Migrasi: `db:migrate:org-payouts`,
+`db:migrate:org-refunds`.
 
 ## 4. Authorization & security invariants
 
@@ -222,7 +250,7 @@ or add a nullable column later — not required for MVP.
 ## 8. Open decisions (resolve before implementation)
 
 1. Merchant of record: **Sasacation mengumpulkan dana traveler dan menyalurkannya ke operator**. Payout dilakukan saat booking `confirmed`; komisi Sasacation **12%** dari total booking (dikonfigurasikan via `PAYOUT_COMMISSION_RATE_PCT`, default 12%, reversible). Net payout = total − komisi, dicatat pada `package_payment_attempts` (kolom `commission_amount`, `net_amount`, `payout_status`).
-2. Apakah booking `confirmed` bisa dibatalkan traveler, dan kebijakan refundnya? **Tidak** — hanya `pending` yang bisa dibatalkan (kursi dilepas tepat sekali). Refund `confirmed` diproses secara manual oleh operator di luar alur ini.
+2. Apakah booking `confirmed` bisa dibatalkan traveler, dan kebijakan refundnya? **Tidak** — hanya `pending` yang bisa dibatalkan (kursi dilepas tepat sekali). Refund `confirmed` diproses oleh operator lewat endpoint refund (3.11) dengan jejak ledger; status booking tetap diputuskan manual oleh operator (tidak diubah otomatis oleh webhook refund).
 3. Default seat-hold duration 30 menit (`BOOKING_HOLD_MINUTES`, maks 1440); apakah operator-configurable belum ditetapkan.
 4. **`customers` otomatis dibuat per booking** untuk CRM organisasi (link via `traveler_user_id`, `source='booking'`); `customer_id` diisi di `package_bookings`.
 

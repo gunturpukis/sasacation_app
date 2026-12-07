@@ -1,117 +1,57 @@
-# AGENTS.md --- Sasacation Flutter App
+# AGENTS.md — Sasacation Traveler App
 
-## Project context
+## Project
 
-This repository contains the Sasacation Traveler App built with Flutter.
-It is part of a B2B2C travel platform: - Travel operators are the
-primary business customers. - Travelers use this mobile app to discover
-packages, book, pay, and manage trip information. - The Operator
-Workspace is a separate web application. - The Node.js/Express backend
-is the source of truth for business rules, identity, authorization,
-booking, and payment.
+Sasacation is a B2B2C travel platform. This repo is the Flutter mobile client
+(package `sasacation`) for the Traveler App; the Node.js/Express backend
+(sibling repo `sasacation_backend`) is the source of truth for pricing,
+availability, booking, payment, auth, and permissions.
 
-Read `SASACATION_MASTER_SPEC.md` before making product- or
-architecture-level changes. If the master spec is not present in this
-repository, use the canonical copy supplied by the project owner. Do not
-invent missing product decisions.
+## Commands
 
-## Mandatory engineering principle
+- Flutter: `flutter pub get`, `flutter analyze`, `flutter test`, `flutter run`,
+  `flutter build apk --debug`.
+- Backend: `npm start`, `npm run dev`, `npm test`, `npm run db:init`, `npm run db:seed`,
+  `npm run rag:index`, `npm run ai:smoke`, `npm run push:test`; migrations via
+  `npm run db:migrate:<name>`.
 
-**Evolve the existing codebase; do not rewrite from scratch.**
+## Architecture
 
-1.  Inspect the current branch, architecture, dependencies, conventions,
-    and relevant feature before editing.
-2.  Reuse existing screens, BLoC/Cubit, repositories, API clients,
-    routing, models, and design components when viable.
-3.  Prefer small, additive, reversible changes.
-4.  Preserve working features and existing API contracts.
-5.  Refactor only the smallest boundary needed for the task.
-6.  Do not replace a library, state-management approach, routing system,
-    or app architecture without evidence and explicit approval.
-7.  Never remove existing functionality merely because a new
-    implementation seems cleaner.
+- Layers: `lib/core/`, `lib/data/{api,repo,model}/`, `lib/l10n/`, `lib/route/`,
+  `lib/ui/<feature>/`, `lib/utils/`, `lib/viewmodel/<feature>/`.
+- State: `flutter_bloc` (BLoC/Cubit). Data: Dio via `lib/data/api/api_client.dart`;
+  repositories in `lib/data/repo/`. Routing: GoRouter (`lib/route/approuter.dart`).
+- i18n: `flutter_localization` with ARB files in `lib/l10n/` (`generate: true`).
 
-## Existing architecture guidance
+## Backend contract
 
-The reviewed application uses Flutter with BLoC/Cubit-style state
-management, repositories, Dio, and GoRouter. Treat this as an audit
-observation, not a guarantee that every current branch is identical.
-Reinspect the actual checkout before implementation.
+- Backend is authoritative for price, availability, booking, payment, and permissions.
+- Never compute a final payable amount client-side; a payment redirect/deep link is not
+  proof of successful payment.
+- Never trust client-supplied organization/role claims without membership validation.
 
--   Follow established feature and folder conventions.
--   Reuse the configured Dio client and existing repository layer.
--   Do not introduce direct HTTP calls from widgets when a
-    repository/API-client pattern exists.
--   Keep UI, state management, data access, and domain rules
-    appropriately separated.
--   Follow existing error/result conventions, improving them
-    incrementally where necessary.
--   Do not create parallel implementations of authentication, payment,
-    notifications, or booking without first auditing existing modules.
+## Config
 
-## Backend contract and security
-
--   The backend is authoritative for price, availability, booking
-    status, payment status, and permissions.
--   Never calculate a final payable amount as an authority on the
-    client.
--   Never treat a payment redirect/deep link as proof of successful
-    payment.
--   Do not store long-lived secrets or privileged credentials in the
-    app.
--   Do not trust organization IDs or role claims supplied only by
-    client-side state.
--   Handle expired sessions and unauthorized responses consistently with
-    the existing auth flow.
--   Keep existing hotel booking behavior separate from package/departure
-    booking unless the backend contract explicitly defines a compatible
-    shared interface.
-
-## Configuration
-
--   Do not hardcode development, LAN, emulator, or production API URLs
-    in feature code.
--   Use the repository's existing environment/flavor configuration if
-    available; if absent, propose a minimal additive solution.
--   Never commit `.env` secrets, signing keys, Firebase private keys, or
-    production credentials.
--   Do not log access tokens, payment credentials, or unnecessary
-    personal data.
+- `lib/core/env_config.dart` reads `--dart-define`: `API_BASE_URL`, `API_HOST`, `API_PORT`
+  (default 5001). Defaults: Android emulator → `10.0.2.2`, else `localhost`;
+  base URL is `http://<host>:$_port/api`.
+- No hardcoded API URLs in feature code.
 
 ## Testing and validation
 
-Before changing code, identify the relevant test and validation commands
-from `pubspec.yaml`, CI, and repository documentation. Run the narrowest
-relevant tests first, then broader checks when practical.
+- Flutter: `flutter analyze` → `flutter test` (tests in `test/`).
+- Backend: `node --test tests/`.
+- Run the narrowest relevant check first; do not report success unless a command ran.
 
-For Flutter changes, consider: - `flutter analyze` - relevant
-`flutter test` suites - build validation for the affected target when
-feasible
+## Conventions and gotchas
 
-Do not claim a command passed unless it was actually run. Report
-commands that could not be run and why.
+- Current branch is `v2`; CI (`.github/workflows/flutter-ci.yml`) triggers on
+  main/master/develop only.
+- CI sequence: `flutter pub get` → `flutter analyze` → `flutter test` → `flutter build apk --debug`.
+- Evolve existing code; do not rewrite. Small additive, reversible changes; preserve API contracts.
 
-## Change workflow
+## Reference docs
 
-1.  Inspect repository status and current branch. Do not overwrite
-    uncommitted user changes.
-2.  Read relevant feature code and its callers/tests.
-3.  Summarize the current implementation and proposed minimal change.
-4.  Identify API compatibility, navigation, persistence, and platform
-    risks.
-5.  Wait for approval before broad refactors, destructive changes,
-    schema assumptions, or dependency migrations.
-6.  Implement in small steps.
-7.  Add/update tests and documentation.
-8.  Report changed files, behavior, tests run, known limitations, and
-    follow-up work.
-
-## Explicit non-goals unless requested
-
--   Do not implement Operator Workspace UI in this Flutter repository.
--   Do not migrate the backend to NestJS, TypeScript, Prisma, or
-    microservices as part of an ordinary feature task.
--   Do not rewrite the app architecture.
--   Do not remove existing traveler features such as hotel flows,
-    itineraries, groups, notifications, or AI without an approved
-    product decision.
+- `docs/SASACATION_MASTER_SPEC.md`, `docs/TRAVELER_PACKAGE_API_CONTRACT.md`,
+  `docs/AI_FEATURES_BE_PLAN.md`, `docs/ORGANIZATION_FOUNDATION.md`,
+  `docs/SASACATION_PRODUCT_STRATEGY.md`.
