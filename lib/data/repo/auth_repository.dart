@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sasacation/core/session_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../api/api_client.dart';
 import '../model/user_model.dart';
@@ -27,6 +28,20 @@ class AuthRepository {
       return _exchangeFirebaseToken(cred.user);
     } on fb.FirebaseAuthException catch (e) {
       return {'success': false, 'message': _firebaseMsg(e)};
+    }
+  }
+
+    Future<Map<String, dynamic>> sendPasswordResetEmail(String email) async {
+    try {
+      await _firebaseAuth.sendPasswordResetEmail(email: email.trim());
+      return {
+        'success': true,
+        'message': 'Link reset password telah dikirim ke $email',
+      };
+    } on fb.FirebaseAuthException catch (e) {
+      return {'success': false, 'message': _firebaseMsg(e)};
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal mengirim email reset password'};
     }
   }
 
@@ -140,7 +155,11 @@ class AuthRepository {
 
   Future<void> logout() async {
     await _googleSignIn.signOut().catchError((_) => null);
-    await _firebaseAuth.signOut().catchError((_) => null);
+    await _firebaseAuth.signOut().catchError((_) => {});
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('auth_token');
+    await prefs.remove('user_id');
+    await prefs.setBool('is_logged_in', false);
     await SessionStore.clear();
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -7,7 +8,7 @@ import 'package:sasacation/data/model/ai_model.dart';
 import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/ai/ai_bloc.dart';
- 
+
 /// AiChatScreen — restyle mengikuti mockup `sasa_ai_chatbot`.
 ///
 /// PERUBAHAN WARNA PENTING (bukan sekadar reskin token):
@@ -19,18 +20,18 @@ import 'package:sasacation/viewmodel/ai/ai_bloc.dart';
 /// CATATAN: tombol "+" (attach) di sebelah kiri input bar pada mockup
 /// SENGAJA tidak saya tambahkan — tidak ada fitur attach/upload apa pun di
 /// balik AiRepository saat ini, menambah tombol itu cuma akan jadi UI mati.
- 
+
 class AiChatScreen extends StatefulWidget {
   const AiChatScreen({super.key});
- 
+
   @override
   State<AiChatScreen> createState() => _AiChatScreenState();
 }
- 
+
 class _AiChatScreenState extends State<AiChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
- 
+
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
@@ -42,7 +43,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
       }
     });
   }
- 
+
   void _sendMessage(String text) {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
@@ -50,7 +51,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     context.read<AiBloc>().add(AiChatMessageSent(content: trimmed));
     _scrollToBottom();
   }
- 
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -66,15 +67,29 @@ class _AiChatScreenState extends State<AiChatScreen> {
                 color: AppTheme.primaryContainer,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.smart_toy_outlined, color: Colors.white, size: 20),
+              child: const Icon(
+                Icons.smart_toy_outlined,
+                color: Colors.white,
+                size: 20,
+              ),
             ),
             const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.ait_chatTitle, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                Text(l10n.ait_chatSubtitle,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.primary)),
+                Text(
+                  l10n.ait_chatTitle,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  l10n.ait_chatSubtitle,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelSmall?.copyWith(color: AppTheme.primary),
+                ),
               ],
             ),
           ],
@@ -99,7 +114,8 @@ class _AiChatScreenState extends State<AiChatScreen> {
                   return _buildWelcome(context);
                 }
                 if (state is AiChatState) {
-                  final itemCount = state.messages.length +
+                  final itemCount =
+                      state.messages.length +
                       (state.isLoading ? 1 : 0) +
                       (state.error != null ? 1 : 0);
                   return ListView.builder(
@@ -111,7 +127,9 @@ class _AiChatScreenState extends State<AiChatScreen> {
                         return const _TypingIndicator();
                       }
                       if (state.error != null &&
-                          index == state.messages.length + (state.isLoading ? 1 : 0)) {
+                          index ==
+                              state.messages.length +
+                                  (state.isLoading ? 1 : 0)) {
                         return _ErrorBubble(
                           message: state.error!,
                           onRetry: () {
@@ -120,7 +138,9 @@ class _AiChatScreenState extends State<AiChatScreen> {
                               orElse: () => ChatMessage.user(''),
                             );
                             if (lastUser.content.isNotEmpty) {
-                              context.read<AiBloc>().add(AiChatMessageSent(content: lastUser.content));
+                              context.read<AiBloc>().add(
+                                AiChatMessageSent(content: lastUser.content),
+                              );
                             }
                           },
                         );
@@ -143,7 +163,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
       ),
     );
   }
- 
+
   Widget _buildWelcome(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final suggestions = [
@@ -164,10 +184,17 @@ class _AiChatScreenState extends State<AiChatScreen> {
               color: AppTheme.primary.withOpacity(0.1),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.smart_toy_outlined, size: 40, color: AppTheme.primary),
+            child: Icon(
+              Icons.smart_toy_outlined,
+              size: 40,
+              color: AppTheme.primary,
+            ),
           ),
           const SizedBox(height: 16),
-          Text(l10n.ait_chatWelcomeTitle, style: Theme.of(context).textTheme.headlineMedium),
+          Text(
+            l10n.ait_chatWelcomeTitle,
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
           const SizedBox(height: 8),
           Text(
             l10n.ait_chatWelcomeSubtitle,
@@ -175,34 +202,51 @@ class _AiChatScreenState extends State<AiChatScreen> {
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 24),
-          ...suggestions.map((s) => Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: InkWell(
-                  onTap: () => _sendMessage(s.substring(2)),
-                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-                      color: AppTheme.surfaceContainerLow,
-                    ),
-                    child: Text(s, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.onSurface)),
+          ...suggestions.map(
+            (s) => Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: InkWell(
+                onTap: () => _sendMessage(s.substring(2)),
+                borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+                    color: AppTheme.surfaceContainerLow,
+                  ),
+                  child: Text(
+                    s,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(color: AppTheme.onSurface),
                   ),
                 ),
-              )),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
- 
+
   Widget _buildInputBar() {
     final l10n = AppLocalizations.of(context);
     return Container(
-      padding: EdgeInsets.fromLTRB(16, 12, 16, MediaQuery.of(context).viewInsets.bottom + 12),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        12,
+        16,
+        MediaQuery.of(context).viewInsets.bottom + 12,
+      ),
       decoration: BoxDecoration(
         color: AppTheme.surfaceContainerLowest,
-        border: Border(top: BorderSide(color: AppTheme.outlineVariant.withOpacity(0.3))),
+        border: Border(
+          top: BorderSide(color: AppTheme.outlineVariant.withOpacity(0.3)),
+        ),
       ),
       child: Row(
         children: [
@@ -220,7 +264,10 @@ class _AiChatScreenState extends State<AiChatScreen> {
                   borderRadius: BorderRadius.circular(AppTheme.radiusFull),
                   borderSide: BorderSide.none,
                 ),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 12,
+                ),
               ),
             ),
           ),
@@ -234,10 +281,17 @@ class _AiChatScreenState extends State<AiChatScreen> {
                     ? const SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
                     : IconButton(
-                        icon: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
+                        icon: const Icon(
+                          Icons.send_rounded,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                         onPressed: () => _sendMessage(_controller.text),
                       ),
               );
@@ -247,7 +301,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
       ),
     );
   }
- 
+
   @override
   void dispose() {
     _controller.dispose();
@@ -255,41 +309,59 @@ class _AiChatScreenState extends State<AiChatScreen> {
     super.dispose();
   }
 }
- 
+
 class _ChatBubble extends StatelessWidget {
   final String content;
   final bool isUser;
   final TripPlan? tripPlan;
-  const _ChatBubble({required this.content, required this.isUser, this.tripPlan});
- 
+  const _ChatBubble({
+    required this.content,
+    required this.isUser,
+    this.tripPlan,
+  });
+
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      crossAxisAlignment: isUser
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
       children: [
         Align(
           alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-          child: Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.78),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              // SEBELUM: isUser -> teal, !isUser -> abu-abu.
-              // SEKARANG (sesuai mockup): dibalik — balasan Sasa yang teal.
-              color: isUser ? AppTheme.surfaceContainerLow : AppTheme.primaryContainer,
-              borderRadius: BorderRadius.only(
-                topLeft: const Radius.circular(18),
-                topRight: const Radius.circular(18),
-                bottomLeft: Radius.circular(isUser ? 18 : 4),
-                bottomRight: Radius.circular(isUser ? 4 : 18),
+          child: GestureDetector(
+            onLongPress: () {
+              Clipboard.setData(ClipboardData(text: content));
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('Pesan disalin')));
+            },
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.of(context).size.width * 0.78,
               ),
-            ),
-            child: Text(
-              content,
-              style: TextStyle(
-                color: isUser ? AppTheme.onSurface : Colors.white,
-                fontSize: 14,
-                height: 1.4,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                // SEBELUM: isUser -> teal, !isUser -> abu-abu.
+                // SEKARANG (sesuai mockup): dibalik — balasan Sasa yang teal.
+                color: isUser
+                    ? AppTheme.surfaceContainerLow
+                    : AppTheme.primaryContainer,
+                borderRadius: BorderRadius.only(
+                  topLeft: const Radius.circular(18),
+                  topRight: const Radius.circular(18),
+                  bottomLeft: Radius.circular(isUser ? 18 : 4),
+                  bottomRight: Radius.circular(isUser ? 4 : 18),
+                ),
+              ),
+              child: Text(
+                content,
+                style: TextStyle(
+                  color: isUser ? AppTheme.onSurface : Colors.white,
+                  fontSize: 14,
+                  height: 1.4,
+                ),
               ),
             ),
           ),
@@ -303,11 +375,11 @@ class _ChatBubble extends StatelessWidget {
     );
   }
 }
- 
+
 class _TripPlanCard extends StatelessWidget {
   final TripPlan plan;
   const _TripPlanCard({required this.plan});
- 
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -318,7 +390,9 @@ class _TripPlanCard extends StatelessWidget {
         onTap: () => context.push(AppRouter.tripPlanResult, extra: plan),
         child: Container(
           margin: const EdgeInsets.only(bottom: 12),
-          constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.78),
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.of(context).size.width * 0.78,
+          ),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: AppTheme.surfaceContainerLowest,
@@ -334,16 +408,26 @@ class _TripPlanCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(plan.title,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis),
+                    Text(
+                      plan.title,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     const SizedBox(height: 2),
                     Text(
-                        l10n.ait_chatPlanMeta(plan.days.length, Money.formatSync(plan.totalEstimatedCost)),
-                        style: TextStyle(
-                            fontSize: 12,
-                            color: AppTheme.onSurfaceVariant)),
+                      l10n.ait_chatPlanMeta(
+                        plan.days.length,
+                        Money.formatSync(plan.totalEstimatedCost),
+                      ),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppTheme.onSurfaceVariant,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -355,12 +439,12 @@ class _TripPlanCard extends StatelessWidget {
     );
   }
 }
- 
+
 class _ErrorBubble extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
   const _ErrorBubble({required this.message, required this.onRetry});
- 
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -376,22 +460,34 @@ class _ErrorBubble extends StatelessWidget {
           const Icon(Icons.error_outline, size: 18, color: AppTheme.error),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(message, style: const TextStyle(color: AppTheme.onErrorContainer, fontSize: 13)),
+            child: Text(
+              message,
+              style: const TextStyle(
+                color: AppTheme.onErrorContainer,
+                fontSize: 13,
+              ),
+            ),
           ),
           TextButton(
             onPressed: onRetry,
-            style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 0)),
-            child: Text(l10n.common_retry, style: const TextStyle(fontSize: 13)),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(0, 0),
+            ),
+            child: Text(
+              l10n.common_retry,
+              style: const TextStyle(fontSize: 13),
+            ),
           ),
         ],
       ),
     );
   }
 }
- 
+
 class _TypingIndicator extends StatelessWidget {
   const _TypingIndicator();
- 
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -415,14 +511,19 @@ class _TypingIndicator extends StatelessWidget {
             const SizedBox(
               width: 14,
               height: 14,
-              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: Colors.white,
+              ),
             ),
             const SizedBox(width: 8),
-            Text(l10n.ait_chatTyping, style: const TextStyle(color: Colors.white, fontSize: 13)),
+            Text(
+              l10n.ait_chatTyping,
+              style: const TextStyle(color: Colors.white, fontSize: 13),
+            ),
           ],
         ),
       ),
     );
   }
 }
- 

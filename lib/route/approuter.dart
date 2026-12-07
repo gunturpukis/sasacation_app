@@ -160,6 +160,18 @@ class Routes {
         builder: (_, state) =>
             HotelDetailScreen(hotelId: state.pathParameters['id']!),
       ),
+      //  GoRoute(
+      //   path: AppRouter.hotelDetail,
+      //   builder: (_, state) {
+      //     final extra = state.extra as Map<String, dynamic>?;
+      //     return HotelDetailScreen(
+      //       hotelId: state.pathParameters['id']!,
+      //       initialCheckIn: extra?['checkIn'] as DateTime?,
+      //       initialNights: extra?['nights'] as int?,
+      //       initialGuestCount: extra?['guestCount'] as int?,
+      //     );
+      //   },
+      // ),
       GoRoute(
         path: AppRouter.destinationDetail,
         builder: (_, state) {
