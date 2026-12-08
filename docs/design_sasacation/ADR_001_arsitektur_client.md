@@ -1,6 +1,6 @@
 # ADR 001 — Arsitektur client Flutter (DRAFT, menunggu keputusan)
 
-Status: **DRAFT** — belum diputuskan. Tanggal: 8 Des 2026. Branch: `v3`.
+Status: **ACCEPTED — Opsi A** (8 Des 2026). Branch: `v3`.
 
 ## Konteks
 
@@ -28,16 +28,24 @@ Kondisi kode saat ini: mengikuti `AGENTS.md`. Tidak ada Drift, WebSocket, NATS, 
 - Plus: sesuai "small additive, reversible changes", menyambungkan kebutuhan v2+ tanpa migrasi total.
 - Minus: dua pola berjalan bersamaan untuk sementara. Perlu aturan kapan modul lama dimigrasikan.
 
-## Keputusan yang dibutuhkan
+## Keputusan
 
-1. Pilih A, B, atau C.
-2. Jika C: tentukan modul pertama yang memakai pola baru (rekomendasi: offline cache, karena ini blocker F-EXP-04 dan state "Offline Sync Queue").
-3. Tentukan apakah Drift masuk sekarang atau setelah v2 dirilis.
+**Opsi A: pertahankan MVVM + BLoC** sesuai `AGENTS.md`.
+
+- Fitur baru (termasuk v2–v4) mengikuti struktur `lib/data`, `lib/viewmodel`, `lib/ui`.
+- Tidak ada migrasi ke `features/<f>/{data,domain,presentation}`.
+- Blueprint di `roadmap_implementasi_terpadu_*.md` (Bagian 3) dan `MTS Volume 3 Chapter 2` dianggap **referensi konsep**, bukan aturan struktur folder.
+
+## Yang masih terbuka di bawah keputusan ini
+
+- **Offline cache (F-EXP-04)**: memerlukan keputusan terpisah tentang database lokal (Drift, sqflite, atau lainnya). Menambah dependency baru tidak tercakup oleh ADR ini.
+- **WebSocket, NATS, CRDT, Ed25519, certificate pinning**: tiap item perlu ADR sendiri saat mulai dikerjakan.
 
 ## Konsekuensi
 
-Apa pun pilihannya, dokumen-dokumen berikut perlu diselaraskan: `AGENTS.md`, `roadmap_implementasi_terpadu_*.md` bagian 3, dan `MTS Volume 3 Chapter 2`.
+- `AGENTS.md` tetap menjadi sumber aturan struktur. Tidak perlu diubah.
+- `roadmap_implementasi_terpadu_*.md` bagian 3 dan `MTS Volume 3 Chapter 2` perlu diberi catatan bahwa struktur folder di dalamnya tidak berlaku. Belum saya ubah; menunggu persetujuan.
 
 ## Catatan
 
-Sebelum keputusan ini diambil, saya tidak menambahkan dependency baru (Drift, WebSocket, NATS, dll.) dan tidak memindahkan file apa pun.
+ADR ini tidak menambah dependency dan tidak memindahkan file apa pun.
