@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/ai_model.dart';
 import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/utils/money.dart';
 
 /// Screen: LiveCompanionScreen
 /// HUD live on-trip — status trip, weather alert/reroute, AI contextual
@@ -572,7 +573,9 @@ class _QuickUtilities extends StatelessWidget {
                 iconBg: AppTheme.surfaceContainerHighest,
                 iconFg: AppTheme.onSurfaceVariant,
                 title: 'Currency & Split',
-                subtitle: '1 USD = 15,850 IDR',
+                subtitle: ForexService.rateListenable.value == null
+                    ? 'Kurs belum tersedia'
+                    : '1 USD ≈ ${Money.format(1, rate: ForexService.rateListenable.value)}',
                 action: 'Split Bill',
               ),
               _UtilityCard(

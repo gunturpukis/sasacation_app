@@ -138,16 +138,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get auth_loginWelcomeTitle => 'Selamat Datang! 👋';
 
   @override
-  String get auth_navBookings => 'Bookings';
+  String get auth_navBookings => 'Perjalanan';
 
   @override
-  String get auth_navExplore => 'Explore';
+  String get auth_navExplore => 'Jelajah';
 
   @override
-  String get auth_navHome => 'Home';
+  String get auth_navHome => 'Beranda';
 
   @override
-  String get auth_navProfile => 'Profile';
+  String get auth_navProfile => 'Profil';
 
   @override
   String get auth_onboardingDescBooking =>
@@ -189,7 +189,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get common_cancel => 'Batal';
 
   @override
-  String get common_bookNow => 'Book Now';
+  String get common_bookNow => 'Pesan sekarang';
 
   @override
   String get common_ok => 'OK';

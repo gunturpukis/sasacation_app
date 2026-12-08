@@ -133,6 +133,10 @@ class MoneyText extends StatelessWidget {
               style: base),
           if (suffix.isNotEmpty)
             TextSpan(text: suffix, style: base.merge(suffixStyle)),
+          // Spec v1.1: saat valas belum live tampilkan estimasi jelas,
+          // contoh `USD $85 (estimasi)`.
+          if (rate == null)
+            TextSpan(text: ' (estimasi)', style: base),
           if (rate != null && estimateSuffix.isNotEmpty)
             TextSpan(
                 text: estimateSuffix,
