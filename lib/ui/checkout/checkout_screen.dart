@@ -10,6 +10,8 @@ import 'package:sasacation/data/model/hotel_model.dart';
 import 'package:sasacation/data/repo/checkout_repository.dart';
 import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/utils/money.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/viewmodel/checkout/checkout_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
  
@@ -126,29 +128,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Widget _buildBody(BuildContext ctx, CheckoutState state) {
     final l10n = AppLocalizations.of(ctx);
     if (state is CheckoutLoading || state is CheckoutInitial) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CircularProgressIndicator(),
-            const SizedBox(height: 12),
-            Text(l10n.fun_preparingCheckout, style: const TextStyle(color: AppTheme.outline)),
-          ],
-        ),
+      return const Center(
+        child: SasaShimmerCard(height: 220),
       );
     }
     if (state is CheckoutPaymentProcessing) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CircularProgressIndicator(),
-            const SizedBox(height: 16),
-            Text(l10n.fun_processingPayment, style: const TextStyle(fontSize: 16)),
-            const SizedBox(height: 8),
-            Text(l10n.fun_pleaseWait, style: const TextStyle(color: AppTheme.outline)),
-          ],
-        ),
+      return const Center(
+        child: SasaShimmerCard(height: 220),
       );
     }
     if (state is CheckoutAwaitingPayment) {
@@ -184,26 +170,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       );
     }
     if (state is CheckoutError) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.error_outline, size: 64, color: AppTheme.error),
-            const SizedBox(height: 16),
-            Text(state.message, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () => ctx.read<CheckoutBloc>().add(CheckoutInitiated(
-                    hotelId: widget.hotel.id,
-                    checkIn: widget.checkIn,
-                    checkOut: widget.checkOut,
-                    guestCount: widget.guestCount,
-                    notes: widget.notes,
-                  )),
-              child: Text(l10n.common_retry),
-            ),
-          ],
-        ),
+      return SasaErrorStateView(
+        title: state.message,
+        onRetry: () => ctx.read<CheckoutBloc>().add(CheckoutInitiated(
+              hotelId: widget.hotel.id,
+              checkIn: widget.checkIn,
+              checkOut: widget.checkOut,
+              guestCount: widget.guestCount,
+              notes: widget.notes,
+            )),
       );
     }
     if (state is CheckoutSessionLoaded) {
@@ -308,7 +283,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 Text(l10n.fun_totalPayment, style: const TextStyle(fontWeight: FontWeight.w500)),
                 MoneyText(state.session.pricing.total,
                     rate: state.session.pricing.fxRate,
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.primary),
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.accentColor),
                     estimateSuffix: l10n.fun_estimateSuffix),
               ],
             ),

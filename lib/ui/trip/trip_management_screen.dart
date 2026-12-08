@@ -8,6 +8,8 @@ import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/trip_model.dart';
 import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/ui/widget/pill_badge.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/trip/trip_bloc.dart';
 
@@ -46,34 +48,16 @@ class _TripManagementScreenState extends State<TripManagementScreen> {
       body: BlocBuilder<TripBloc, TripState>(
         builder: (context, state) {
           if (state is TripsLoading) {
-            return const Center(
-              child: CircularProgressIndicator(color: AppTheme.primary),
+            return const Padding(
+              padding: EdgeInsets.all(AppTheme.spacingGutter),
+              child: SasaShimmerList(itemCount: 3),
             );
           }
 
           if (state is TripError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.error_outline, size: 48,
-                        color: AppTheme.error),
-                    const SizedBox(height: 16),
-                    Text(state.message,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyLarge),
-                    const SizedBox(height: 20),
-                    ElevatedButton.icon(
-                      onPressed: () =>
-                          context.read<TripBloc>().add(TripsLoadRequested()),
-                      icon: const Icon(Icons.refresh),
-                      label: Text(l10n.common_retry),
-                    ),
-                  ],
-                ),
-              ),
+            return SasaErrorStateView(
+              title: state.message,
+              onRetry: () => context.read<TripBloc>().add(TripsLoadRequested()),
             );
           }
 
@@ -82,32 +66,12 @@ class _TripManagementScreenState extends State<TripManagementScreen> {
               : <TripModel>[];
 
           if (trips.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.timeline_outlined, size: 64,
-                        color: AppTheme.outlineVariant),
-                    const SizedBox(height: 16),
-                    Text(l10n.ait_tripsEmptyTitle,
-                        style: Theme.of(context).textTheme.titleLarge),
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n.ait_tripsEmptySubtitle,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 24),
-                    ElevatedButton.icon(
-                      onPressed: () => context.push(AppRouter.tripPlanner),
-                      icon: const Icon(Icons.auto_awesome),
-                      label: Text(l10n.ait_tripsEmptyCta),
-                    ),
-                  ],
-                ),
-              ),
+            return SasaEmptyStateView(
+              icon: Icons.timeline_outlined,
+              title: l10n.ait_tripsEmptyTitle,
+              message: l10n.ait_tripsEmptySubtitle,
+              actionLabel: l10n.ait_tripsEmptyCta,
+              onAction: () => context.push(AppRouter.tripPlanner),
             );
           }
 
@@ -179,8 +143,8 @@ class _TripCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 16),
         decoration: BoxDecoration(
           color: AppTheme.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-          boxShadow: AppTheme.softCardShadow,
+          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+          boxShadow: AppTheme.elevationSm,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

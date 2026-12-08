@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sasacation/l10n/app_localizations.dart';
+import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/ai_model.dart';
 import 'package:sasacation/utils/money.dart';
@@ -85,6 +87,31 @@ class AgentTripPlanResultScreen extends StatelessWidget {
                   ),
                 )),
           ],
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: () => context.push(
+                AppRouter.aiOnTripGuidePath(
+                  plan.days.isNotEmpty && plan.days.first.activities.isNotEmpty
+                      ? (plan.days.first.activities.first.itemId ??
+                          plan.days.first.day.toString())
+                      : plan.days.first.day.toString(),
+                ),
+                extra: plan,
+              ),
+              icon: const Icon(Icons.auto_awesome),
+              label: Text(
+                'Buka Panduan Sasa AI (On-Trip)',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: AppTheme.onCta,
+                ),
+              ),
+              style: AppTheme.heroButtonStyle,
+            ),
+          ),
           const SizedBox(height: 24),
         ],
       ),

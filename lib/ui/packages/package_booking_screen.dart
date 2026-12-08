@@ -256,7 +256,7 @@ class _PackageBookingScreenState extends State<PackageBookingScreen> {
                         height: 20,
                         width: 20,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.white),
+                            strokeWidth: 2, color: AppTheme.onPrimary),
                       )
                     : Text(l10n.pkg_submitBooking),
               ),

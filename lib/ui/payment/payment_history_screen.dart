@@ -5,6 +5,8 @@ import 'package:sasacation/core/apptheme.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:sasacation/data/model/payment_model.dart';
 import 'package:sasacation/data/repo/payment_repository.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
  
 /// PaymentHistoryScreen
@@ -163,7 +165,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
           end: Alignment.bottomRight,
           colors: [AppTheme.primary, AppTheme.primaryContainer],
         ),
-        borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+        borderRadius: BorderRadius.circular(AppTheme.radiusCardOuter),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,7 +181,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                 padding: const EdgeInsets.symmetric(
                     horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: AppTheme.onPrimaryContainer.withValues(alpha: 0.2),
                   borderRadius:
                       BorderRadius.circular(AppTheme.radiusFull),
                 ),
@@ -258,7 +260,10 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
       backgroundColor: AppTheme.surface,
       appBar: AppBar(title: Text(l10n.me_menuPaymentHistory), centerTitle: true),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Padding(
+              padding: EdgeInsets.all(AppTheme.spacingGutter),
+              child: SasaShimmerList(itemCount: 4),
+            )
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView(
@@ -322,14 +327,10 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                   if (_payments.isEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: 40),
-                      child: Center(
-                        child: Column(
-                          children: [
-                            Icon(Icons.receipt_long_outlined, size: 64, color: AppTheme.outlineVariant),
-                            const SizedBox(height: 12),
-                            Text(l10n.me_noTransactions, style: Theme.of(context).textTheme.bodyMedium),
-                          ],
-                        ),
+                      child: SasaEmptyStateView(
+                        icon: Icons.receipt_long_outlined,
+                        title: l10n.me_noTransactions,
+                        message: l10n.me_noTransactions,
                       ),
                     )
                   else
@@ -338,8 +339,8 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
                             color: AppTheme.surfaceContainerLowest,
-                            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-                            boxShadow: AppTheme.softCardShadow,
+                            borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                            boxShadow: AppTheme.elevationSm,
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -348,8 +349,8 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                                 width: 40,
                                 height: 40,
                                 decoration: BoxDecoration(
-                                  color: AppTheme.primary.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                                  color: AppTheme.primaryTint,
+                                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
                                 ),
                                 child: Icon(_methodIcon(p.method), size: 18, color: AppTheme.primary),
                               ),
@@ -375,7 +376,7 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                                   Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                     decoration: BoxDecoration(
-                                      color: _statusColor(p.status).withOpacity(0.1),
+                                      color: _statusColor(p.status).withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(AppTheme.radiusFull),
                                     ),
                                     child: Text(_statusLabel(l10n, p.status),

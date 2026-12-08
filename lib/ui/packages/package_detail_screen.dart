@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/package_model.dart';
 import 'package:sasacation/data/repo/package_repository.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/ui/packages/package_widgets.dart';
@@ -86,26 +88,14 @@ class _PackageDetailScreenState extends State<PackageDetailScreen> {
         title: Text(detail?.package.title ?? l10n.pkg_title),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Padding(
+              padding: EdgeInsets.all(AppTheme.spacingGutter),
+              child: SasaShimmerCard(height: 220),
+            )
           : detail == null
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(Icons.search_off,
-                            size: 56, color: AppTheme.outline),
-                        const SizedBox(height: 12),
-                        Text(l10n.pkg_notFound),
-                        const SizedBox(height: 16),
-                        ElevatedButton(
-                          onPressed: _load,
-                          child: Text(l10n.common_retry),
-                        ),
-                      ],
-                    ),
-                  ),
+              ? SasaErrorStateView(
+                  title: l10n.pkg_notFound,
+                  onRetry: () => _load(),
                 )
               : RefreshIndicator(
                   onRefresh: _load,
@@ -161,13 +151,13 @@ class _PackageDetailScreenState extends State<PackageDetailScreen> {
                                       currency: detail.package.currency),
                                   style: const TextStyle(
                                       fontSize: 22,
-                                      fontWeight: FontWeight.bold,
-                                      color: AppTheme.primary),
+                                      fontWeight: FontWeight.w600,
+                                      color: AppTheme.accentColor),
                                 ),
                                 Text(
                                   ' ${l10n.pkg_perPerson}',
                                   style: const TextStyle(
-                                      fontSize: 12, color: AppTheme.outline),
+                                      fontSize: 12, color: AppTheme.textTertiary),
                                 ),
                               ],
                             ),

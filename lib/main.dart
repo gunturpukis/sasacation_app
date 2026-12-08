@@ -6,6 +6,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:sasacation/core/app_locale.dart';
+import 'package:sasacation/core/connectivity_service.dart';
 import 'package:sasacation/core/notification_service.dart';
 import 'package:sasacation/core/sasacation_app.dart';
 import 'package:sasacation/data/api/api_client.dart';
@@ -36,6 +37,9 @@ Future<void> main() async {
 
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   await NotificationService.instance.initialize();
+
+  // Deteksi offline global (tanpa dependency tambahan) untuk banner di seluruh app.
+  ConnectivityService.instance.start();
 
   // Sesi kedaluwarsa (401): ApiClient sudah membersihkan sesi, di sini cukup
   // mengarahkan user kembali ke halaman login.

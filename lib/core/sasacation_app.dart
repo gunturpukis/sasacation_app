@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/core/app_locale.dart';
 import 'package:sasacation/core/apptheme.dart';
+import 'package:sasacation/core/connectivity_service.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/data/repo/ai_repository.dart';
 import 'package:sasacation/data/repo/auth_repository.dart';
 import 'package:sasacation/data/repo/booking_repository.dart';
@@ -71,6 +73,23 @@ class LombokApp extends StatelessWidget {
           theme: AppTheme.light(),
           routerConfig: Routes.router,
           locale: locale,
+          builder: (context, child) {
+            return ValueListenableBuilder<bool>(
+              valueListenable: ConnectivityService.instance.isOffline,
+              builder: (context, offline, _) {
+                if (!offline) return child ?? const SizedBox.shrink();
+                return Column(
+                  children: [
+                    const SafeArea(
+                      bottom: false,
+                      child: SasaOfflineBanner(),
+                    ),
+                    Expanded(child: child ?? const SizedBox.shrink()),
+                  ],
+                );
+              },
+            );
+          },
           localizationsDelegates: const [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,

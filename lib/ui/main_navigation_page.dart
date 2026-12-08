@@ -114,14 +114,14 @@ class _MainNavigationState extends State<MainNavigation> {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           boxShadow: [
-            BoxShadow(color: AppTheme.primary.withOpacity(0.35), blurRadius: 16, offset: const Offset(0, 4)),
+            BoxShadow(color: AppTheme.primary.withValues(alpha: 0.35), blurRadius: 16, offset: const Offset(0, 4)),
           ],
         ),
         child: FloatingActionButton(
           onPressed: () => _showAiMenu(context),
           backgroundColor: AppTheme.primaryContainer,
           tooltip: l10n.auth_aiTooltip,
-          child: const Icon(Icons.auto_awesome, color: Colors.white),
+          child: const Icon(Icons.auto_awesome, color: AppTheme.onPrimary),
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -135,13 +135,13 @@ class _MainNavigationState extends State<MainNavigation> {
             onTap: _onTabTapped,
           type: BottomNavigationBarType.fixed,
           selectedItemColor: AppTheme.primary,
-          unselectedItemColor: AppTheme.outline,
+          unselectedItemColor: AppTheme.textTertiary,
           backgroundColor: Colors.transparent,
           elevation: 0,
           selectedLabelStyle:
-              const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.primary),
           unselectedLabelStyle:
-              const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+              const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppTheme.textTertiary),
           items: [
             BottomNavigationBarItem(
               icon: const Icon(Icons.home_outlined),
@@ -197,7 +197,7 @@ class _MainNavigationState extends State<MainNavigation> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppTheme.primary.withOpacity(0.1),
+                    color: AppTheme.primary.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(Icons.auto_awesome,
@@ -216,7 +216,7 @@ class _MainNavigationState extends State<MainNavigation> {
             const SizedBox(height: 20),
             _AiMenuItem(
               icon: Icons.chat_bubble_outline,
-              color: const Color(0xFF00A896),
+              color: AppTheme.primaryContainer,
               title: l10n.auth_aiAskSasa,
               subtitle: l10n.auth_aiAskSasaSubtitle,
               onTap: () {
@@ -227,7 +227,7 @@ class _MainNavigationState extends State<MainNavigation> {
             const SizedBox(height: 12),
             _AiMenuItem(
               icon: Icons.auto_awesome,
-              color: const Color(0xFF4299E1),
+              color: AppTheme.primary,
               title: l10n.auth_aiSmartSearch,
               subtitle: l10n.auth_aiSmartSearchSubtitle,
               onTap: () {
@@ -238,7 +238,7 @@ class _MainNavigationState extends State<MainNavigation> {
             const SizedBox(height: 12),
             _AiMenuItem(
               icon: Icons.map_outlined,
-              color: const Color(0xFF48BB78),
+              color: AppTheme.info,
               title: l10n.auth_aiTripPlanner,
               subtitle: l10n.auth_aiTripPlannerSubtitle,
               onTap: () {
@@ -276,16 +276,16 @@ class _AiMenuItem extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.06),
+          color: color.withValues(alpha: 0.06),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color.withOpacity(0.2)),
+          border: Border.all(color: color.withValues(alpha: 0.2)),
         ),
         child: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: color.withOpacity(0.12),
+                color: color.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, color: color, size: 22),

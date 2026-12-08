@@ -33,10 +33,10 @@ ke layar Flutter yang ada. Source of truth: **Design System v1.1 + Production Sp
 | Mockup Stitch | Layar Flutter | Status | Catatan |
 |---|---|---|---|
 | `sasa_travel_wallet_fintech_hub` | — | 🆕 | Perlu route + kontrak backend saldo/FX |
-| `travel_wallet_payments` | `lib/ui/payment/payment_history_screen.dart` | 🔄 | Riwayat transaksi, PriceText |
-| `trip_memories_digital_journal` | `lib/ui/trip/trip_management_screen.dart` | 🔄/🆕 | Timeline foto & journal belum ada |
-| `sasa_live_companion_on_trip_hud` | — | 🆕 | Telemetri real-time (WS/backend) |
-| `sasa_ai_on_trip_guide_labuan_bajo_4d3n` | — | 🆕 | On-trip guide |
+| `travel_wallet_payments` | `lib/ui/payment/payment_history_screen.dart` | ✅ | Riwayat + loyalty/tx card token (saldo palsu sengaja tidak dibuat) |
+| `trip_memories_digital_journal` | `lib/ui/trip/trip_management_screen.dart` | ✅ | List trip + shimmer/error/empty selesai; timeline foto & journal perlu backend |
+| `sasa_live_companion_on_trip_hud` | `lib/ui/ai/live_companion_screen.dart` | 🔄 | Live companion (screen baru; plan via backend) |
+| `sasa_ai_on_trip_guide_labuan_bajo_4d3n` | `lib/ui/ai/ai_on_trip_guide_screen.dart` | 🔄 | On-trip guide (screen baru; plan via backend) |
 | `sasa_ai_audio_guide_lembar_cerita_budaya_komodo` | — | 🆕 | Audio guide + cerita budaya |
 | `lembar_cerita_sasa_ai_titik_03_kubangan_satwa_loh_liang` | — | 🆕 | Cerita AI per titik |
 | `peta_gps_audio_guide_rute_loh_liang` (+ titik 04, 05, 06) | — | 🆕 | Peta GPS + audio guide (5 mockup) |
@@ -75,6 +75,6 @@ ke layar Flutter yang ada. Source of truth: **Design System v1.1 + Production Sp
 
 ## Urutan pengerjaan berikutnya
 
-1. P0: **selesai** — Beranda, Search, Saved, Notifications, Settings, Detail Hotel, My Trips, Local Impact, AI Chat, AI Planner, Checkout/Booking, Explore.
-2. P1: `payment_history_screen` → `trip_management_screen` → `package_detail_screen` → (`welcome_onboard` boarding kapal perlu backend & route baru).
-3. P2: hanya jika scope traveler diperluas (portal mitra/operator terpisah).
+1. P0 — **selesai** — Beranda, Search, Saved, Notifications, Settings, Detail Hotel, My Trips, Local Impact, AI Chat, AI Planner, Checkout/Booking, Explore.
+2. P1 — **selesai untuk layar traveler yang ada** — payment history, trip management, package detail, destination details; builder/pengkonfirmasian boarding masih 🆕 (butuh backend & route baru).
+3. P2 — traveler scope (`sasa_live_companion_on_trip_hud`, `sasa_travel_wallet_fintech_hub`, `e_voucher`, `sos_ranger`, konfirmasi/boarding, dashboard) — ⏸️ di luar scope traveler pada dokumen ini.

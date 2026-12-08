@@ -385,56 +385,73 @@ class _TripPlanCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Align(
       alignment: Alignment.centerLeft,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: () => context.push(AppRouter.tripPlanResult, extra: plan),
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.of(context).size.width * 0.78,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => context.push(AppRouter.tripPlanResult, extra: plan),
           ),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: AppTheme.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-            border: Border.all(color: AppTheme.primary.withValues(alpha: 0.25)),
-            boxShadow: AppTheme.softCardShadow,
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.map_outlined, color: AppTheme.primary),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      plan.title,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.ait_chatPlanMeta(
-                        plan.days.length,
-                        Money.formatSync(plan.totalEstimatedCost),
-                      ),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppTheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
+          TextButton(
+            onPressed: () => context.push(
+              AppRouter.tripPlanResult,
+              extra: plan,
+            ),
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.of(context).size.width * 0.78,
               ),
-              Icon(Icons.chevron_right, color: AppTheme.outline),
-            ],
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: AppTheme.surfaceContainerLowest,
+                borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+                border: Border.all(color: AppTheme.primary.withValues(alpha: 0.25)),
+                boxShadow: AppTheme.softCardShadow,
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.map_outlined, color: AppTheme.primary),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          plan.title,
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.ait_chatPlanMeta(
+                            plan.days.length,
+                            Money.formatSync(plan.totalEstimatedCost),
+                          ),
+                          style: TextStyle(fontSize: 12, color: AppTheme.onSurfaceVariant),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: AppTheme.outline),
+                ],
+              ),
+            ),
           ),
-        ),
+          TextButton(
+            onPressed: () => context.push(
+              AppRouter.liveCompanionPath(
+                plan.days.isNotEmpty && plan.days.first.activities.isNotEmpty
+                    ? (plan.days.first.activities.first.itemId ??
+                        plan.days.first.day.toString())
+                    : plan.days.first.day.toString(),
+              ),
+              extra: plan,
+            ),
+            child: const Text('Buka Live Companion'),
+          ),
+        ],
       ),
     );
   }

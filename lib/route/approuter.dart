@@ -12,6 +12,8 @@ import 'package:sasacation/ui/ai/ai_chat_screen.dart';
 import 'package:sasacation/ui/ai/compare_screen.dart';
 import 'package:sasacation/ui/ai/smart_search_screen.dart';
 import 'package:sasacation/ui/ai/trip_planner_screen.dart';
+import 'package:sasacation/ui/ai/ai_on_trip_guide_screen.dart';
+import 'package:sasacation/ui/ai/live_companion_screen.dart';
 import 'package:sasacation/ui/explore/destination_detail_screen.dart';
 import 'package:sasacation/ui/booking/booking_page.dart';
 import 'package:sasacation/ui/groups/group_detail_screen.dart';
@@ -73,6 +75,8 @@ class AppRouter {
   static const String compare = '/compare';
   static const String tripPlanner = '/trip-planner';
   static const String tripPlanResult = '/ai/trip-plan-result';
+  static const String aiOnTripGuide = '/ai/on-trip-guide/:tripId';
+  static const String liveCompanion = '/ai/live-companion/:tripId';
   // Explore
   static const String destinationDetail = '/destination-detail';
   // Paket travel (operator)
@@ -106,6 +110,10 @@ class AppRouter {
       packageBook.replaceFirst(':id', id);
   static String packageBookingDetailPath(String id) =>
       packageBookingDetail.replaceFirst(':id', id);
+  static String aiOnTripGuidePath(String id) =>
+      aiOnTripGuide.replaceFirst(':tripId', id);
+  static String liveCompanionPath(String id) =>
+      liveCompanion.replaceFirst(':tripId', id);
 
   /// Rute yang boleh diakses tanpa login (guest browsing), meniru pola OTA:
   /// pengguna bisa melihat-lihat hotel bebas, login baru wajib saat mau
@@ -231,6 +239,28 @@ class Routes {
             return const _MissingExtraScreen(message: 'Data trip plan tidak ditemukan.');
           }
           return AgentTripPlanResultScreen(plan: plan);
+        },
+      ),
+      GoRoute(
+        path: AppRouter.aiOnTripGuide,
+        builder: (_, state) {
+          final tripId = state.pathParameters['tripId'];
+          final plan = state.extra as TripPlan?;
+          if (tripId == null || tripId.isEmpty) {
+            return const _MissingExtraScreen(message: 'Trip tidak ditemukan.');
+          }
+          return AiOnTripGuideScreen(tripId: tripId, plan: plan);
+        },
+      ),
+      GoRoute(
+        path: AppRouter.liveCompanion,
+        builder: (_, state) {
+          final tripId = state.pathParameters['tripId'];
+          final plan = state.extra as TripPlan?;
+          if (tripId == null || tripId.isEmpty) {
+            return const _MissingExtraScreen(message: 'Trip tidak ditemukan.');
+          }
+          return LiveCompanionScreen(tripId: tripId, plan: plan);
         },
       ),
       GoRoute(

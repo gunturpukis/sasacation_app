@@ -6,6 +6,8 @@ import 'package:sasacation/data/repo/package_repository.dart';
 import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/ui/packages/package_widgets.dart';
 import 'package:sasacation/ui/widget/payment_pending_banner.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PackageBookingDetailScreen extends StatefulWidget {
@@ -164,23 +166,13 @@ class _PackageBookingDetailScreenState
     return Scaffold(
       appBar: AppBar(title: Text(l10n.pkg_myTitle)),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(
+              child: SasaShimmerCard(height: 220),
+            )
           : detail == null
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.receipt_long,
-                          size: 56, color: AppTheme.outline),
-                      const SizedBox(height: 12),
-                      Text(l10n.pkg_notFound),
-                      const SizedBox(height: 16),
-                      ElevatedButton(
-                        onPressed: _load,
-                        child: Text(l10n.common_retry),
-                      ),
-                    ],
-                  ),
+              ? SasaErrorStateView(
+                  title: l10n.pkg_notFound,
+                  onRetry: _load,
                 )
               : RefreshIndicator(
                   onRefresh: _load,
@@ -395,7 +387,7 @@ class _PackageBookingDetailScreenState
       final style = TextStyle(
         fontSize: bold ? 16 : 13,
         fontWeight: bold ? FontWeight.bold : FontWeight.normal,
-        color: bold ? AppTheme.primary : AppTheme.onSurfaceVariant,
+        color: bold ? AppTheme.accentColor : AppTheme.onSurfaceVariant,
       );
       return Padding(
         padding: const EdgeInsets.only(bottom: 6),
