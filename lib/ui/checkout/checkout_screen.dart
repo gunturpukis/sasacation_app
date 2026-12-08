@@ -326,7 +326,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   _step == _CheckoutStep.review
                       ? l10n.fun_continueToPayment
                       : (state.canPay ? l10n.fun_payNow : l10n.fun_selectPayMethod),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.onCta),
                 ),
               ),
             ),

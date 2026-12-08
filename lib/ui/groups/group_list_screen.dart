@@ -210,7 +210,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
                                       child: Text(
                                         l10n.ait_groupOverBadge(g.pctOver.toStringAsFixed(0)),
                                         style: const TextStyle(
-                                            color: Colors.white,
+                                            color: AppTheme.onCta,
                                             fontSize: 11,
                                             fontWeight:
                                                 FontWeight.w700),

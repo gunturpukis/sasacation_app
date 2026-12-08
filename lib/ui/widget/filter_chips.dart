@@ -61,20 +61,21 @@ class _FilterChipsState extends State<FilterChips> {
           height: 40,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding:
+                const EdgeInsets.symmetric(horizontal: AppTheme.spacingGutter),
             itemCount: categories.length,
             itemBuilder: (context, index) {
               final cat = categories[index];
               final isSelected = cat == selected;
               return Padding(
-                padding: const EdgeInsets.only(right: 12),
+                padding: const EdgeInsets.only(right: AppTheme.spacingMd),
                 child: FilterChip(
                   label: Text(
                     cat,
                     style: TextStyle(
-                      color: isSelected ? Colors.white : Colors.black87,
-                      fontWeight:
-                          isSelected ? FontWeight.w600 : FontWeight.normal,
+                      color: isSelected ? AppTheme.onPrimary : AppTheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
                     ),
                   ),
                   selected: isSelected,
@@ -84,10 +85,16 @@ class _FilterChipsState extends State<FilterChips> {
                         .read<ExploreBloc>()
                         .add(ExploreCategoryChanged(category: cat));
                   },
-                  backgroundColor: Colors.grey.shade100,
-                  selectedColor: AppTheme.primaryColor,
-                  checkmarkColor: Colors.white,
+                  backgroundColor: AppTheme.surfaceContainer,
+                  selectedColor: AppTheme.primary,
+                  checkmarkColor: AppTheme.onPrimary,
                   showCheckmark: false,
+                  elevation: 0,
+                  pressElevation: 0,
+                  side: BorderSide.none,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                  ),
                 ),
               );
             },

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sasacation - Travel Wallet &amp; Payments</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#fcf9f8",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "primary-container": "#008080",
+                    "primary": "#006565",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-surface-variant": "#3e4949",
+                    "surface-container-high": "#eae7e7",
+                    "primary-fixed-dim": "#76d6d5",
+                    "on-primary": "#ffffff",
+                    "secondary": "#ab3500",
+                    "outline-variant": "#bdc9c8",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-container": "#f0eded",
+                    "tertiary-container": "#008173",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-tertiary-fixed": "#00201c",
+                    "outline": "#6e7979",
+                    "surface-dim": "#dcd9d9",
+                    "primary-fixed": "#93f2f2",
+                    "tertiary-fixed": "#79f7e3",
+                    "background": "#fcf9f8",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#006a6a",
+                    "on-surface": "#1b1c1c",
+                    "secondary-fixed-dim": "#ffb59d",
+                    "secondary-fixed": "#ffdbd0",
+                    "on-secondary-container": "#5d1900",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "on-background": "#1b1c1c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#390c00",
+                    "inverse-surface": "#303030",
+                    "inverse-primary": "#76d6d5",
+                    "error-container": "#ffdad6",
+                    "surface": "#fcf9f8",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#832600",
+                    "surface-variant": "#e5e2e1",
+                    "on-primary-fixed": "#002020",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#fe6a34",
+                    "tertiary-fixed-dim": "#59dbc7",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#e4fff8",
+                    "tertiary": "#00665a",
+                    "on-primary-container": "#e3fffe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "28px",
+                    "baseline": "4px",
+                    "gutter": "16px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "title-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm h-16 flex items-center justify-between px-margin-mobile">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-variant/50 p-2 rounded-full transition-all active:scale-95">
+                menu
+            </button>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Sasacation</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a smiling young adult adventurer with a warm, energetic expression. The person has a clean, stylish appearance suitable for a premium travel brand. The background is a soft-focus coastal sunset with hues of orange and teal, aligning with the modern tropical aesthetic of Sasacation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk2-BUJuLV9A-PSywszxyl_WNRXayDz1VTSsQMJ6gS2sR0I34L7aNoivT6_nlCI7S4ZwOfD4ZreMkHp2C-9l2G-kfTm6VrBx5ezdOS0cpUZFOZL1Am0ECxlSpFtajFCOVJDXgyxpG7THNBCIVDAnjbSjBijk8HsL9zfl6UosFd8MaPDPMdOotXTWmMzeaTAk0fLnMwpeIzODUt_aotN_XDsp7kwuvEbDjN1z9eBHnDAq2dLcIP9Q5sXu9VT1EvK0gLSLm3fV-50rM"/>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile max-w-2xl mx-auto space-y-section-gap">
+<!-- Virtual Travel Card Section -->
+<section class="relative">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Total Balance</p>
+<h2 class="font-display-lg text-display-lg text-on-surface">$12,450.00</h2>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sasa Points</p>
+<p class="font-title-lg text-title-lg text-secondary">4,820 pts</p>
+</div>
+</div>
+<!-- The Virtual Card -->
+<div class="relative w-full aspect-[1.6/1] rounded-[24px] overflow-hidden shadow-xl transition-transform hover:scale-[1.02] cursor-pointer">
+<!-- Card Background Image -->
+<div class="absolute inset-0 z-0 bg-primary">
+<div class="absolute inset-0 opacity-40 bg-gradient-to-br from-primary via-transparent to-secondary"></div>
+<img class="w-full h-full object-cover" data-alt="A luxurious aerial view of a tropical island at sunset, featuring crystal clear turquoise waters and soft white sand beaches. The lighting is warm and golden, creating a serene and premium atmosphere. The image is artistically filtered with a subtle teal and orange tint to match the Sasacation brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaJCX8yyKz5k7z7emk66vFreR7A8SN5SLDA2Liqn8mwbJOscF7_55cj6osfnu52jeH5LNjG2LIYcuWj2KSFoj3rLaP4Yy4vYs_5R0o2C8Hq4InwspZlagOJAsw84dpbyhpyLVf5HTcYJNOLoeNPuMzdDWUTEBCz4hCJ62FvLSozb0z2fGFxuaRpuI7cRWYWCcjIFRRSKFpQZhUj8H_FhveegAfjlPXiN3SO4GoziL4NRWcUpbco0C1vp4ovgVkWsruv3t-VQIFNgc"/>
+</div>
+<!-- Card Content -->
+<div class="absolute inset-0 p-8 flex flex-col justify-between text-white z-10">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-label-sm opacity-80 uppercase">Travel Pass Premium</p>
+<p class="font-headline-md text-headline-md mt-1">Sasacation Gold</p>
+</div>
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">contactless</span>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 font-mono text-xl tracking-[0.2em]">
+<span>****</span> <span>****</span> <span>****</span> <span>8842</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label-sm text-label-sm opacity-60 uppercase">Card Holder</p>
+<p class="font-title-lg text-title-lg">Alex Adventurer</p>
+</div>
+<div class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-lg border border-white/30">
+<p class="font-label-sm text-label-sm">Exp 08/27</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="grid grid-cols-4 gap-4">
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">add_card</span>
+</div>
+<span class="font-label-sm text-label-sm">Top Up</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">send_money</span>
+</div>
+<span class="font-label-sm text-label-sm">Transfer</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<span class="font-label-sm text-label-sm">Bills</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+</div>
+<span class="font-label-sm text-label-sm">More</span>
+</button>
+</section>
+<!-- Recent Transactions -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Recent Transactions</h3>
+<button class="text-primary font-label-sm text-label-sm">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Transaction Item: Flight -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">flight_takeoff</span>
+</div>
+<div class="flex-1">
+<p class="font-title-lg text-title-lg">Bora Bora Flight</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Air Pacific • 12 Oct</p>
+</div>
+<div class="text-right">
+<p class="font-title-lg text-title-lg">-$840.00</p>
+<p class="text-[10px] text-green-600 bg-green-50 px-2 py-0.5 rounded-full inline-block">Confirmed</p>
+</div>
+</div>
+<!-- Transaction Item: Hotel -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">hotel</span>
+</div>
+<div class="flex-1">
+<p class="font-title-lg text-title-lg">Emerald Bay Resort</p>
+<p class="font-body-md text-body-md text-on-surface-variant">3 Nights • 10 Oct</p>
+</div>
+<div class="text-right">
+<p class="font-title-lg text-title-lg">-$1,250.00</p>
+<p class="text-[10px] text-green-600 bg-green-50 px-2 py-0.5 rounded-full inline-block">Confirmed</p>
+</div>
+</div>
+<!-- Transaction Item: Activity -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">surfing</span>
+</div>
+<div class="flex-1">
+<p class="font-title-lg text-title-lg">Scuba Diving Session</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Deep Blue Eco • 09 Oct</p>
+</div>
+<div class="text-right">
+<p class="font-title-lg text-title-lg">-$120.00</p>
+<p class="text-[10px] text-green-600 bg-green-50 px-2 py-0.5 rounded-full inline-block">Confirmed</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Saved Payment Methods -->
+<section class="space-y-4">
+<h3 class="font-headline-md text-headline-md">Saved Methods</h3>
+<div class="flex gap-4 overflow-x-auto pb-4 no-scrollbar">
+<!-- Card 1 -->
+<div class="min-w-[160px] bg-surface-container-high p-4 rounded-2xl border border-outline-variant flex flex-col gap-8">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">VISA</span>
+</div>
+<div>
+<p class="font-body-md text-body-md">**** 4421</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Primary</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[160px] bg-surface-container-high p-4 rounded-2xl border border-outline-variant flex flex-col gap-8">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary">payments</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">MC</span>
+</div>
+<div>
+<p class="font-body-md text-body-md">**** 9012</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Business</p>
+</div>
+</div>
+<!-- Add New -->
+<button class="min-w-[160px] border-2 border-dashed border-outline-variant p-4 rounded-2xl flex flex-col items-center justify-center gap-2 text-outline hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-3xl">add_circle</span>
+<span class="font-label-sm text-label-sm">Add New</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface border-t border-outline-variant/30 z-50">
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">luggage</span>
+<span class="font-label-sm text-label-sm">Trips</span>
+</a>
+<!-- Sasa AI Centered FAB -->
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-90 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-tertiary opacity-50"></div>
+<span class="material-symbols-outlined relative z-10 text-2xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center gap-1 text-primary bg-primary-container/10 rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for virtual card
+        const card = document.querySelector('.relative.w-full.aspect-\\[1\\.6\\/1\\]');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+        });
+    </script>
+</body></html>

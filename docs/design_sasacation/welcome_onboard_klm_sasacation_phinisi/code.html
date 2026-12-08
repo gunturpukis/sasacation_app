@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary-tint": "#e3fffe", "surface-tint": "#0b6969", "success-text": "#15803d", "tertiary-fixed-dim": "#ffb59d", "on-primary": "#ffffff", "surface-dim": "#dbdad9", "primary-container": "#008080", "on-background": "#1b1c1c", "surface-container": "#f0eded", "surface": "#fcf9f8", "on-surface-variant": "#3e4949", "surface-lowest": "#ffffff", "text-tertiary": "#5a6565", "on-error": "#ffffff", "surface-bright": "#fbf9f8", "surface-low": "#f6f3f2", "error": "#ba1a1a", "background": "#fbf9f8", "surface-high": "#eae7e7", "on-tertiary": "#ffffff", "tertiary-container": "#a43300", "on-tertiary-fixed-variant": "#832700", "primary": "#004b4b", "on-primary-fixed-variant": "#004f4f", "on-surface": "#1b1c1c", "surface-container-highest": "#e3e2e2", "cta": "#fe6a34", "inverse-surface": "#303030", "on-cta-deep": "#5d1900", "on-tertiary-fixed": "#390c00", "inverse-primary": "#87d4d3", "on-error-container": "#93000a", "on-primary-fixed": "#002020", "on-secondary-fixed-variant": "#832600", "inverse-on-surface": "#f2f0f0", "surface-container-low": "#f5f3f3", "primary-fixed": "#a3f0ef", "secondary-container": "#fe6a34", "surface-container-lowest": "#ffffff", "outline-variant": "#bec9c8", "success": "#16a34a", "secondary-fixed": "#ffdbd0", "surface-container-high": "#e9e8e7", "on-tertiary-container": "#ffc5b2", "error-container": "#ffdad6", "tertiary-fixed": "#ffdbd0", "surface-variant": "#e3e2e2", "on-secondary-container": "#5d1900", "secondary-fixed-dim": "#ffb59d", "on-primary-container": "#92dfdf", "on-secondary": "#ffffff", "primary-fixed-dim": "#87d4d3", "tertiary": "#7c2400", "outline": "#6e7979", "on-secondary-fixed": "#390c00", "secondary": "#ab3500" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "20px", "scale": "['4px', '8px', '12px', '16px', '20px', '24px', '32px']", "space-lg": "1rem", "space-sm": "0.5rem", "space-md": "0.75rem", "margin": "1.25rem", "space-xl": "1.5rem", "space-xs": "0.25rem" }, fontFamily: { "headline-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-strong": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "body-strong": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm flex-1 min-w-0"><button aria-label="Navigate back" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-low text-on-surface hover:bg-surface-high transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-text-tertiary truncate uppercase tracking-wider">Voyage Status</span><h1 class="font-title-md text-title-md text-primary font-bold truncate">Onboard Klm Sasacation</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Cabin Room Key" class="h-11 px-space-md rounded-full bg-cta text-on-cta-deep flex items-center gap-space-xs shadow-[0_1px_2px_rgba(0,0,0,0.05)] hover:opacity-95 active:scale-95 transition-all"><span class="material-symbols-outlined text-[20px]">vpn_key</span><span class="font-label-md text-label-md font-semibold hidden sm:inline">Room Key</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- Dynamic Ship Status HUD Banner -->
+<section class="px-margin pt-space-md">
+<div class="bg-surface-tint text-on-primary rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[130px]">anchor</span>
+</div>
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-fixed opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-cta"></span>
+</span>
+<span class="font-label-sm text-label-sm text-primary-tint uppercase tracking-wider font-semibold">Live Telemetri Bahari</span>
+</div>
+<p class="font-body-strong text-body-strong leading-tight mb-space-sm text-on-primary">
+        Jangkar Lego di Teluk Loh Liang • Kedalaman 18m • Radio Ch-16
+      </p>
+<div class="grid grid-cols-2 gap-space-xs pt-space-xs border-t-0 bg-primary/40 -mx-space-md -mb-space-md p-space-sm mt-space-sm rounded-b-xl">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-primary-fixed shrink-0">directions_boat</span>
+<span class="font-label-sm text-label-sm text-primary-tint truncate">KLM Sasacation (38m)</span>
+</div>
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-primary-fixed shrink-0">badge</span>
+<span class="font-label-sm text-label-sm text-primary-tint truncate">Capt. Herman D. (M.Mar II)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Sailing Alert Micro-pill -->
+<section class="px-margin mt-space-xs">
+<div class="bg-surface-container-high rounded-full px-space-md py-2 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">sailing</span>
+<span class="font-label-sm text-label-sm text-on-surface truncate">Berlayar: <strong>Padar Island 14:30 WITA</strong></span>
+</div>
+<span class="inline-flex items-center text-label-sm font-label-md px-2 py-0.5 rounded-full bg-surface-lowest text-text-tertiary shrink-0">
+        Gangway Aman
+      </span>
+</div>
+</section>
+<!-- Welcome Hospitality Hero Card -->
+<section class="px-margin mt-space-md">
+<div class="bg-surface-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative w-full h-52 bg-cover bg-center" data-alt="Luxurious traditional wooden phinisi yacht deck made of ironwood and teak overlooking the calm turquoise sea and rugged hills of Komodo National Park, sun loungers and dining salon table prepared with tropical flowers and crystal glassware in soft morning sunlight" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDyKSxaDnKxjP7BSBuQZrl0Hwo7ASGZJKTGAKtWJo4GPVtBqls6XsNYmnyKrY-fHXy_-E8yE_WRo-6z_f-yapO1wRJ-oMCJ7pvLuJtpXz9ncFnRdmiGZ5tU58HS18dYMcHxkQnJ-bxAwHfnRA6sceG8Z6vnkckSrW7HfpDEu4hU7x9btpDXbxZFeGqHu7PzFcjGsuEoxWv07yvrT9nmJfhdN4FuamUqSBV55foeZ3I')">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+<div class="absolute top-space-sm right-space-sm">
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded-full bg-surface-lowest/90 backdrop-blur-md font-label-md text-label-md text-primary font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-cta" style="font-variation-settings: 'FILL' 1;">hotel_class</span>
+            VIP Guest Access
+          </span>
+</div>
+<div class="absolute bottom-space-md left-space-md right-space-md">
+<span class="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-wider font-semibold">Hospitality Onboard</span>
+<h2 class="font-headline-md text-headline-md text-on-primary font-bold leading-tight">Selamat Datang di KLM Sasacation Phinisi!</h2>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start gap-space-sm bg-surface-container-low p-space-sm rounded-xl">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/40 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">dry_cleaning</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-body-strong text-on-surface">Welcome Drink &amp; Cold Towel</span>
+<p class="font-body-md text-body-md text-text-tertiary">Kelapa Muda Infused Lemongrass &amp; handuk dingin aroma minyak pala tersedia di Main Deck Salon.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm bg-surface-container-low p-space-sm rounded-xl">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/50 flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[22px]">restaurant</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-body-strong text-body-strong text-on-surface">Prasmanan Kuliner Bajo</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold shrink-0">12:15 WITA</span>
+</div>
+<p class="font-body-md text-body-md text-text-tertiary">Ikan Kuah Asam Bajo, Cumi Bakar Madu Flores &amp; Sambal Mentah Manggarai siap santap.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Manifest & Cabin Allocation -->
+<section class="px-margin mt-space-md">
+<div class="bg-surface-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-text-tertiary uppercase tracking-wider">Manifest Tamu</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Rombongan Andi Pratama</h3>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container font-label-md text-label-md text-primary font-semibold">
+          4 Pax Terdaftar
+        </span>
+</div>
+<!-- Cabins List -->
+<div class="flex flex-col gap-space-xs">
+<!-- Cabin 01 -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-7 h-7 rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center font-bold">01</span>
+<div>
+<h4 class="font-body-strong text-body-strong text-on-surface">Phinisi Suite Ocean View</h4>
+<p class="font-label-sm text-label-sm text-text-tertiary">Deck Atas • Balkon Privat</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-success-text font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> NFC Siap
+            </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant pl-9">
+            Tamu: <strong>Andi Pratama &amp; Siti Nurhaliza</strong>
+</p>
+</div>
+<!-- Cabin 02 -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-7 h-7 rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center font-bold">02</span>
+<div>
+<h4 class="font-body-strong text-body-strong text-on-surface">Deluxe Twin Cabin</h4>
+<p class="font-label-sm text-label-sm text-text-tertiary">Deck Tengah • Double Porthole</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-success-text font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> NFC Siap
+            </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant pl-9">
+            Tamu: <strong>Budi Santoso &amp; Maya Indah</strong>
+</p>
+</div>
+</div>
+<!-- Quick Action NFC Button -->
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs shadow-sm hover:opacity-95 active:scale-[0.99] transition-all" id="nfc-trigger">
+<span class="material-symbols-outlined text-[20px]">nfc</span>
+<span>Buka Kunci Kabin Digital (NFC / Bluetooth BLE)</span>
+</button>
+<!-- Luggage Status Badge Strip -->
+<div class="bg-primary-tint/60 rounded-lg p-space-sm flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">luggage</span>
+<p class="font-label-sm text-label-sm text-on-primary-fixed-variant leading-snug">
+<strong>Bagasi Terurus:</strong> 4 Koper / Duffle Bag telah dipindahkan kru ke kamar masing-masing dengan aman.
+        </p>
+</div>
+</div>
+</section>
+<!-- Maritime Safety & Onboard Muster Briefing -->
+<section class="px-margin mt-space-md">
+<div class="bg-surface-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-cta text-[22px]">health_and_safety</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Briefing &amp; Keselamatan Navigasi</h3>
+</div>
+<div class="bg-secondary-fixed/40 p-space-sm rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">notifications_active</span>
+<span class="font-body-strong text-body-strong text-on-secondary-fixed">Muster Drill Wajib</span>
+</div>
+<span class="font-label-md text-label-md text-secondary font-bold">12:45 WITA • Sun Deck</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs mt-space-xs">
+<div class="bg-surface-container-low p-space-sm rounded-xl">
+<div class="flex items-center gap-1 text-primary mb-1">
+<span class="material-symbols-outlined text-[18px]">meeting_room</span>
+<span class="font-label-md text-label-md font-bold">Muster Station A</span>
+</div>
+<p class="font-label-sm text-label-sm text-text-tertiary">Main Deck Starboard (Dek Kanan Utama)</p>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl">
+<div class="flex items-center gap-1 text-primary mb-1">
+<span class="material-symbols-outlined text-[18px]">fort</span>
+<span class="font-label-md text-label-md font-bold">Sekoci Penyelamat</span>
+</div>
+<p class="font-label-sm text-label-sm text-text-tertiary">Liferaft ISO 9650-1 (Kapasitas 25 Pax)</p>
+</div>
+</div>
+<!-- Safety Ack Toggle -->
+<label class="flex items-center gap-space-sm mt-space-xs bg-surface-container-low p-space-sm rounded-xl cursor-pointer select-none">
+<input checked="" class="w-5 h-5 accent-cta rounded rounded-lg" id="safety-check" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Saya telah memahami lokasi pelampung &amp; senter darurat di lemari kabin</span>
+</label>
+</div>
+</section>
+<!-- Sasa AI Onboard Butler Assistant -->
+<section class="px-margin mt-space-md">
+<div class="bg-surface-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-cta text-on-cta-deep flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div>
+<h4 class="font-body-strong text-body-strong text-on-surface">Sasa Onboard AI Butler</h4>
+<span class="font-label-sm text-label-sm text-success-text">Terhubung ke Sensor Kamar &amp; Bridge</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-tint text-primary font-semibold">Aktif</span>
+</div>
+<!-- AI Chat Bubble -->
+<div class="bg-surface-container p-space-md rounded-2xl rounded-tl-sm text-on-surface flex flex-col gap-1">
+<p class="font-body-md text-body-md">
+          Halo Mas <strong>Andi</strong>! Suhu Cabin 01 telah diset sejuk ke <strong>22°C</strong>. Ingin memesan seduhan Kopi Flores Bajawa hangat atau meninjau titik foto terbaik Padar Island?
+        </p>
+</div>
+<!-- Chips Prompt Selection -->
+<div class="flex gap-space-xs overflow-x-auto pb-1 no-scrollbar">
+<button class="h-8 px-space-md rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-dim active:scale-95 transition-all">
+          ☕ Pesan Kopi Flores
+        </button>
+<button class="h-8 px-space-md rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-dim active:scale-95 transition-all">
+          🗺️ Rute Pelayaran Padar
+        </button>
+<button class="h-8 px-space-md rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-dim active:scale-95 transition-all">
+          🤿 Snorkeling Manta Point
+        </button>
+</div>
+</div>
+</section>
+<!-- Interactive Callout / Visual Atmosphere Accent -->
+<section class="px-margin mt-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-center gap-space-sm">
+<div class="w-16 h-16 rounded-lg bg-cover bg-center shrink-0 overflow-hidden" data-alt="Traditional Indonesian brewed hand-dripped Arabica coffee in an artisan ceramic cup with freshly baked coconut banana fritters served on a Phinisi ship wooden deck with blue sea background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB_crwW_Pq_usE5TXC4Aw80KvRSOVBchlJ5ITz8JrRR3rFVBCuMrMs6FKrn6a6CnQ-Am9XX0izyFPxUS4s6f9nFwcUs0WfsjlgFD2pK3c86C4RHes-_3zeDN4Iv6Q2tKjIziebN_HyKv0ptTViyVhW06eNHUEGQtZPnbP0g9YBXb1HHJDm1hYReLE2BEY-1WUY8q8vf2ZGqQFC0IawHTwXDjVSQiaVuZFhKCuOOFm0')"></div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-sm text-label-sm text-cta font-bold uppercase tracking-wider">Spesial Siang Ini</span>
+<span class="font-body-strong text-body-strong text-on-surface truncate">Pisang Goreng Kelapa &amp; Bajawa Arabica</span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Disajikan hangat di Lounge Sun Deck pukul 15:30 WITA</span>
+</div>
+</div>
+</section>
+<!-- Bottom Action Group -->
+<section class="px-margin mt-space-lg flex flex-col gap-space-sm">
+<!-- Primary CTA Button (Coral Orange) -->
+<button class="w-full h-14 rounded-xl bg-cta text-on-cta-deep font-title-md text-title-md font-bold flex items-center justify-center gap-space-xs shadow-md hover:opacity-95 active:scale-[0.98] transition-all">
+<span>Menuju Kabin Saya (Suite Ocean View)</span>
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</button>
+<!-- Secondary Action Button -->
+<button class="w-full h-12 rounded-xl bg-surface-container-high text-on-surface font-body-strong text-body-strong flex items-center justify-center gap-space-xs hover:bg-surface-dim active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px] text-primary">calendar_month</span>
+<span>Lihat Jadwal &amp; Menu Lengkap Hari Ini</span>
+</button>
+<!-- Subtle Tertiary Link -->
+<div class="flex items-center justify-center pt-space-xs">
+<button class="flex items-center gap-1 text-text-tertiary hover:text-primary transition-colors font-label-md text-label-md py-2">
+<span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+<span>Panggil Kru / Room Service via Intercom Kapal</span>
+</button>
+</div>
+</section>
+</div>
+<script>
+  // Simple micro-interaction for NFC Door Unlock simulation
+  const nfcButton = document.getElementById('nfc-trigger');
+  if (nfcButton) {
+    nfcButton.addEventListener('click', () => {
+      const originalText = nfcButton.innerHTML;
+      nfcButton.innerHTML = `
+        <span class="material-symbols-outlined text-[20px] animate-spin">sync</span>
+        <span>Memindai Sinyal Bluetooth Pintu Kabin 01...</span>
+      `;
+      nfcButton.classList.add('bg-primary-container');
+
+      setTimeout(() => {
+        nfcButton.innerHTML = `
+          <span class="material-symbols-outlined text-[20px] text-success">lock_open</span>
+          <span>Kabin 01 Terbuka! Selamat Masuk</span>
+        `;
+        setTimeout(() => {
+          nfcButton.innerHTML = originalText;
+          nfcButton.classList.remove('bg-primary-container');
+        }, 3200);
+      }, 1200);
+    });
+  }
+</script></main></body></html>

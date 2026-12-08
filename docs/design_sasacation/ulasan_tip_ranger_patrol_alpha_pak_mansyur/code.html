@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#3e4949", "on-surface": "#1b1c1c", "surface-low": "#f6f3f2", "primary-fixed-dim": "#87d4d3", "primary-fixed": "#a3f0ef", "on-primary-container": "#92dfdf", "secondary-container": "#fe6a34", "inverse-surface": "#303030", "on-secondary": "#ffffff", "secondary-fixed-dim": "#ffb59d", "outline-variant": "#bec9c8", "on-background": "#1b1c1c", "surface-lowest": "#ffffff", "inverse-on-surface": "#f2f0f0", "secondary-fixed": "#ffdbd0", "surface-container-low": "#f5f3f3", "cta": "#fe6a34", "text-tertiary": "#5a6565", "surface": "#fcf9f8", "primary-container": "#008080", "on-secondary-fixed": "#390c00", "primary": "#004b4b", "on-error": "#ffffff", "success": "#16a34a", "surface-high": "#eae7e7", "inverse-primary": "#87d4d3", "surface-dim": "#dbdad9", "error": "#ba1a1a", "secondary": "#ab3500", "tertiary-fixed": "#ffdbd0", "surface-container-high": "#e9e8e7", "on-tertiary-container": "#ffc5b2", "on-cta-deep": "#5d1900", "on-primary-fixed-variant": "#004f4f", "on-secondary-fixed-variant": "#832600", "surface-container-highest": "#e3e2e2", "surface-container": "#f0eded", "surface-container-lowest": "#ffffff", "outline": "#6e7979", "success-text": "#15803d", "surface-bright": "#fbf9f8", "on-secondary-container": "#5d1900", "error-container": "#ffdad6", "primary-tint": "#e3fffe", "surface-tint": "#0b6969", "on-primary-fixed": "#002020", "tertiary-container": "#a43300", "tertiary": "#7c2400", "on-tertiary": "#ffffff", "on-error-container": "#93000a", "tertiary-fixed-dim": "#ffb59d", "on-tertiary-fixed-variant": "#832700", "on-tertiary-fixed": "#390c00", "on-primary": "#ffffff", "surface-variant": "#e3e2e2", "background": "#fbf9f8" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "1.5rem", "space-lg": "1rem", "gutter": "20px", "space-sm": "0.5rem", "space-md": "0.75rem", "scale": "['4px', '8px', '12px', '16px', '20px', '24px', '32px']", "margin": "1.25rem", "space-xs": "0.25rem" }, "fontFamily": { "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-strong": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"] }, "fontSize": { "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "body-strong": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Kembali" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-title-md text-title-md text-on-surface select-none truncate">Ulasan &amp; Tip Ranger</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Bantuan patroli" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">help_outline</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-10">
+<!-- Top Ambient Banner -->
+<div class="relative w-full bg-surface-container-low px-gutter pt-4 pb-6 overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-primary-fixed-dim/20 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-8 -top-8 w-36 h-36 rounded-full bg-secondary-fixed/30 blur-xl pointer-events-none"></div>
+<div class="relative z-10 flex items-center justify-between gap-space-sm mb-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint text-primary text-label-sm font-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        E-Patroli Selesai #LL-8824
+      </span>
+<div class="flex items-center gap-1 text-on-surface-variant text-label-sm font-label-sm">
+<span class="inline-block w-2 h-2 rounded-full bg-success animate-pulse"></span>
+<span>Pos Utama Dermaga</span>
+</div>
+</div>
+<!-- Ranger Profile Header Card -->
+<div class="relative z-10 bg-surface-lowest rounded-2xl p-space-lg shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="relative flex-shrink-0">
+<img class="w-16 h-16 rounded-2xl object-cover shadow-sm" data-alt="A portrait of Pak Mansyur, an experienced Indonesian national park ranger in his late 40s wearing a khaki and deep teal BTNK ranger uniform and broad-brimmed patrol hat, warm friendly smile, Komodo dragon habitat Loh Liang in soft morning sunlight background, high quality photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5jbSsP5yEnHadiT-WEV7fGV07WCE--sY7SuqNuPA670fYBkoeYf4mxf9fnQDZv9JfWT6E8O8qCZZxILqXjI6JAlgydigNR3jRXovM5YAMBAf3i6ziBK_JWyrFz6N7eLH9M_3KZRqdv5OPoKK9sJeFUqZpt3qLJGY1zSKvNDekb2wj_hX03hCf6zzlcwxyVzbOC39P3A4Q2GmO9Psmad9dYwMAoVJq8mbUlPFHlRU"/>
+<div class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-title-md text-title-md text-on-surface truncate">Pak Mansyur</h2>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;" title="Terverifikasi">verified</span>
+</div>
+<p class="text-text-tertiary font-label-sm text-label-sm truncate">NIK BTNK #8824-LL • Patrol Alpha Loh Liang</p>
+<div class="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">school</span>
+<span class="truncate">Naturalist Guide HPI &amp; BTNK</span>
+</div>
+</div>
+</div>
+<!-- Completed Trek Brief -->
+<div class="mt-4 pt-3.5 bg-surface-low rounded-xl p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[20px] flex-shrink-0">hiking</span>
+<span class="font-body-strong text-body-strong truncate">Medium Track Loh Liang</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold flex-shrink-0">2.5 km • 1j 25m</span>
+</div>
+<div class="flex items-center justify-between text-text-tertiary font-label-sm text-label-sm">
+<span class="truncate">Tamu: Rombongan Andi Pratama (4 Pax)</span>
+<span class="text-success-text font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Sukses Terkawal
+          </span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-gutter flex flex-col gap-5 mt-4">
+<!-- Star Rating & Impression -->
+<section class="bg-surface-lowest rounded-2xl p-space-lg shadow-sm flex flex-col items-center text-center">
+<span class="text-text-tertiary font-label-md text-label-md tracking-wider uppercase mb-1">Pengalaman Pengawalan Satwa</span>
+<h3 class="font-title-md text-title-md text-on-surface mb-3">Bagaimana Kinerja Pak Mansyur?</h3>
+<!-- Interactive 5-Stars -->
+<div class="flex items-center justify-center gap-2 py-1" id="star-rating-container">
+<button aria-label="1 Bintang" class="star-btn text-cta hover:scale-110 active:scale-95 transition-transform" data-star="1" type="button">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button aria-label="2 Bintang" class="star-btn text-cta hover:scale-110 active:scale-95 transition-transform" data-star="2" type="button">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button aria-label="3 Bintang" class="star-btn text-cta hover:scale-110 active:scale-95 transition-transform" data-star="3" type="button">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button aria-label="4 Bintang" class="star-btn text-cta hover:scale-110 active:scale-95 transition-transform" data-star="4" type="button">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button aria-label="5 Bintang" class="star-btn text-cta hover:scale-110 active:scale-95 transition-transform" data-star="5" type="button">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</div>
+<div class="mt-2.5 px-3 py-1 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed font-body-strong text-body-strong inline-flex items-center gap-1.5 shadow-sm">
+<span class="text-cta">★ 5.0</span>
+<span>•</span>
+<span id="rating-status-text">Luar Biasa &amp; Sangat Aman</span>
+</div>
+<!-- Specific Compliments Tags -->
+<div class="w-full mt-5 text-left">
+<p class="font-label-md text-label-md text-text-tertiary mb-2.5">Poin Keunggulan Ranger (Pilih yang sesuai):</p>
+<div class="flex flex-wrap gap-2" id="tags-container">
+<button class="compliment-tag active px-3 py-1.5 rounded-full bg-primary-tint text-primary text-label-sm font-label-md flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">health_and_safety</span>
+<span>Sangat Menjaga Jarak Aman</span>
+</button>
+<button class="compliment-tag active px-3 py-1.5 rounded-full bg-primary-tint text-primary text-label-sm font-label-md flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">record_voice_over</span>
+<span>Penjelasan Ekologi Sangat Hidup</span>
+</button>
+<button class="compliment-tag px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-md flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span>Peka Kondisi Fisik Rombongan</span>
+</button>
+<button class="compliment-tag active px-3 py-1.5 rounded-full bg-primary-tint text-primary text-label-sm font-label-md flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Spotting Satwa Liar Cepat</span>
+</button>
+<button class="compliment-tag px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-md flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">history_edu</span>
+<span>Ramah &amp; Berwawasan Budaya Komodo</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Review Text & Public Wall Toggle -->
+<section class="bg-surface-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<label class="font-title-md text-title-md text-on-surface" for="review-textarea">Pesan Apresiasi</label>
+<span class="font-label-sm text-label-sm text-text-tertiary">Opsional</span>
+</div>
+<div class="relative w-full">
+<textarea class="w-full p-3.5 bg-surface-low rounded-xl text-on-surface font-body-md text-body-md placeholder:text-text-tertiary focus:outline-none focus:bg-surface-lowest focus:shadow-md transition-all resize-none" id="review-textarea" placeholder="Tuliskan pesan kesan atau apresiasi untuk Pak Mansyur..." rows="3"></textarea>
+</div>
+<!-- Quick Chips -->
+<div class="flex flex-col gap-1.5">
+<span class="text-label-sm font-label-sm text-text-tertiary">Inspirasi cepat:</span>
+<div class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+<button class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface text-label-sm font-label-sm hover:bg-surface-container-high active:scale-95 transition-all text-left" onclick="appendQuickChip('Terima kasih atas cerita kubangan komodo!')" type="button">
+            "Terima kasih atas cerita kubangan komodo!"
+          </button>
+<button class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface text-label-sm font-label-sm hover:bg-surface-container-high active:scale-95 transition-all text-left" onclick="appendQuickChip('Sangat tenang saat reptil mendekat')" type="button">
+            "Sangat tenang saat reptil mendekat"
+          </button>
+<button class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface text-label-sm font-label-sm hover:bg-surface-container-high active:scale-95 transition-all text-left" onclick="appendQuickChip('Pengalaman tak terlupakan bagi keluarga kami')" type="button">
+            "Pengalaman tak terlupakan bagi keluarga kami"
+          </button>
+</div>
+</div>
+<!-- Public Hall of Honor Switch -->
+<div class="mt-2 pt-3 bg-surface-low rounded-xl p-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">public</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-body-strong text-on-surface truncate">Tampilkan di Papan Apresiasi</span>
+<span class="font-label-sm text-label-sm text-text-tertiary truncate">Dipajang di Visitor Center Loh Liang</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+<input checked="" class="sr-only peer" id="public-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</section>
+<!-- Digital Tip Section -->
+<section class="bg-surface-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cta text-[22px]" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<h3 class="font-title-md text-title-md text-on-surface">Apresiasi Tip Digital Sukarela</h3>
+</div>
+<p class="font-label-sm text-label-sm text-text-tertiary mt-1">
+          100% tip disalurkan langsung ke rekening Ranger &amp; kas santunan jagawana BTNK tanpa potongan aplikasi Sasacation.
+        </p>
+</div>
+<!-- Quick Preset Amounts -->
+<div class="grid grid-cols-2 gap-2.5">
+<button class="tip-card flex flex-col p-3 rounded-xl bg-surface-low text-left hover:bg-surface-container transition-all" data-amount="50000" type="button">
+<span class="font-label-sm text-label-sm text-text-tertiary">Ramah Singkat</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Rp 50.000</span>
+</button>
+<button class="tip-card active relative flex flex-col p-3 rounded-xl bg-secondary-fixed/40 text-left transition-all shadow-sm" data-amount="100000" type="button">
+<span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-cta text-white font-label-sm text-[10px] uppercase font-bold tracking-wide shadow-sm">
+            Rekomendasi Rombongan
+          </span>
+<span class="font-label-sm text-label-sm text-on-secondary-fixed">4 Pax Standar</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Rp 100.000</span>
+</button>
+<button class="tip-card flex flex-col p-3 rounded-xl bg-surface-low text-left hover:bg-surface-container transition-all" data-amount="150000" type="button">
+<span class="font-label-sm text-label-sm text-text-tertiary">Dedikasi Tinggi</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Rp 150.000</span>
+</button>
+<button class="tip-card flex flex-col p-3 rounded-xl bg-surface-low text-left hover:bg-surface-container transition-all" data-amount="200000" type="button">
+<span class="font-label-sm text-label-sm text-text-tertiary">Istimewa &amp; Protektif</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Rp 200.000</span>
+</button>
+</div>
+<!-- Custom Input -->
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center font-body-strong text-body-strong text-text-tertiary pointer-events-none">Rp</span>
+<input class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-surface-low text-on-surface font-body-strong text-body-strong placeholder:text-text-tertiary focus:outline-none focus:bg-surface-lowest focus:shadow-inner transition-all" id="custom-tip-input" placeholder="Masukkan nominal apresiasi bebas..." type="number"/>
+</div>
+<!-- Payment Method Selection -->
+<div class="flex flex-col gap-2 mt-1">
+<span class="font-label-md text-label-md text-on-surface">Metode Pembayaran Tip</span>
+<!-- Sasa Travel Wallet -->
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 text-primary accent-primary" name="pay-method" type="radio" value="wallet"/>
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">account_balance_wallet</span>
+                Sasa Travel Wallet
+              </span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Saldo: <strong class="text-on-surface">Rp 450.000</strong> (Bebas Biaya)</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-success/10 text-success font-label-sm text-label-sm font-semibold">Cukup</span>
+</label>
+<!-- QRIS -->
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 text-primary accent-primary" name="pay-method" type="radio" value="qris"/>
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">qr_code_scanner</span>
+                QRIS Instan (GoPay / OVO / ShopeePay)
+              </span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Scan langsung via aplikasi perbankan apa saja</span>
+</div>
+</div>
+</label>
+<!-- Virtual Account -->
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 text-primary accent-primary" name="pay-method" type="radio" value="va"/>
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">account_balance</span>
+                Virtual Account Bank
+              </span>
+<span class="font-label-sm text-label-sm text-text-tertiary">BCA, Mandiri, BRI, BNI</span>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Settlement Breakdown -->
+<section class="bg-surface-container-low rounded-2xl p-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Apresiasi Tip Ranger</span>
+<span class="font-semibold text-on-surface" id="summary-subtotal">Rp 100.000</span>
+</div>
+<div class="flex items-center justify-between font-body-md text-body-md text-on-surface-variant">
+<span class="flex items-center gap-1">
+          Biaya Platform &amp; Transaksi
+          <span class="material-symbols-outlined text-[14px] text-text-tertiary">info</span>
+</span>
+<span class="text-success-text font-semibold">Rp 0 (Subsidi BTNK Care)</span>
+</div>
+<div class="pt-2 flex items-center justify-between text-on-surface">
+<span class="font-title-md text-title-md">Total Pembayaran</span>
+<span class="font-headline-md text-headline-md text-secondary" id="summary-total">Rp 100.000</span>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-3 pt-2">
+<button class="w-full h-14 rounded-2xl bg-cta text-on-secondary font-title-md text-title-md flex items-center justify-center gap-2 shadow-lg shadow-cta/25 hover:opacity-95 active:scale-[0.98] transition-all" id="btn-submit-tip" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<span id="cta-label">Kirim Ulasan &amp; Beri Tip Rp 100.000</span>
+</button>
+<button class="w-full h-12 rounded-2xl bg-surface-container text-on-surface-variant font-body-strong text-body-strong hover:bg-surface-container-high active:scale-[0.98] transition-all" id="btn-submit-only" type="button">
+        Hanya Kirim Ulasan (Tanpa Tip)
+      </button>
+</div>
+<!-- Official Trust Seal -->
+<div class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-lowest text-text-tertiary shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px] flex-shrink-0 mt-0.5">verified_user</span>
+<p class="font-label-sm text-label-sm leading-relaxed">
+        Terkoneksi langsung dengan sistem tanda kehormatan jagawana Balai Taman Nasional Komodo. Riwayat ulasan dan tip diaudit secara berkala untuk integritas ekowisata.
+      </p>
+</div>
+</div>
+</div>
+<script>
+  let currentTipAmount = 100000;
+
+  function formatIDR(val) {
+    return 'Rp ' + Number(val).toLocaleString('id-ID');
+  }
+
+  function updateTipSummary(amount) {
+    currentTipAmount = amount;
+    const formatted = formatIDR(amount);
+    const subtotalEl = document.getElementById('summary-subtotal');
+    const totalEl = document.getElementById('summary-total');
+    const ctaLabel = document.getElementById('cta-label');
+
+    if (subtotalEl) subtotalEl.textContent = formatted;
+    if (totalEl) totalEl.textContent = formatted;
+
+    if (ctaLabel) {
+      if (amount > 0) {
+        ctaLabel.textContent = `Kirim Ulasan & Beri Tip ${formatted}`;
+      } else {
+        ctaLabel.textContent = 'Kirim Ulasan Ranger';
+      }
+    }
+  }
+
+  // Tip Preset Card Interactions
+  const tipCards = document.querySelectorAll('.tip-card');
+  const customInput = document.getElementById('custom-tip-input');
+
+  tipCards.forEach(card => {
+    card.addEventListener('click', () => {
+      tipCards.forEach(c => {
+        c.classList.remove('active', 'bg-secondary-fixed/40', 'shadow-sm');
+        c.classList.add('bg-surface-low');
+      });
+      card.classList.add('active', 'bg-secondary-fixed/40', 'shadow-sm');
+      card.classList.remove('bg-surface-low');
+      
+      if (customInput) customInput.value = '';
+      const amount = parseInt(card.getAttribute('data-amount') || '0', 10);
+      updateTipSummary(amount);
+    });
+  });
+
+  if (customInput) {
+    customInput.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value || '0', 10);
+      tipCards.forEach(c => {
+        c.classList.remove('active', 'bg-secondary-fixed/40', 'shadow-sm');
+        c.classList.add('bg-surface-low');
+      });
+      updateTipSummary(isNaN(val) ? 0 : val);
+    });
+  }
+
+  // Star Rating Interaction
+  const starButtons = document.querySelectorAll('.star-btn');
+  const ratingStatusText = document.getElementById('rating-status-text');
+  const ratingLabels = {
+    1: 'Perlu Pelatihan Tambahan',
+    2: 'Cukup Standar',
+    3: 'Baik & Informatif',
+    4: 'Sangat Memuaskan & Waspada',
+    5: 'Luar Biasa & Sangat Aman'
+  };
+
+  starButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const rating = parseInt(btn.getAttribute('data-star') || '5', 10);
+      starButtons.forEach(s => {
+        const starNum = parseInt(s.getAttribute('data-star') || '0', 10);
+        const icon = s.querySelector('.material-symbols-outlined');
+        if (starNum <= rating) {
+          s.classList.remove('text-surface-container-highest');
+          s.classList.add('text-cta');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          s.classList.remove('text-cta');
+          s.classList.add('text-surface-container-highest');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+      if (ratingStatusText) {
+        ratingStatusText.textContent = ratingLabels[rating] || 'Luar Biasa';
+      }
+    });
+  });
+
+  // Compliment Tags Toggle
+  const complimentTags = document.querySelectorAll('.compliment-tag');
+  complimentTags.forEach(tag => {
+    tag.addEventListener('click', () => {
+      const isActive = tag.classList.contains('active');
+      if (isActive) {
+        tag.classList.remove('active', 'bg-primary-tint', 'text-primary');
+        tag.classList.add('bg-surface-container', 'text-on-surface-variant');
+      } else {
+        tag.classList.add('active', 'bg-primary-tint', 'text-primary');
+        tag.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      }
+    });
+  });
+
+  // Quick Chips Textarea Helper
+  function appendQuickChip(text) {
+    const area = document.getElementById('review-textarea');
+    if (area) {
+      if (area.value.trim().length > 0) {
+        area.value = area.value + ' ' + text;
+      } else {
+        area.value = text;
+      }
+      area.focus();
+    }
+  }
+
+  // Submission Micro-feedback
+  const btnSubmitTip = document.getElementById('btn-submit-tip');
+  const btnSubmitOnly = document.getElementById('btn-submit-only');
+
+  function showSuccessSplash(isWithTip) {
+    const mainWrapper = document.querySelector('.flex.flex-col.w-full');
+    if (!mainWrapper) return;
+    
+    const bannerMsg = isWithTip 
+      ? `Terima kasih! Ulasan & Apresiasi ${formatIDR(currentTipAmount)} telah diteruskan ke Pak Mansyur.`
+      : 'Terima kasih! Ulasan apresiasi telah diteruskan ke Pos Loh Liang.';
+
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-6 left-5 right-5 z-50 bg-primary text-on-primary p-4 rounded-2xl shadow-2xl flex items-center gap-3 animate-bounce';
+    toast.innerHTML = `
+      <span class="material-symbols-outlined text-[28px] text-primary-fixed" style="font-variation-settings: 'FILL' 1;">recommend</span>
+      <div class="flex flex-col text-left">
+        <span class="font-body-strong text-body-strong">Apresiasi Berhasil Dikirim!</span>
+        <span class="font-label-sm text-label-sm opacity-90">${bannerMsg}</span>
+      </div>
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.remove();
+    }, 4500);
+  }
+
+  if (btnSubmitTip) {
+    btnSubmitTip.addEventListener('click', () => showSuccessSplash(true));
+  }
+  if (btnSubmitOnly) {
+    btnSubmitOnly.addEventListener('click', () => showSuccessSplash(false));
+  }
+</script></main></body></html>

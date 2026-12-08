@@ -363,7 +363,7 @@ class DestinationDetailScreen extends StatelessWidget {
                                 color:
                                     AppTheme.surfaceContainerHigh,
                                 child: const Icon(Icons.image,
-                                    color: Colors.grey),
+                                    color: AppTheme.outline),
                               ),
                             ),
                           ),
@@ -420,7 +420,7 @@ class DestinationDetailScreen extends StatelessWidget {
       bottomNavigationBar: Container(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
         decoration: BoxDecoration(
-          color: AppTheme.surface.withOpacity(0.95),
+          color: AppTheme.surface.withValues(alpha: 0.95),
           boxShadow: AppTheme.floatingShadow,
         ),
         child: SafeArea(
@@ -469,7 +469,8 @@ class DestinationDetailScreen extends StatelessWidget {
                         : l10n.fun_directionsAction,
                     style: const TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.bold),
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.onCta),
                   ),
                 ),
               ),
@@ -527,7 +528,7 @@ class _ExperienceIndicator extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: AppTheme.primary.withOpacity(0.1),
+              color: AppTheme.primaryTint,
               borderRadius: BorderRadius.circular(AppTheme.radiusMd),
             ),
             child: Icon(icon, size: 18, color: AppTheme.primary),
@@ -625,7 +626,7 @@ class _InfoCard extends StatelessWidget {
         color: AppTheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(AppTheme.radiusLg),
         border:
-            Border.all(color: AppTheme.outlineVariant.withOpacity(0.4)),
+            Border.all(color: AppTheme.outlineVariant.withValues(alpha: 0.4)),
         boxShadow: AppTheme.softCardShadow,
       ),
       child: Column(children: rows),

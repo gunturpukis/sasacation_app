@@ -8,6 +8,7 @@ import 'package:sasacation/ui/hotels/featured_hotel_page.dart';
 import 'package:sasacation/ui/hotels/nearby_hotel_page.dart';
 import 'package:sasacation/ui/widget/category_widget.dart';
 import 'package:sasacation/ui/widget/gradient_image_card.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
 import 'package:sasacation/viewmodel/recommendation/recommendation_cubit.dart';
  
 /// HomeScreen — restyle mengikuti mockup `home_discover_destinations`.
@@ -132,6 +133,7 @@ class _TopBar extends StatelessWidget {
             // shortcut ke screen yang sudah nyata ada (bukan Drawer, tapi
             // menyelesaikan kebutuhan yang sama tanpa refactor Scaffold).
             onPressed: () => _showQuickMenu(context),
+            tooltip: 'Menu',
             icon: const Icon(Icons.menu, color: AppTheme.primary),
           ),
           Text('Sasacation',
@@ -139,17 +141,16 @@ class _TopBar extends StatelessWidget {
                   .textTheme
                   .headlineMedium
                   ?.copyWith(color: AppTheme.primary, fontSize: 22)),
+          // Sesuai mockup home: wordmark di tengah, avatar foto di kanan
+          // (lonceng tidak ditampilkan di header — notifikasi punya layar sendiri).
           GestureDetector(
-            // FIX dari TODO batch 1: sekarang benar-benar pindah ke tab
-            // Profile (index 3) lewat callback dari MainNavigation, bukan
-            // ke wishlist sebagai placeholder lagi.
             onTap: () => onNavigateToTab?.call(3),
             child: Container(
               width: 40,
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: AppTheme.primaryContainer, width: 2),
+                border: Border.all(color: AppTheme.primary, width: 2),
               ),
               child: const CircleAvatar(
                 backgroundColor: AppTheme.surfaceContainerHigh,
@@ -235,28 +236,28 @@ class _SearchBar extends StatelessWidget {
     return GestureDetector(
       onTap: () => context.push(AppRouter.searchResults),
       child: Container(
-        padding: const EdgeInsets.all(6),
+        height: 48,
+        padding: const EdgeInsets.symmetric(horizontal: AppTheme.spacingMd),
         decoration: BoxDecoration(
           color: AppTheme.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-          boxShadow: AppTheme.floatingShadow,
+          borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+          boxShadow: AppTheme.elevationSm,
         ),
         child: Row(
           children: [
-            const SizedBox(width: 10),
-            const Icon(Icons.search, color: AppTheme.primary, size: 20),
-            const SizedBox(width: 10),
+            const Icon(Icons.search, color: AppTheme.textTertiary, size: 20),
+            const SizedBox(width: AppTheme.spacingMd),
             Expanded(
               child: Text(l10n.fun_searchHint,
-                  style: TextStyle(color: AppTheme.outline, fontSize: 14)),
+                  style: const TextStyle(color: AppTheme.textTertiary, fontSize: 14)),
             ),
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: AppTheme.primaryContainer,
-                borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
+                color: AppTheme.primary,
+                borderRadius: BorderRadius.circular(AppTheme.radiusMd),
               ),
-              child: const Icon(Icons.tune, color: Colors.white, size: 18),
+              child: const Icon(Icons.tune, color: AppTheme.onPrimary, size: 20),
             ),
           ],
         ),
@@ -308,10 +309,29 @@ class _RecommendedSection extends StatelessWidget {
     return BlocBuilder<RecommendationCubit, RecommendationState>(
       builder: (context, state) {
         final l10n = AppLocalizations.of(context);
+
+        // Loading: shimmer skeleton horizontal (bukan spinner full-screen).
+        if (state is RecommendationLoading ||
+            state is RecommendationInitial) {
+          return SizedBox(
+            height: 260,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: 2,
+              separatorBuilder: (_, __) => const SizedBox(width: 16),
+              itemBuilder: (_, __) => const SizedBox(
+                width: 260,
+                child: SasaShimmerCard(height: 260),
+              ),
+            ),
+          );
+        }
+
+        // Error / kosong: fitur pelengkap → sembunyikan section (no fake data).
         if (state is! RecommendationLoaded || state.hotels.isEmpty) {
           return const SizedBox.shrink();
         }
- 
+
         return SizedBox(
           height: 260,
           child: ListView.separated(

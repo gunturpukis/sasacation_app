@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/explore_model.dart';
 import 'package:sasacation/route/approuter.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/explore/explore_bloc.dart';
 
@@ -17,28 +19,30 @@ class ExploreGrid extends StatelessWidget {
     return BlocBuilder<ExploreBloc, ExploreState>(
       builder: (context, state) {
         if (state is ExploreLoading || state is ExploreInitial) {
-          return const SizedBox(
-            height: 300,
-            child: Center(child: CircularProgressIndicator()),
+          return GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 15,
+              mainAxisSpacing: 15,
+              childAspectRatio: 0.75,
+            ),
+            itemCount: 4,
+            itemBuilder: (_, __) => const SasaShimmerCard(
+              height: double.infinity,
+              borderRadius: AppTheme.radiusCardOuter,
+            ),
           );
         }
         if (state is ExploreError) {
           return SizedBox(
-            height: 200,
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.wifi_off, size: 48, color: Colors.grey),
-                  const SizedBox(height: 12),
-                  Text(state.message, style: const TextStyle(color: Colors.grey)),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: () => context.read<ExploreBloc>().add(ExploreItemsRequested()),
-                    child: Text(l10n.common_retry),
-                  ),
-                ],
-              ),
+            height: 240,
+            child: SasaErrorStateView(
+              title: l10n.fun_emptyExploreTitle,
+              message: state.message,
+              onRetry: () =>
+                  context.read<ExploreBloc>().add(ExploreItemsRequested()),
             ),
           );
         }
@@ -46,20 +50,11 @@ class ExploreGrid extends StatelessWidget {
           final items = state.items;
           if (items.isEmpty) {
             return SizedBox(
-              height: 200,
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.search_off, size: 64, color: Colors.grey),
-                    const SizedBox(height: 10),
-                    Text(l10n.fun_emptyExploreTitle,
-                        style: const TextStyle(fontSize: 16, color: Colors.grey)),
-                    const SizedBox(height: 4),
-                    Text(l10n.fun_emptyExploreHint,
-                        style: const TextStyle(fontSize: 13, color: Colors.grey)),
-                  ],
-                ),
+              height: 240,
+              child: SasaEmptyStateView(
+                icon: Icons.search_off,
+                title: l10n.fun_emptyExploreTitle,
+                message: l10n.fun_emptyExploreHint,
               ),
             );
           }
@@ -109,11 +104,9 @@ class ExploreGridCard extends StatelessWidget {
       onTap: () => _onTap(context),
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(color: Colors.blueGrey.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 2)),
-          ],
+          color: AppTheme.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(AppTheme.radiusCardOuter),
+          boxShadow: AppTheme.elevationSm,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,7 +114,8 @@ class ExploreGridCard extends StatelessWidget {
             Stack(
               children: [
                 ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                  borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(AppTheme.radiusCardOuter)),
                   child: Image.network(
                     item.image,
                     height: 140,
@@ -129,8 +123,9 @@ class ExploreGridCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     errorBuilder: (_, _, _) => Container(
                       height: 140,
-                      color: Colors.grey.shade200,
-                      child: const Icon(Icons.image_not_supported, color: Colors.grey),
+                      color: AppTheme.surfaceContainerHigh,
+                      child: const Icon(Icons.image_not_supported,
+                          color: AppTheme.outline),
                     ),
                   ),
                 ),
@@ -139,14 +134,20 @@ class ExploreGridCard extends StatelessWidget {
                   top: 8, right: 8,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+                    decoration: BoxDecoration(
+                      color: AppTheme.surfaceContainerLowest,
+                      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.star, color: Colors.amber, size: 12),
+                        const Icon(Icons.star, color: AppTheme.ratingColor, size: 12),
                         const SizedBox(width: 4),
                         Text(item.rating.toStringAsFixed(1),
-                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                            style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.onSurface)),
                       ],
                     ),
                   ),
@@ -156,9 +157,15 @@ class ExploreGridCard extends StatelessWidget {
                   bottom: 8, left: 8,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(color: AppTheme.primaryColor, borderRadius: BorderRadius.circular(12)),
+                    decoration: BoxDecoration(
+                      color: AppTheme.primary,
+                      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                    ),
                     child: Text(item.category,
-                        style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w500)),
+                        style: const TextStyle(
+                            color: AppTheme.onPrimary,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600)),
                   ),
                 ),
               ],
@@ -169,15 +176,17 @@ class ExploreGridCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(item.name,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.titleLarge,
                       maxLines: 1, overflow: TextOverflow.ellipsis),
                   Row(
                     children: [
-                      const Icon(Icons.location_on, size: 12, color: Colors.grey),
+                      const Icon(Icons.location_on_outlined,
+                          size: 12, color: AppTheme.textTertiary),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(item.location,
-                            style: const TextStyle(fontSize: 11, color: Colors.grey),
+                            style: const TextStyle(
+                                fontSize: 11, color: AppTheme.textTertiary),
                             maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                     ],
@@ -189,24 +198,31 @@ class ExploreGridCard extends StatelessWidget {
                       children: [
                         MoneyText(item.price,
                             style: const TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.accentColor)),
                         if (item.type == 'hotel')
-                          Text(l10n.common_perNight, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                          Text(l10n.common_perNight,
+                              style: const TextStyle(
+                                  fontSize: 12, color: AppTheme.textTertiary)),
                         if (item.type == 'restaurant')
-                          Text(l10n.fun_perPerson, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                          Text(l10n.fun_perPerson,
+                              style: const TextStyle(
+                                  fontSize: 12, color: AppTheme.textTertiary)),
                       ],
                     ),
                   ] else ...[
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: AppTheme.secondaryColor.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(8),
+                        color: AppTheme.secondaryContainer.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
                       ),
                       child: Text(l10n.fun_freeLabel,
-                          style: TextStyle(
-                              fontSize: 10, fontWeight: FontWeight.w500,
-                              color: AppTheme.secondaryColor)),
+                          style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppTheme.accentColor)),
                     ),
                   ],
                 ],

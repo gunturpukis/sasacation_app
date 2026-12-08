@@ -5,6 +5,7 @@ import 'package:sasacation/data/model/package_model.dart';
 import 'package:sasacation/data/repo/package_repository.dart';
 import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/ui/packages/package_widgets.dart';
+import 'package:sasacation/ui/widget/payment_pending_banner.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PackageBookingDetailScreen extends StatefulWidget {
@@ -219,8 +220,12 @@ class _PackageBookingDetailScreenState
                         const SizedBox(height: 16),
                       ],
                       if (detail.booking.status == 'pending') ...[
+                        PaymentPendingBanner(
+                          expiresAt: detail.booking.expiresAt,
+                        ),
+                        const SizedBox(height: 12),
                         SizedBox(
-                          height: 50,
+                          height: 56,
                           child: ElevatedButton.icon(
                             onPressed: _paying ? null : _pay,
                             icon: _paying
@@ -229,7 +234,7 @@ class _PackageBookingDetailScreenState
                                     width: 18,
                                     child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        color: Colors.white),
+                                        color: AppTheme.onPrimary),
                                   )
                                 : const Icon(Icons.lock_outline),
                             label: Text(l10n.pkg_payNow),

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try {
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "surface": "#fcf9f8",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-container": "#f0eded",
+                    "surface-container-high": "#eae7e7",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#006565",
+                    "primary-container": "#008080",
+                    "primary-tint": "#e3fffe",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "secondary": "#ab3500",
+                    "secondary-container": "#fe6a34",
+                    "tertiary": "#00665a",
+                    "tertiary-container": "#e4fff8",
+                    "on-surface": "#1b1c1c",
+                    "on-surface-variant": "#3e4949",
+                    "outline": "#6e7979",
+                    "outline-variant": "#bdc9c8",
+                    "cta": "#fe6a34",
+                    "success": "#16a34a",
+                    "success-text": "#15803d"
+                },
+                fontFamily: {
+                    sans: ["Plus Jakarta Sans", "sans-serif"]
+                },
+                borderRadius: {
+                    'xl': '0.75rem',
+                    '2xl': '1rem',
+                    '3xl': '1.25rem'
+                }
+            }
+        }
+    };
+} catch(_e) {}</script><meta charset="utf-8"/></head><body class="bg-surface text-on-surface min-h-screen font-sans pb-36 antialiased selection:bg-primary-tint selection:text-primary">
+<!-- Sticky Header & Dynamic Seat Hold Countdown -->
+<header class="bg-surface/95 backdrop-blur-md sticky top-0 w-full z-40 border-b border-outline-variant/30 shadow-[0_1px_4px_rgba(0,0,0,0.03)]">
+<div class="flex items-center justify-between px-4 h-16 max-w-lg mx-auto w-full">
+<button aria-label="Kembali" class="w-10 h-10 flex items-center justify-center hover:bg-surface-container rounded-full transition-all active:scale-95 text-on-surface" onclick="window.history.back()">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div class="flex-1 text-center px-2">
+<h1 class="text-base font-bold text-on-surface leading-tight">Konfirmasi Pemesanan</h1>
+<p class="text-[11px] font-medium text-primary">PT Nusa Bahari Tours • <span class="font-mono text-on-surface-variant">#ORG-8821</span></p>
+</div>
+<div class="w-10 flex items-center justify-end">
+<span class="material-symbols-outlined text-primary text-xl">verified_user</span>
+</div>
+</div>
+<!-- Countdown Notice Banner for Atomic Seat Hold -->
+<div class="bg-secondary-container/10 border-t border-secondary-container/20 px-4 py-2">
+<div class="max-w-lg mx-auto flex items-center justify-center gap-2 text-xs font-semibold text-secondary">
+<span class="material-symbols-outlined text-[16px] animate-pulse">timer</span>
+<span>Kursi Ditahan Sementara: <span class="font-mono font-bold tracking-wider" id="countdownTimer">14:59</span></span>
+<span class="text-[11px] font-normal text-on-surface-variant hidden sm:inline">(Selesaikan checkout sebelum kursi dirilis)</span>
+</div>
+</div>
+</header>
+<main class="px-4 pt-4 max-w-lg mx-auto flex flex-col gap-4">
+<!-- 1. Selected Package & Departure Batch Card -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-container shrink-0 relative">
+<img alt="Phinisi Samudra 01 Labuan Bajo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA66taE4y3VVuADxxJVq82sjB5on8yzZwHVt3YoeehL_3_KOaxuiO-0B-HKRWP8Ii-UxC83hITHOP0L2Rnub-rNA3kElHjHBIiRUw2jjeN4I2s9OYx5pqkqaj2RF7WpHGB42-7hGUQ6oJN7Np_iHEZ_TSdwIYY4Mq4umneM5pXeh0qRizh2FAO6ACFxYLCsHJQhu2CZM5h_P9NTp2OAIE5dEluo1MmLfnUCjGqjR68_Ve3JcB1VeOQyQOBtVtgWbWMh9cn9RImFr1w"/>
+<span class="absolute bottom-1 left-1 bg-black/60 backdrop-blur-xs text-[9px] font-bold text-white px-1.5 py-0.5 rounded">4D3N</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-md uppercase tracking-wider">B2B Liveaboard</span>
+<span class="text-[11px] font-medium text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">star</span> 4.9
+                    </span>
+</div>
+<h2 class="text-sm font-bold text-on-surface leading-snug line-clamp-2">Eksplorasi Labuan Bajo &amp; Komodo Dragon 4D3N</h2>
+<p class="text-xs text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs text-primary">sailing</span>
+<span class="truncate">Phinisi Samudra 01 • Master Cabin &amp; Shared</span>
+</p>
+</div>
+</div>
+<div class="h-px bg-outline-variant/30"></div>
+<!-- Departure Batch & Guide Metadata -->
+<div class="bg-surface-container-low rounded-xl p-3 flex flex-col gap-2 text-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">calendar_month</span>
+<div>
+<p class="font-bold text-on-surface">Batch: 18 - 21 Okt 2026</p>
+<p class="text-[10px] font-mono text-on-surface-variant">DEP-LBN-261018</p>
+</div>
+</div>
+<button class="text-xs font-bold text-primary hover:underline" type="button">Ubah Jadwal</button>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-outline-variant/20 text-[11px]">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-secondary">support_agent</span>
+<span>Wayan Sukadana (Tour Leader)</span>
+</div>
+<span class="text-red-700 bg-red-50 font-semibold px-2 py-0.5 rounded-full text-[10px]">Tersisa 2 Kursi Tersedia</span>
+</div>
+</div>
+</section>
+<!-- 2. Detail Alokasi Kursi (Atomic Seat Allocation) -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">event_seat</span>
+<h3 class="text-xs font-bold text-on-surface uppercase tracking-wide">Alokasi Kursi Terpilih (4 Kursi)</h3>
+</div>
+<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping"></span> Locked
+            </span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2.5 rounded-xl bg-surface border border-outline-variant/40 flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary-container text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">M1</div>
+<div class="min-w-0">
+<p class="text-xs font-bold truncate">M-01 (Master)</p>
+<p class="text-[10px] text-on-surface-variant">Dewasa Utama</p>
+</div>
+</div>
+<div class="p-2.5 rounded-xl bg-surface border border-outline-variant/40 flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary-container text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">M2</div>
+<div class="min-w-0">
+<p class="text-xs font-bold truncate">M-02 (Master)</p>
+<p class="text-[10px] text-on-surface-variant">Dewasa</p>
+</div>
+</div>
+<div class="p-2.5 rounded-xl bg-surface border border-outline-variant/40 flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-secondary-container text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">EB1</div>
+<div class="min-w-0">
+<p class="text-xs font-bold truncate">Extra Bed M-01</p>
+<p class="text-[10px] text-on-surface-variant">Anak (Child)</p>
+</div>
+</div>
+<div class="p-2.5 rounded-xl bg-surface border border-outline-variant/40 flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-secondary-container text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">EB2</div>
+<div class="min-w-0">
+<p class="text-xs font-bold truncate">Extra Bed M-01</p>
+<p class="text-[10px] text-on-surface-variant">Balita (Toddler)</p>
+</div>
+</div>
+</div>
+<div class="bg-primary/5 rounded-xl p-2.5 flex items-center gap-2 text-[11px] text-primary">
+<span class="material-symbols-outlined text-sm shrink-0">lock</span>
+<span class="leading-tight">4 Kursi terkunci otomatis di sistem operator (Atomic Concurrency Safeguard).</span>
+</div>
+</section>
+<!-- 3. Data Pemesan & Manifest Penumpang (Multi-Participant) -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">badge</span>
+<h3 class="text-xs font-bold text-on-surface uppercase tracking-wide">Data Pemesan &amp; Manifest KSOP</h3>
+</div>
+<button class="text-xs font-bold text-primary hover:underline flex items-center gap-0.5" type="button">
+<span class="material-symbols-outlined text-xs">edit</span> Edit Data
+            </button>
+</div>
+<!-- Lead Booker Card -->
+<div class="p-3 bg-surface rounded-xl border border-outline-variant/40">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold uppercase bg-primary text-white px-2 py-0.5 rounded">Pemesan Utama</span>
+<span class="material-symbols-outlined text-xs text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="text-[11px] font-mono text-on-surface-variant">+62 812-8899-7711</span>
+</div>
+<p class="text-sm font-bold text-on-surface">Andi Pratama</p>
+<p class="text-xs text-on-surface-variant">andi.pratama@gmail.com</p>
+</div>
+<!-- Participants List Manifest -->
+<div class="space-y-2 mt-1">
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Manifest Peserta Kapal (4 Orang):</p>
+<!-- Pax 1 -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex items-start justify-between text-xs">
+<div>
+<div class="font-bold text-on-surface flex items-center gap-1.5">
+<span>1. Andi Pratama</span>
+<span class="text-[9px] bg-white border border-outline-variant/40 px-1 rounded text-on-surface-variant">Dewasa</span>
+</div>
+<p class="text-[11px] text-on-surface-variant font-mono mt-0.5">NIK: 3174051208900003</p>
+</div>
+<span class="px-2 py-0.5 bg-white rounded font-bold text-[10px] text-primary border border-outline-variant/30">Life Jacket: L</span>
+</div>
+<!-- Pax 2 -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex items-start justify-between text-xs">
+<div>
+<div class="font-bold text-on-surface flex items-center gap-1.5">
+<span>2. Clara S.</span>
+<span class="text-[9px] bg-white border border-outline-variant/40 px-1 rounded text-on-surface-variant">Dewasa</span>
+</div>
+<p class="text-[11px] text-on-surface-variant font-mono mt-0.5">NIK: 3174055509920001</p>
+<p class="text-[10px] text-amber-700 mt-0.5 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[11px]">restaurant</span> Alergi: Seafood ringan
+                    </p>
+</div>
+<span class="px-2 py-0.5 bg-white rounded font-bold text-[10px] text-primary border border-outline-variant/30">Life Jacket: M</span>
+</div>
+<!-- Pax 3 -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex items-start justify-between text-xs">
+<div>
+<div class="font-bold text-on-surface flex items-center gap-1.5">
+<span>3. Kenzo Pratama</span>
+<span class="text-[9px] bg-white border border-outline-variant/40 px-1 rounded text-on-surface-variant">Anak</span>
+</div>
+<p class="text-[11px] text-on-surface-variant font-mono mt-0.5">Identitas: Kartu Identitas Anak (KIA)</p>
+</div>
+<span class="px-2 py-0.5 bg-white rounded font-bold text-[10px] text-primary border border-outline-variant/30">Life Jacket: S</span>
+</div>
+<!-- Pax 4 -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex items-start justify-between text-xs">
+<div>
+<div class="font-bold text-on-surface flex items-center gap-1.5">
+<span>4. Keisha Pratama</span>
+<span class="text-[9px] bg-white border border-outline-variant/40 px-1 rounded text-on-surface-variant">Balita</span>
+</div>
+<p class="text-[11px] text-on-surface-variant font-mono mt-0.5">Identitas: KIA Balita</p>
+</div>
+<span class="px-2 py-0.5 bg-white rounded font-bold text-[10px] text-primary border border-outline-variant/30">Life Jacket: XS</span>
+</div>
+</div>
+<button class="w-full py-2 border border-dashed border-primary/40 rounded-xl text-primary font-bold text-xs hover:bg-primary/5 transition-colors flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-sm">assignment_add</span>
+            + Edit Data Penumpang (Manifest KSOP)
+        </button>
+</section>
+<!-- 4. Metode Pembayaran Resmi (Midtrans PG - IDR Canonical) -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">account_balance_wallet</span>
+<h3 class="text-xs font-bold text-on-surface uppercase tracking-wide">Metode Pembayaran (Midtrans PG)</h3>
+</div>
+<span class="text-[10px] font-mono text-on-surface-variant font-semibold">IDR Canonical</span>
+</div>
+<div class="space-y-2" id="paymentOptions">
+<!-- Option 1: QRIS (Selected) -->
+<label class="payment-card flex items-center justify-between p-3.5 rounded-xl border-2 border-primary bg-primary-tint/20 cursor-pointer transition-all">
+<div class="flex items-center gap-3">
+<input checked="" class="text-primary focus:ring-0 w-4 h-4" name="payment_method" type="radio" value="qris"/>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-bold text-xs text-on-surface">QRIS (Gopay, ShopeePay, BCA QR)</span>
+<span class="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-1.5 py-0.2 rounded">Instan</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Biaya MDR 0.7% • Verifikasi Instan Otomatis</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">qr_code_2</span>
+</label>
+<!-- Option 2: BCA Virtual Account -->
+<label class="payment-card flex items-center justify-between p-3.5 rounded-xl border border-outline-variant/40 bg-surface cursor-pointer hover:border-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<input class="text-primary focus:ring-0 w-4 h-4" name="payment_method" type="radio" value="bca_va"/>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-bold text-xs text-on-surface">BCA Virtual Account</span>
+<span class="bg-blue-100 text-blue-800 text-[9px] font-bold px-1.5 py-0.2 rounded font-mono">BCA</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Verifikasi Otomatis 24 Jam</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-xl">account_balance</span>
+</label>
+<!-- Option 3: Mandiri Virtual Account -->
+<label class="payment-card flex items-center justify-between p-3.5 rounded-xl border border-outline-variant/40 bg-surface cursor-pointer hover:border-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<input class="text-primary focus:ring-0 w-4 h-4" name="payment_method" type="radio" value="mandiri_va"/>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-bold text-xs text-on-surface">Mandiri Virtual Account</span>
+<span class="bg-amber-100 text-amber-800 text-[9px] font-bold px-1.5 py-0.2 rounded font-mono">MANDIRI</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Konfirmasi real-time tanpa upload bukti</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-xl">payments</span>
+</label>
+<!-- Option 4: Kartu Kredit / Debit -->
+<label class="payment-card flex items-center justify-between p-3.5 rounded-xl border border-outline-variant/40 bg-surface cursor-pointer hover:border-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<input class="text-primary focus:ring-0 w-4 h-4" name="payment_method" type="radio" value="cc"/>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-bold text-xs text-on-surface">Kartu Kredit / Debit (3D Secure)</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Visa, Mastercard, JCB berlisensi Bank Indonesia</p>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[9px] font-bold bg-slate-800 text-white px-1.5 py-0.5 rounded font-mono">VISA</span>
+<span class="text-[9px] font-bold bg-red-600 text-white px-1.5 py-0.5 rounded font-mono">MC</span>
+</div>
+</label>
+</div>
+</section>
+<!-- 5. Rincian Pembayaran (IDR Canonical Breakdown) -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-bold text-on-surface uppercase tracking-wide">Rincian Pembayaran</h3>
+<span class="text-[10px] font-bold px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-md">Voucher Aktif</span>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex justify-between items-center">
+<div class="text-on-surface-variant">
+<p class="font-medium">2x Paket Dewasa (4D3N)</p>
+<p class="text-[10px] font-mono">@ Rp 9.500.000</p>
+</div>
+<p class="font-bold text-on-surface font-mono">Rp 19.000.000</p>
+</div>
+<div class="flex justify-between items-center">
+<div class="text-on-surface-variant">
+<p class="font-medium">2x Paket Anak (Extra Bed)</p>
+<p class="text-[10px] font-mono">@ Rp 4.000.000</p>
+</div>
+<p class="font-bold text-on-surface font-mono">Rp 8.000.000</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="font-medium text-on-surface-variant">Biaya Konservasi &amp; Retribusi TN Komodo (4 Pax)</p>
+<p class="font-bold text-on-surface font-mono">Rp 1.500.000</p>
+</div>
+<div class="flex justify-between items-center text-emerald-700">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">sell</span>
+<div>
+<p class="font-semibold">Diskon Promo Bahari</p>
+<p class="text-[10px] font-mono">PROMO-BAHARI-OKT</p>
+</div>
+</div>
+<p class="font-bold font-mono">-Rp 9.500.000</p>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<p class="font-medium">Biaya Layanan &amp; MDR Midtrans</p>
+<span class="font-semibold text-emerald-700 text-[11px] bg-emerald-50 px-1.5 py-0.2 rounded">Bebas Biaya (Ditanggung Operator)</span>
+</div>
+<div class="h-px bg-outline-variant/30 my-1"></div>
+<div class="flex justify-between items-baseline pt-1">
+<div>
+<p class="text-sm font-bold text-on-surface">TOTAL TAGIHAN (IDR)</p>
+<p class="text-[10px] text-on-surface-variant">Termasuk PPN &amp; Retribusi Balai TN Komodo</p>
+</div>
+<p class="text-lg font-extrabold text-primary font-mono tracking-tight">Rp 19.000.000</p>
+</div>
+</div>
+</section>
+<!-- 6. Ketentuan & Keamanan Regulasi Kapal (KSOP & Jasa Raharja) -->
+<section class="bg-surface-container-low rounded-2xl p-4 border border-outline-variant/40 space-y-2.5 text-xs text-on-surface-variant">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-lg shrink-0">gavel</span>
+<div class="leading-relaxed">
+<p class="font-bold text-on-surface">Regulasi Manifest KSOP &amp; Asuransi Jasa Raharja</p>
+<p class="text-[11px] mt-0.5">
+                    Data manifest penumpang wajib sesuai KTP/Paspor dan terkunci <strong>12 jam sebelum keberangkatan</strong> untuk penerbitan Surat Persetujuan Berlayar (SPB) Syahbandar Labuan Bajo.
+                </p>
+</div>
+</div>
+<div class="h-px bg-outline-variant/20"></div>
+<p class="text-[11px] leading-relaxed">
+            Dengan melanjutkan, Anda menyetujui <a class="text-primary font-bold underline" href="#">Syarat &amp; Ketentuan Pembatalan Resmi PT Nusa Bahari Tours</a> serta protokol keselamatan pelayaran laut.
+        </p>
+</section>
+</main>
+<!-- 7. Sticky Bottom Action Bar with Midtrans Trigger -->
+<footer class="fixed bottom-0 inset-x-0 bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant/30 z-40 p-4 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+<div class="max-w-lg mx-auto flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">Total Pembayaran (4 Peserta):</p>
+<p class="text-xl font-extrabold text-primary font-mono">Rp 19.000.000</p>
+</div>
+<div class="text-right">
+<span class="text-[10px] bg-secondary-container/10 text-secondary font-bold px-2 py-0.5 rounded-full inline-block">
+                    Kunci Kursi: <span class="font-mono" id="bottomCountdown">14:59</span>
+</span>
+</div>
+</div>
+<button class="w-full bg-secondary-container hover:bg-secondary text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-secondary-container/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-sm tracking-wide" id="payButton" onclick="triggerMidtransSimulation()">
+<span class="material-symbols-outlined text-lg">lock</span>
+<span>Bayar via Midtrans Snap (14:59)</span>
+</button>
+<p class="text-center text-[10px] text-on-surface-variant flex items-center justify-center gap-1 font-medium">
+<span class="material-symbols-outlined text-xs text-primary">lock</span>
+<span>256-bit SSL • Enkripsi Midtrans PG • Jaminan Kursi Atomic</span>
+</p>
+</div>
+</footer>
+<!-- Midtrans Snap Simulation Modal Overlay -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none transition-opacity duration-300" id="snapModal">
+<div class="bg-surface-container-lowest w-full max-w-sm rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl flex flex-col items-center text-center transform transition-transform duration-300 translate-y-8 sm:translate-y-0">
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-3xl animate-bounce">qr_code_scanner</span>
+</div>
+<h3 class="text-base font-bold text-on-surface mb-1">Midtrans Snap Gateway</h3>
+<p class="text-xs text-on-surface-variant mb-4">Mempersiapkan transaksi QRIS IDR 19.000.000 untuk <strong>PT Nusa Bahari Tours</strong>...</p>
+<div class="w-full bg-surface-container-low p-4 rounded-2xl border border-outline-variant/30 mb-5 text-left text-xs font-mono">
+<div class="flex justify-between py-1 border-b border-outline-variant/20">
+<span class="text-on-surface-variant">Order ID:</span>
+<span class="font-bold text-on-surface">NBT-202610-8821</span>
+</div>
+<div class="flex justify-between py-1 border-b border-outline-variant/20">
+<span class="text-on-surface-variant">Metode:</span>
+<span class="font-bold text-primary">QRIS Dynamic (Instan)</span>
+</div>
+<div class="flex justify-between py-1">
+<span class="text-on-surface-variant">Total:</span>
+<span class="font-bold text-on-surface">Rp 19.000.000</span>
+</div>
+</div>
+<div class="flex gap-2 w-full">
+<button class="flex-1 py-3 bg-surface-container rounded-xl font-bold text-xs text-on-surface hover:bg-surface-container-high transition-colors" onclick="closeMidtransSimulation()">
+                Batal
+            </button>
+<button class="flex-1 py-3 bg-primary text-white rounded-xl font-bold text-xs hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-1" onclick="confirmSuccess()">
+<span>Simulasi Bayar</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Success Confirmation Toast / Modal -->
+<div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" id="successOverlay">
+<div class="bg-surface-container-lowest rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl border border-emerald-200">
+<div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-3">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface">Pembayaran Berhasil!</h4>
+<p class="text-xs text-on-surface-variant mt-1 mb-4">
+            E-Ticket &amp; SPB Manifest untuk 4 Peserta telah diterbitkan oleh PT Nusa Bahari Tours.
+        </p>
+<div class="text-[11px] bg-surface-container p-2.5 rounded-xl font-mono text-left mb-4">
+<p><strong>Booking Ref:</strong> NBT-LBN-88219</p>
+<p><strong>Status:</strong> Terkonfirmasi KSOP</p>
+</div>
+<button class="w-full bg-primary text-white font-bold py-3 rounded-xl text-xs" onclick="window.location.reload()">
+            Lihat Tiket &amp; Voucher
+        </button>
+</div>
+</div>
+<script>
+    // Countdown Timer Simulation (14:59)
+    let totalSeconds = 14 * 60 + 59;
+    const countdownEl = document.getElementById('countdownTimer');
+    const bottomCountdownEl = document.getElementById('bottomCountdown');
+    const payBtn = document.getElementById('payButton');
+
+    function updateCountdown() {
+        if (totalSeconds <= 0) {
+            countdownEl.innerText = '00:00';
+            bottomCountdownEl.innerText = '00:00';
+            payBtn.innerText = 'Waktu Habis (Kursi Dirilis)';
+            payBtn.disabled = true;
+            payBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            return;
+        }
+        const m = Math.floor(totalSeconds / 60);
+        const s = totalSeconds % 60;
+        const formatted = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        countdownEl.innerText = formatted;
+        bottomCountdownEl.innerText = formatted;
+        payBtn.querySelector('span:last-child').innerText = `Bayar via Midtrans Snap (${formatted})`;
+        totalSeconds--;
+    }
+    setInterval(updateCountdown, 1000);
+
+    // Dynamic Payment selection styling toggle
+    const paymentCards = document.querySelectorAll('.payment-card');
+    paymentCards.forEach(card => {
+        card.addEventListener('click', function() {
+            paymentCards.forEach(c => {
+                c.classList.remove('border-2', 'border-primary', 'bg-primary-tint/20');
+                c.classList.add('border', 'border-outline-variant/40', 'bg-surface');
+            });
+            this.classList.remove('border', 'border-outline-variant/40', 'bg-surface');
+            this.classList.add('border-2', 'border-primary', 'bg-primary-tint/20');
+            const radio = this.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+        });
+    });
+
+    // Midtrans Snap Simulation
+    function triggerMidtransSimulation() {
+        const modal = document.getElementById('snapModal');
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeMidtransSimulation() {
+        const modal = document.getElementById('snapModal');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function confirmSuccess() {
+        closeMidtransSimulation();
+        setTimeout(() => {
+            const success = document.getElementById('successOverlay');
+            success.classList.remove('opacity-0', 'pointer-events-none');
+        }, 300);
+    }
+</script>
+</body></html>

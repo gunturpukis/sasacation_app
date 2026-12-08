@@ -195,7 +195,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get common_ok => 'OK';
 
   @override
-  String get common_perNight => ' / night';
+  String get common_perNight => ' / malam';
 
   @override
   String get common_retry => 'Coba Lagi';
@@ -729,7 +729,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get fun_savedCardsTitle => 'Kartu Tersimpan';
 
   @override
-  String get fun_searchHint => 'Search destinations, villas, or activities...';
+  String get fun_searchHint => 'Cari destinasi, vila, atau aktivitas...';
 
   @override
   String get fun_searchHotelHint => 'Cari hotel atau lokasi...';
@@ -1433,6 +1433,9 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get ait_plannerEmpty =>
       'Deskripsikan liburan impian Anda dan biarkan Sasa membuatkan rencana terbaik!';
+
+  @override
+  String get ait_plannerErrorTitle => 'Gagal membuat rencana perjalanan';
 
   @override
   String get ait_plannerExamplesTitle => 'Contoh permintaan:';

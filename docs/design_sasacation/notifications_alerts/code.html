@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sasacation - Alerts &amp; Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#ffdbd0",
+                    "on-tertiary-fixed": "#00201c",
+                    "on-surface": "#1b1c1c",
+                    "tertiary-fixed": "#79f7e3",
+                    "surface-container-low": "#f6f3f2",
+                    "on-secondary-fixed": "#390c00",
+                    "surface-container": "#f0eded",
+                    "surface-bright": "#fcf9f8",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#e4fff8",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#5d1900",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-fixed-variant": "#832600",
+                    "on-primary-fixed": "#002020",
+                    "background": "#fcf9f8",
+                    "secondary-fixed-dim": "#ffb59d",
+                    "surface-dim": "#dcd9d9",
+                    "surface-variant": "#e5e2e1",
+                    "tertiary": "#00665a",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-surface-variant": "#3e4949",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#fe6a34",
+                    "surface-tint": "#006a6a",
+                    "on-primary-container": "#e3fffe",
+                    "tertiary-container": "#008173",
+                    "outline": "#6e7979",
+                    "primary": "#006565",
+                    "outline-variant": "#bdc9c8",
+                    "primary-container": "#008080",
+                    "inverse-on-surface": "#f3f0ef",
+                    "inverse-primary": "#76d6d5",
+                    "surface": "#fcf9f8",
+                    "primary-fixed-dim": "#76d6d5",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#59dbc7",
+                    "primary-fixed": "#93f2f2",
+                    "on-background": "#1b1c1c",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#ab3500",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#303030"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "28px",
+                    "gutter": "16px",
+                    "margin-mobile": "20px",
+                    "baseline": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "title-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            view-transition-name: active-pill;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md flex items-center justify-between px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional, high-resolution portrait of a smiling Hispanic traveler named Alex Rivera, with sun-kissed skin and a casual linen shirt, set against a blurred tropical beach background with soft sunset lighting in a modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKmxdUtxOUIb-8KGYwnDtscjvzXPk7MhqdTW6hrYn0Ccb2O5LNBEcV6txJB4O4s1zJccbDMLUVEsWerzAseKZuKErTHpqrpGkwgoXzoJu_4gYz_eWj0-5nacWo-6EEkuJdZQDHjwQQwbuZBShrbZIqEnu3bAP7au_LMUOvVKeZIEtw50j6OaLt6K3PvGHYeGJh__1NObdCa9D0vApWQQSNETSdEL9WUYNEGfgEPNuWdLYp9sq2OQ3THHWmTspah9vvngqTI41bQLs"/>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight leading-none">Sasacation</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined text-primary" data-icon="notifications" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile">
+<!-- Notification Tabs/Filters -->
+<div class="flex gap-2 mb-6 overflow-x-auto pb-2 no-scrollbar">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-sm text-label-sm whitespace-nowrap active:scale-95 transition-transform">All Alerts</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full font-label-sm text-label-sm whitespace-nowrap active:scale-95 transition-transform">Budget</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full font-label-sm text-label-sm whitespace-nowrap active:scale-95 transition-transform">Weather</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full font-label-sm text-label-sm whitespace-nowrap active:scale-95 transition-transform">Travel</button>
+</div>
+<section class="space-y-4">
+<!-- Group Budget Equity Alert -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-sm border border-secondary-fixed/30 hover:shadow-md transition-shadow">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-secondary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="savings">savings</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Group Budget Equity</span>
+<span class="text-outline font-label-sm text-label-sm">Just now</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Spending Gap Detected</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-4">
+                            Recent activities are trending 15% above the shared budget. Would you like to see more affordable alternatives for dinner tonight?
+                        </p>
+<div class="flex gap-2">
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-xl font-label-sm text-label-sm font-bold flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="lightbulb">lightbulb</span>
+                                View Suggestions
+                            </button>
+<button class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-xl font-label-sm text-label-sm font-semibold active:scale-95 transition-transform">
+                                Dismiss
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Real-time Weather Alert -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-sm border border-outline-variant/30 hover:shadow-md transition-shadow">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed-dim flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="thunderstorm">thunderstorm</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Destination Alert</span>
+<span class="text-outline font-label-sm text-label-sm">12m ago</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Weather Update: Bali</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-3">
+                            Thunderstorms expected in Ubud between 2:00 PM and 5:00 PM. We recommend moving your outdoor trek to tomorrow morning.
+                        </p>
+<div class="rounded-2xl overflow-hidden mb-3 h-32 relative">
+<img class="w-full h-full object-cover" data-alt="A lush, cinematic landscape of Ubud's rice terraces under a moody, dramatic sky with storm clouds and distant rain curtains. The lighting is low-key and atmospheric, capturing the vibrant greens of the Bali jungle contrasted with cool, teal-tinted storm light in a modern photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrDJPE9mNI2iOa22oHkk_HlEq8Siy9hmf4pSVA9TyiM8LXjbcp0ZiKzCwVcy8YLCdKOlb_YACla6x5CRkwuzhdB6mIEzMwTsTv1pYEcjPG8RUZbSzwATJAODGt3zAhrEJoyv-qPs1heuXesgu8wuLWLUZQdEwcB-lCVtj3NvjLDdFJOoUIBvKKE-cOzejkaScWQGfVTUWA9oI7aZ8IW1jdgBzK4KYqXhKRY-De4KYHhfuFKYKWYxTqMdN2fM_H_O_VIoO77N_-YP4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-3">
+<span class="text-white font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                    Updated 5 mins ago
+                                </span>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-2xl font-label-sm text-label-sm font-bold active:scale-[0.98] transition-transform">
+                            Reschedule Itinerary
+                        </button>
+</div>
+</div>
+</div>
+<!-- Check-in Reminder -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-sm border border-outline-variant/30 hover:shadow-md transition-shadow">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-tertiary" data-icon="flight_takeoff">flight_takeoff</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Travel Task</span>
+<span class="text-outline font-label-sm text-label-sm">2h ago</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Check-in Open</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            Online check-in for flight GA-421 to Denpasar is now available. Complete it now to secure your preferred window seats.
+                        </p>
+<div class="mt-4 p-3 bg-surface-container-low rounded-2xl flex items-center justify-between border border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="airline_seat_recline_extra">airline_seat_recline_extra</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Seats: 12A, 12B, 12C</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sasa AI Suggestion -->
+<div class="bg-primary/5 rounded-3xl p-5 border border-primary/20 relative overflow-hidden group">
+
+<div class="relative z-10 flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center flex-shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-white" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Sasa AI Assistant</span>
+<span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Pro-tip for Bali</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            "Since the rain is coming, I've found a highly-rated 'Balinese Cooking Class' nearby that has 4 spots left. It fits everyone's budget perfectly!"
+                        </p>
+<div class="mt-4 flex gap-2">
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-full font-label-sm text-label-sm font-bold shadow-md active:scale-95 transition-transform">
+                                Book Now
+                            </button>
+<button class="bg-white/80 backdrop-blur-sm text-primary px-5 py-2.5 rounded-full font-label-sm text-label-sm font-bold border border-primary/20 active:scale-95 transition-transform">
+                                Tell me more
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Community Update -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-sm border border-outline-variant/30 hover:shadow-md transition-shadow">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-fixed-dim flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-tertiary" data-icon="group">group</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Group Activity</span>
+<span class="text-outline font-label-sm text-label-sm">5h ago</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">New Vote: Sunset Dinner</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            Maya started a vote for tomorrow's dinner. Choose between 'The Rock Bar' or 'La Lucciola'.
+                        </p>
+<div class="mt-4 flex items-center -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="Close-up portrait of a woman with dark curly hair and glasses, warm friendly expression, modern digital photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuwWgIoymepbfbyHy3CwKlZ-ROkAS30scwAzZjrbTH8vVqDsZFM3JFRNgH8d6yjtD3nMb-nA5R-rKbjrugrzv0u4mOJqNglfN8sbmdGGbFiD1Z3u6BzXVAskmwWaTxrMyALlFo862QhqOYsBlYUm0GYMpBQPDR7_tB4lZiwCSRyjMI83CBJ2npKZx7aEoBOD03eRQv4cJHyih3u55Zn9yJByrv9cjgNDKDGtlGmbSJh_6SrhbiieQW9CvDNK--0nOAf4JSIJ14RVA"/>
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="Close-up portrait of a man with a beard and a sun hat, adventurous look, coastal lighting, modern digital photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6KXPrczQErAufNIIy9KalyMkYHyJ6hqEqN25z8fup9QFeqmo3uEJmZ6MYHQdx8-CBddc2vzN4JmE40TqcYCyUuGJgcOrajBQllRoMUBaWN8CVC8qyGyjii_PxA6ZpRcbGgygDJA9BRdi3VmIWqXJ3wMKjaZzTAqy14IUTsr17lwkvqjflgOWvC0uer90nTVQH10EelzigRyIl60Pv_mfgcyvGNyn7qDQsIbspszm43j4EZJMvQWUnV_yGxBTKlT-_du-QQ4ErIdg"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-white flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+2</div>
+<span class="ml-4 font-label-sm text-label-sm text-primary underline">Vote now</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Earlier This Week -->
+<div class="mt-8 mb-4 flex items-center gap-4">
+<span class="font-label-sm text-label-sm text-outline font-bold uppercase tracking-widest">Earlier this week</span>
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+</div>
+<div class="opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+<div class="bg-surface-container-lowest rounded-3xl p-5 border border-outline-variant/30 flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="payments">payments</span>
+</div>
+<div class="flex-1">
+<h4 class="font-title-lg text-title-lg text-on-surface text-sm">Payment Successful</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-xs">Villa Kayu Manis reservation confirmed.</p>
+</div>
+<span class="text-outline font-label-sm text-label-sm">Aug 12</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface dark:bg-surface-container-lowest shadow-[0_-2px_10px_0_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low transition-colors px-2 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span>Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low transition-colors px-2 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+<span>Impact</span>
+</a>
+<div class="relative -top-8">
+<button class="w-16 h-16 bg-primary-container text-white rounded-full flex items-center justify-center shadow-xl active:scale-90 transition-transform border-4 border-surface group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-12 transition-transform" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-sm text-label-sm text-primary font-bold">Sasa AI</span>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low transition-colors px-2 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>Itinerary</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold font-label-sm text-label-sm active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span>Alerts</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for notification cards
+        document.querySelectorAll('section > div').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.classList.add('scale-[0.99]');
+            });
+            card.addEventListener('touchend', () => {
+                card.classList.remove('scale-[0.99]');
+            });
+        });
+
+        // Filter pills switching logic
+        const pills = document.querySelectorAll('.no-scrollbar button');
+        pills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                pills.forEach(p => {
+                    p.classList.remove('bg-primary', 'text-on-primary');
+                    p.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                pill.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                pill.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+    </script>
+</body></html>

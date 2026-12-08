@@ -5,6 +5,8 @@ import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/notification_model.dart';
 import 'package:sasacation/data/repo/notification_repository.dart';
 import 'package:sasacation/route/approuter.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
  
 /// NotificationsScreen — layar baru, sebelumnya TIDAK ADA sama sekali di
 /// app (cuma ada service push token registration, tanpa in-app history).
@@ -74,21 +76,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       backgroundColor: AppTheme.surface,
       appBar: AppBar(title: Text(l10n.me_notificationsTitle), centerTitle: true),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Padding(
+              padding: EdgeInsets.all(AppTheme.spacingGutter),
+              child: SasaShimmerList(itemCount: 5),
+            )
           : _notifications.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.notifications_none_rounded, size: 72, color: AppTheme.outlineVariant),
-                      const SizedBox(height: 16),
-                      Text(l10n.me_emptyTitle, style: Theme.of(context).textTheme.titleLarge),
-                      const SizedBox(height: 6),
-                      Text(l10n.me_emptySubtitle,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyMedium),
-                    ],
-                  ),
+              ? SasaEmptyStateView(
+                  icon: Icons.notifications_none_rounded,
+                  title: l10n.me_emptyTitle,
+                  message: l10n.me_emptySubtitle,
                 )
               : _buildFilteredBody(),
     );
@@ -109,16 +105,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         : _notifications.where((n) => _categoryFor(context, n.type) == _filter).toList();
 
     if (filtered.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.filter_list_off, size: 56, color: AppTheme.outlineVariant),
-            const SizedBox(height: 12),
-            Text(l10n.me_emptyFilter(_filter),
-                style: Theme.of(context).textTheme.titleLarge),
-          ],
-        ),
+      return SasaEmptyStateView(
+        icon: Icons.filter_list_off,
+        title: l10n.me_emptyFilter(_filter),
       );
     }
 
@@ -149,20 +138,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 label: Text(cat),
                 selected: selected,
                 onSelected: (_) => setState(() => _filter = cat),
-                selectedColor: AppTheme.primaryContainer,
-                backgroundColor: AppTheme.surfaceContainerLowest,
+                selectedColor: AppTheme.primary,
+                backgroundColor: AppTheme.surfaceContainer,
                 labelStyle: TextStyle(
-                  color: selected ? Colors.white : AppTheme.onSurface,
+                  color: selected ? AppTheme.onPrimary : AppTheme.onSurfaceVariant,
                   fontWeight: FontWeight.w600,
-                  fontSize: 13,
+                  fontSize: 12,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-                  side: BorderSide(
-                    color: selected
-                        ? AppTheme.primaryContainer
-                        : AppTheme.outlineVariant,
-                  ),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                  side: BorderSide.none,
                 ),
               );
             },
@@ -284,9 +269,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: n.isRead ? AppTheme.surfaceContainerLowest : AppTheme.primary.withOpacity(0.05),
+            color: n.isRead
+                ? AppTheme.surfaceContainerLowest
+                : AppTheme.primaryTint,
             borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-            boxShadow: AppTheme.softCardShadow,
+            boxShadow: AppTheme.elevationSm,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -295,8 +282,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppTheme.primary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                  color: AppTheme.primaryTint,
+                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
                 ),
                 child: Icon(_iconFor(n.type), size: 20, color: AppTheme.primary),
               ),

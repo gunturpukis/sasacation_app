@@ -11,6 +11,8 @@ import 'package:sasacation/ui/widget/booking_sheets.dart';
 import 'package:sasacation/ui/widget/gallery_bento.dart';
 import 'package:sasacation/ui/widget/glass_icon_button.dart';
 import 'package:sasacation/ui/widget/pill_badge.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/hotel/hotel_bloc.dart';
 import 'package:sasacation/viewmodel/wishlist/wishlist_cubit.dart';
@@ -57,33 +59,44 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
       builder: (context, state) {
         if (state is HotelCompositeState) {
           if (state.isLoadingDetail) {
-            return const Scaffold(body: Center(child: CircularProgressIndicator()));
-          }
-          if (state.detailError != null && state.detailHotel == null) {
             return Scaffold(
+              backgroundColor: AppTheme.surface,
               appBar: AppBar(),
-              body: Center(
+              body: const Padding(
+                padding: EdgeInsets.all(AppTheme.spacingGutter),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.error_outline, size: 64, color: AppTheme.error),
-                    const SizedBox(height: 16),
-                    Text(state.detailError!),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: () => context
-                          .read<HotelBloc>()
-                          .add(HotelDetailRequested(hotelId: widget.hotelId)),
-                      child: Text(l10n.common_retry),
-                    ),
+                    SasaShimmerCard(height: 280),
+                    SizedBox(height: AppTheme.spacingLg),
+                    SasaShimmerBox(height: 20, width: double.infinity),
+                    SizedBox(height: AppTheme.spacingMd),
+                    SasaShimmerBox(height: 14, width: 160),
                   ],
                 ),
               ),
             );
           }
+          if (state.detailError != null && state.detailHotel == null) {
+            return Scaffold(
+              appBar: AppBar(),
+              body: SasaErrorStateView(
+                title: 'Gagal memuat detail hotel',
+                message: state.detailError,
+                onRetry: () => context
+                    .read<HotelBloc>()
+                    .add(HotelDetailRequested(hotelId: widget.hotelId)),
+              ),
+            );
+          }
           final hotel = state.detailHotel;
           if (hotel == null) {
-            return const Scaffold(body: Center(child: CircularProgressIndicator()));
+            return Scaffold(
+              backgroundColor: AppTheme.surface,
+              body: const Padding(
+                padding: EdgeInsets.all(AppTheme.spacingGutter),
+                child: SasaShimmerCard(height: 280),
+              ),
+            );
           }
  
           return Scaffold(
@@ -197,7 +210,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                                             width: 36,
                                             height: 36,
                                             decoration: BoxDecoration(
-                                              color: AppTheme.primary.withOpacity(0.1),
+                                              color: AppTheme.primary.withValues(alpha: 0.1),
                                               borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                                             ),
                                             child: Icon(_amenityIcon(a), size: 18, color: AppTheme.primary),
@@ -332,7 +345,7 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
             bottomNavigationBar: Container(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
               decoration: BoxDecoration(
-                color: AppTheme.surface.withOpacity(0.95),
+                color: AppTheme.surface.withValues(alpha: 0.95),
                 boxShadow: AppTheme.floatingShadow,
               ),
               child: SafeArea(
@@ -366,7 +379,11 @@ class _HotelDetailScreenState extends State<HotelDetailScreen> {
                           );
                         },
                         style: AppTheme.heroButtonStyle,
-                        child: Text(l10n.common_bookNow, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                        child: Text(l10n.common_bookNow,
+                            style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.onCta)),
                       ),
                     ),
                   ],
@@ -408,7 +425,7 @@ class AmenityChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-        border: Border.all(color: AppTheme.outlineVariant.withOpacity(0.4)),
+        border: Border.all(color: AppTheme.outlineVariant.withValues(alpha: 0.4)),
         boxShadow: AppTheme.softCardShadow,
       ),
       child: Row(
@@ -446,7 +463,7 @@ class _ReviewCard extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 18,
-                backgroundColor: AppTheme.primary.withOpacity(0.1),
+                backgroundColor: AppTheme.primary.withValues(alpha: 0.1),
                 backgroundImage: review.avatar != null
                     ? NetworkImage(review.avatar!)
                     : null,
@@ -528,7 +545,7 @@ class _ReviewSummaryCard extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: AppTheme.spacingSectionGap),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppTheme.primaryColor.withOpacity(0.05),
+              color: AppTheme.primary.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(AppTheme.radiusLg),
             ),
             child: const Row(children: [
@@ -547,18 +564,21 @@ class _ReviewSummaryCard extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: AppTheme.spacingSectionGap),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: AppTheme.primaryColor.withOpacity(0.06),
+            color: AppTheme.primary.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-            border: Border.all(color: AppTheme.primaryColor.withOpacity(0.2)),
+            border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Icon(Icons.auto_awesome, size: 15, color: AppTheme.primaryColor),
+              const Icon(Icons.auto_awesome, size: 15, color: AppTheme.primary),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  '⭐ ${d['avgRating'] ?? '-'} · ${d['count']} ulasan — ringkasan AI',
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppTheme.primaryColor),
+                  '${d['avgRating'] ?? '-'} · ${d['count']} ulasan — ringkasan AI',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                      color: AppTheme.primary),
                 ),
               ),
               // F.2: BE menandai ringkasan dari seed dummy (isSeeded) —
@@ -568,14 +588,15 @@ class _ReviewSummaryCard extends StatelessWidget {
                   margin: const EdgeInsets.only(left: 6),
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: Colors.orange.withOpacity(0.15),
-                    borderRadius: BorderRadius.circular(20),
+                    color: AppTheme.warningContainer,
+                    borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                   ),
                   child: Text(
                     Localizations.localeOf(context).languageCode == 'en'
                         ? 'sample'
                         : 'contoh',
-                    style: const TextStyle(fontSize: 10, color: Colors.orange),
+                    style: const TextStyle(
+                        fontSize: 12, color: AppTheme.accentColor),
                   ),
                 ),
             ]),
@@ -590,7 +611,7 @@ class _ReviewSummaryCard extends StatelessWidget {
               ...pros.map((p) => Padding(
                     padding: const EdgeInsets.only(bottom: 2),
                     child: Row(children: [
-                      const Icon(Icons.check_circle, size: 13, color: Colors.green),
+                      const Icon(Icons.check_circle, size: 13, color: AppTheme.successText),
                       const SizedBox(width: 6),
                       Expanded(child: Text(p, style: const TextStyle(fontSize: 12))),
                     ]),
@@ -603,7 +624,7 @@ class _ReviewSummaryCard extends StatelessWidget {
               ...cons.map((c) => Padding(
                     padding: const EdgeInsets.only(bottom: 2),
                     child: Row(children: [
-                      const Icon(Icons.info_outline, size: 13, color: Colors.orange),
+                      const Icon(Icons.info_outline, size: 13, color: AppTheme.accentColor),
                       const SizedBox(width: 6),
                       Expanded(child: Text(c, style: const TextStyle(fontSize: 12))),
                     ]),
@@ -612,7 +633,7 @@ class _ReviewSummaryCard extends StatelessWidget {
             if ((d['personalizedLine'] as String?)?.isNotEmpty == true) ...[
               const SizedBox(height: 8),
               Text(d['personalizedLine'] as String,
-                  style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: AppTheme.primaryColor)),
+                  style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: AppTheme.primary)),
             ],
           ]),
         );
@@ -827,13 +848,13 @@ class _WeatherAlertCardState extends State<_WeatherAlertCard> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: (alert.isHigh ? AppTheme.error : AppTheme.secondaryContainer)
-            .withOpacity(0.08),
+            .withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppTheme.radiusLg),
         border: Border.all(
           color: (alert.isHigh
                   ? AppTheme.error
                   : AppTheme.secondaryContainer)
-              .withOpacity(0.4),
+              .withValues(alpha: 0.4),
         ),
       ),
       child: Column(

@@ -449,7 +449,7 @@ abstract class AppLocalizations {
   /// No description provided for @common_perNight.
   ///
   /// In id, this message translates to:
-  /// **' / night'**
+  /// **' / malam'**
   String get common_perNight;
 
   /// No description provided for @common_retry.
@@ -1403,7 +1403,7 @@ abstract class AppLocalizations {
   /// No description provided for @fun_searchHint.
   ///
   /// In id, this message translates to:
-  /// **'Search destinations, villas, or activities...'**
+  /// **'Cari destinasi, vila, atau aktivitas...'**
   String get fun_searchHint;
 
   /// No description provided for @fun_searchHotelHint.
@@ -2683,6 +2683,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Deskripsikan liburan impian Anda dan biarkan Sasa membuatkan rencana terbaik!'**
   String get ait_plannerEmpty;
+
+  /// No description provided for @ait_plannerErrorTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal membuat rencana perjalanan'**
+  String get ait_plannerErrorTitle;
 
   /// No description provided for @ait_plannerExamplesTitle.
   ///

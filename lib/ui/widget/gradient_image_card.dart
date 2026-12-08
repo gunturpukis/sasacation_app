@@ -52,7 +52,7 @@ class GradientImageCard extends StatelessWidget {
             Stack(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusCardOuter),
                   child: Container(
                     height: height,
                     width: double.infinity,
@@ -93,7 +93,7 @@ class GradientImageCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.85),
+                          color: Colors.white.withValues(alpha: 0.85),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
@@ -127,12 +127,12 @@ class GradientImageCard extends StatelessWidget {
             const SizedBox(height: 6),
             MoneyText(price,
               style: const TextStyle(
-                  color: AppTheme.secondary,
-                  fontWeight: FontWeight.w700,
+                  color: AppTheme.accentColor,
+                  fontWeight: FontWeight.w600,
                   fontSize: 15),
               suffix: l10n.common_perNight,
-              suffixStyle: TextStyle(
-                  color: AppTheme.onSurfaceVariant,
+              suffixStyle: const TextStyle(
+                  color: AppTheme.textTertiary,
                   fontWeight: FontWeight.w400,
                   fontSize: 12),
             ),

@@ -23,13 +23,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       title: l10n.auth_onboardingTitleExplore,
       description: l10n.auth_onboardingDescExplore,
       icon: Icons.explore,
-      color: AppTheme.primaryColor,
+      color: AppTheme.primary,
     ),
     OnboardingData(
       title: l10n.auth_onboardingTitleBooking,
       description: l10n.auth_onboardingDescBooking,
       icon: Icons.book_online,
-      color: AppTheme.secondaryColor,
+      color: AppTheme.cta,
     ),
     OnboardingData(
       title: l10n.auth_onboardingTitleCulinary,
@@ -76,8 +76,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: _currentPage == index
-                            ? AppTheme.primaryColor
-                            : Colors.grey.shade300,
+                            ? AppTheme.primary
+                            : AppTheme.surfaceContainerHigh,
                       ),
                     ),
                   ),
@@ -86,7 +86,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 // Tombol Next/Get Started
                 SizedBox(
                   width: double.infinity,
-                  height: 50,
+                  height: 56,
                   child: ElevatedButton(
                     onPressed: () async {
                       if (_currentPage == onboardingData.length - 1) {
@@ -104,9 +104,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.primaryColor,
+                      backgroundColor: AppTheme.primary,
+                      foregroundColor: AppTheme.onPrimary,
+                      elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
+                        borderRadius: BorderRadius.circular(AppTheme.radiusButton),
                       ),
                     ),
                     child: Text(
@@ -191,7 +193,7 @@ class OnboardingPage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(30),
             decoration: BoxDecoration(
-              color: data.color.withOpacity(0.1),
+              color: data.color.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -214,7 +216,7 @@ class OnboardingPage extends StatelessWidget {
             data.description,
             style: TextStyle(
               fontSize: 16,
-              color: Colors.grey.shade600,
+              color: AppTheme.textTertiary,
               height: 1.5,
             ),
             textAlign: TextAlign.center,

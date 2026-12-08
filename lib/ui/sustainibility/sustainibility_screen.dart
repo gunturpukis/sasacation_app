@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/api/api_client.dart';
 import 'package:sasacation/route/approuter.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
  
 /// SustainabilityScreen
 ///
@@ -127,20 +129,25 @@ class _SustainabilityScreenState extends State<SustainabilityScreen> {
             width: double.infinity,
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: AppTheme.primaryContainer,
-              borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+              color: AppTheme.primary,
+              borderRadius: BorderRadius.circular(AppTheme.radiusCardOuter),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.eco_outlined, color: Colors.white, size: 32),
+                const Icon(Icons.eco_outlined,
+                    color: AppTheme.onPrimary, size: 32),
                 const SizedBox(height: 12),
                 Text(l10n.me_heroTitle,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: Colors.white)),
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                        color: AppTheme.onPrimary)),
                 const SizedBox(height: 8),
                 Text(
                   l10n.me_heroBody,
-                  style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+                  style: const TextStyle(
+                      color: AppTheme.onPrimaryContainer,
+                      fontSize: 14,
+                      height: 1.5),
                 ),
               ],
             ),
@@ -207,31 +214,15 @@ class _SustainabilityScreenState extends State<SustainabilityScreen> {
   Widget _buildDiscoveryCard(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     if (_loadingDiscovery) {
-      return Container(
-        height: 220,
-        decoration: BoxDecoration(
-          color: AppTheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-        ),
-        child: const Center(child: CircularProgressIndicator()),
-      );
+      return const SasaShimmerCard(height: 220);
     }
     if (_discoveryError != null || _discovery == null) {
-      return Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppTheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-                child: Text(l10n.me_discoveryEmpty)),
-            TextButton(
-              onPressed: () => _loadDiscovery(shuffle: false),
-              child: Text(l10n.common_retry),
-            ),
-          ],
+      return SizedBox(
+        height: 220,
+        child: SasaErrorStateView(
+          title: l10n.me_discoveryEmpty,
+          message: _discoveryError,
+          onRetry: () => _loadDiscovery(shuffle: false),
         ),
       );
     }
@@ -246,12 +237,12 @@ class _SustainabilityScreenState extends State<SustainabilityScreen> {
             height: 220,
             decoration: BoxDecoration(
               borderRadius:
-                  BorderRadius.circular(AppTheme.radiusCard),
-              boxShadow: AppTheme.softCardShadow,
+                  BorderRadius.circular(AppTheme.radiusCardOuter),
+              boxShadow: AppTheme.elevationSm,
             ),
             child: ClipRRect(
               borderRadius:
-                  BorderRadius.circular(AppTheme.radiusCard),
+                  BorderRadius.circular(AppTheme.radiusCardOuter),
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -269,9 +260,10 @@ class _SustainabilityScreenState extends State<SustainabilityScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
+                        color: AppTheme.surfaceContainerLowest
+                            .withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(
-                            AppTheme.radiusFull),
+                            AppTheme.radiusPill),
                       ),
                       child: Text(
                           l10n.me_matchInfo(item.matchPct),
@@ -338,8 +330,8 @@ class _SustainabilityScreenState extends State<SustainabilityScreen> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: AppTheme.primary.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+              color: AppTheme.primaryTint,
+              borderRadius: BorderRadius.circular(AppTheme.radiusLg),
             ),
             child: Icon(icon, color: AppTheme.primary, size: 22),
           ),

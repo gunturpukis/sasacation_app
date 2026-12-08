@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings &amp; Preferences | Sasacation</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-fixed-variant": "#004f4f",
+                        "primary-container": "#008080",
+                        "primary": "#006565",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-surface-variant": "#3e4949",
+                        "surface-container-high": "#eae7e7",
+                        "primary-fixed-dim": "#76d6d5",
+                        "on-primary": "#ffffff",
+                        "secondary": "#ab3500",
+                        "outline-variant": "#bdc9c8",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container": "#f0eded",
+                        "tertiary-container": "#008173",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary-fixed": "#00201c",
+                        "outline": "#6e7979",
+                        "surface-dim": "#dcd9d9",
+                        "primary-fixed": "#93f2f2",
+                        "tertiary-fixed": "#79f7e3",
+                        "background": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006a6a",
+                        "on-surface": "#1b1c1c",
+                        "secondary-fixed-dim": "#ffb59d",
+                        "secondary-fixed": "#ffdbd0",
+                        "on-secondary-container": "#5d1900",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-background": "#1b1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#390c00",
+                        "inverse-surface": "#303030",
+                        "inverse-primary": "#76d6d5",
+                        "error-container": "#ffdad6",
+                        "surface": "#fcf9f8",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#832600",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed": "#002020",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#fe6a34",
+                        "tertiary-fixed-dim": "#59dbc7",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#e4fff8",
+                        "tertiary": "#00665a",
+                        "on-primary-container": "#e3fffe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "28px",
+                        "baseline": "4px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fcf9f8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bdc9c8;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm h-16 flex items-center justify-between px-margin-mobile">
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-all duration-300 active:scale-95" onclick="window.history.back()">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Settings</h1>
+</div>
+<div class="flex items-center">
+<img class="w-10 h-10 rounded-full border-2 border-primary/20 object-cover" data-alt="A high-quality, professional headshot of a friendly-looking traveler with a sun-kissed complexion, wearing casual linen clothing. The lighting is warm and natural, suggesting a bright morning in a tropical destination. The background is a soft, out-of-focus lush garden with teal and green tones, maintaining a professional and premium modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNduiFAq2zq0iQYLRceJn85VEY4tR4avUe5keqn-aHz33p9SnY0148pe8ojl44pcA53n3L92sjuSbpCRdu56b_Wc74uW7jMsCnJBRp02ZGRV52r2-15dzZ-q8FDx_XE9Nj64WiGa6vKs_8xzAEr83OalTv6YueftcuxwQw5aQoRrK7L7vPD6-_Cz3YRmCE1Gnhz6k_CNZIo-T8xHVtqkY4ZorNQ0E6tf0Rf2d7u9ku2N1NpgqiyFKkXsrFzLdi_TNhHVNPN-eVMJ0"/>
+</div>
+</header>
+<main class="mt-20 px-margin-mobile max-w-2xl mx-auto space-y-section-gap">
+<!-- Account Section -->
+<section>
+<h2 class="font-title-lg text-title-lg text-on-surface mb-4">Account Management</h2>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="divide-y divide-outline-variant/30">
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-variant/20 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div class="text-left">
+<p class="font-body-lg text-body-lg text-on-surface">Personal Information</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Update your details</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-variant/20 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">security</span>
+</div>
+<div class="text-left">
+<p class="font-body-lg text-body-lg text-on-surface">Security &amp; Password</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Change your credentials</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Travel Preferences Section (Bento Style) -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-title-lg text-title-lg text-on-surface">Travel Preferences</h2>
+<span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full font-label-sm text-label-sm">Sasa AI Powered</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<button class="col-span-2 relative group h-40 rounded-2xl overflow-hidden shadow-sm active:scale-95 transition-transform" onclick="togglePreference(this)">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A serene and inviting scene of a luxury beach resort at sunset, with a pristine infinity pool blending into the turquoise ocean. The lighting is warm and golden, creating a sense of deep relaxation and tranquility. Minimalist furniture and a soft tropical breeze are implied, perfectly matching the Modern Tropical Sasacation brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwhGnlrB4iB2LUHx8UjkuOitcJ0fgbbfwRWTGygXV3VfKcksH2LZI9mJYRKzC3-wAsVznLruUrz-ZnucD93mPG1Hbul7bQ6eaHsTypllhhkxoK21U6PfpH7SG5qcKOPi4mqsJFc_7DJ3Noh3EibT7enADuimt1a9o3b3rdI5Ea8SvOsU5JGt5kM5WwJv8UGRHWXkjv_RC14oZ1TVYEZh6T7ygRIo1pnB_zhfnN-UtUQUoKePtzKTym8y1bknERjRhk50JHBjN0t-0')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-left">
+<span class="material-symbols-outlined text-white mb-1" style="font-variation-settings: 'FILL' 1;">spa</span>
+<p class="text-white font-title-lg">Relaxation</p>
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+<div class="bg-primary text-white rounded-full p-1 shadow-lg">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+</div>
+</button>
+<button class="relative group h-40 rounded-2xl overflow-hidden shadow-sm active:scale-95 transition-transform selected" onclick="togglePreference(this)">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A vibrant and energetic shot of a mountain climber reaching a peak during sunrise. The sky is a gradient of orange and purple. The scene conveys high energy, adventure, and professional-grade outdoor photography, using the Sasacation brand's warm and vibrant color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvll8M7yo5Be9rrz4QkamkvV9EAxHKpeyhH5HrhSoEyNWpwPsL0V9ZT3DdjaUGaAr44WO2kx0u8hYQdncavbKj8uvyMEcfXEQ4SGuP4UdmP76l6NG8vcP1yYmsP-FD8P76P4jwAPyPiE-wPHU1_Y9d5hyWmm77lmkcBAShRSZEh7LO-9LT9xDYv89_ISutRuHjP5Iu5HQu6UeU9euTzwSikB_go7IRt9UHIRNGpfcmL12n4R5sqXIcl3L8SgkldiSrl9SH2iown9c')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-left">
+<span class="material-symbols-outlined text-white mb-1" style="font-variation-settings: 'FILL' 1;">hiking</span>
+<p class="text-white font-title-lg">Adventure</p>
+</div>
+<div class="absolute top-4 right-4 group-[.selected]:opacity-100 opacity-0 transition-opacity">
+<div class="bg-primary text-white rounded-full p-1 shadow-lg">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+</div>
+</button>
+<button class="relative group h-40 rounded-2xl overflow-hidden shadow-sm active:scale-95 transition-transform" onclick="togglePreference(this)">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A stylish and minimalist urban street scene featuring a modern boutique hotel entrance and a cozy local cafe. The lighting is bright and clean, with soft shadows and a professional corporate look. The scene emphasizes value and local culture, using a teal and neutral color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD10jGNseyGXjHZSUYTNTpN2R-gkCVRaxnCw9dMJB_lhzvWQgFEOYNUwgJ_fY_763yKZS9yYdgWMiyLXgSgHfiS3OkMar-jD2FzaCz2O0czpCcPCybzAFPEXxxjS66uwR6vrvdgn4fiWWDC3GLsOIZoY-fsvsXf5f1h_FC25IyYEwb6fsWPyOYg75T3Gr8GSf_-A0PLmFhA9vinPWy5a41LHRdkSBSJ-YLAoBb5vDUSsAuR7ZUSBXhO4aElHxIuA4h7XHoJ2DgT4BM')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-left">
+<span class="material-symbols-outlined text-white mb-1" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<p class="text-white font-title-lg">Budget</p>
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+<div class="bg-primary text-white rounded-full p-1 shadow-lg">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+</div>
+</button>
+<button class="col-span-2 relative group h-40 rounded-2xl overflow-hidden shadow-sm active:scale-95 transition-transform" onclick="togglePreference(this)">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="An exquisite high-end dining table set on a private terrace overlooking a historic European city at twilight. Crystal glassware sparkles under soft candlelight. The atmosphere is premium, romantic, and highly detailed, reflecting the sophisticated modern aesthetic of the brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBIF17PhKRYGb1yNfNw4ha_m-JJdczDxNFqkVHYif4UyRotY57l1fICJrXWHbid3C4u0rdVZCDqBEfbLscF1keUVJitrpcuYPJUYUr9mYlFvjD-g3O8gOYzqgt3H0I8AqaZlChOFykD2fo-HJjrdBAkSaUCke7nHhx8r1KteXIIv75tjZzDWFy2JcpxVhDI3WvrLsTZFejbi_u-cN-iwHv8otyK9KYIPcH4mYE9wD9nQW12up-DxH-75yNd_cet_1nz7IleWRPJio8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-left">
+<span class="material-symbols-outlined text-white mb-1" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<p class="text-white font-title-lg">Gourmet</p>
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-[.selected]:opacity-100 transition-opacity">
+<div class="bg-primary text-white rounded-full p-1 shadow-lg">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+</div>
+</button>
+</div>
+</section>
+<!-- General Settings Section -->
+<section>
+<h2 class="font-title-lg text-title-lg text-on-surface mb-4">General Preferences</h2>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="divide-y divide-outline-variant/30">
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+</div>
+<div class="text-left">
+<p class="font-body-lg text-body-lg text-on-surface">Push Notifications</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Trip alerts and deals</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-variant/20 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">language</span>
+</div>
+<div class="text-left">
+<p class="font-body-lg text-body-lg text-on-surface">Language</p>
+<p class="font-body-md text-body-md text-on-surface-variant">English (US)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-variant/20 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">visibility</span>
+</div>
+<div class="text-left">
+<p class="font-body-lg text-body-lg text-on-surface">Privacy &amp; Visibility</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage shared data</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Sasa AI Insights Toggle -->
+<section class="bg-primary/5 rounded-3xl p-6 border border-primary/10">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-white rounded-full shadow-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Sasa AI Personalization</h3>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Allow Sasa AI to analyze your past trips and preferences to curate unique island experiences just for you.</p>
+</div>
+</div>
+</section>
+<!-- Danger Zone -->
+<section>
+<div class="bg-error-container/20 rounded-2xl p-4 border border-error-container/30">
+<button class="w-full flex items-center justify-center gap-2 py-3 text-error font-title-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined">logout</span>
+                    Sign Out
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface border-t border-outline-variant/30 z-50 rounded-t-xl shadow-lg">
+<button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary transition-transform duration-200 active:scale-90">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Discover</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary transition-transform duration-200 active:scale-90">
+<span class="material-symbols-outlined">luggage</span>
+<span class="font-label-sm text-label-sm">Trips</span>
+</button>
+<!-- Center AI FAB as per brand strategy -->
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg shadow-primary/30 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</button>
+</div>
+<button class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary transition-transform duration-200 active:scale-90">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-primary bg-primary-container/10 rounded-xl px-3 py-1 transition-transform duration-200 active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<script>
+        function togglePreference(el) {
+            el.classList.toggle('selected');
+            // Micro-interaction haptic simulation
+            if (window.navigator.vibrate) {
+                window.navigator.vibrate(10);
+            }
+        }
+
+        // Ripple Effect Implementation
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '100px';
+                ripple.style.height = '100px';
+                ripple.style.background = 'rgba(0, 128, 128, 0.2)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.left = `${x - 50}px`;
+                ripple.style.top = `${y - 50}px`;
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Simple animation style
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            .selected .material-symbols-outlined {
+                color: #ffffff;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body></html>

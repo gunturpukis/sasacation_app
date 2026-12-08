@@ -6,6 +6,8 @@ import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/hotel_model.dart';
 import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/ui/widget/pill_badge.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/search/hotel_search_cubit.dart';
 import 'package:sasacation/viewmodel/wishlist/wishlist_cubit.dart';
@@ -115,10 +117,11 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
           ),
           Expanded(
             child: Container(
+              height: 48,
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
                 color: AppTheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(AppTheme.radiusButton),
+                borderRadius: BorderRadius.circular(AppTheme.radiusLg),
               ),
               child: TextField(
                 controller: _searchCtrl,
@@ -134,15 +137,21 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
             ),
           ),
           const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: AppTheme.primaryContainer,
-              shape: BoxShape.circle,
-            ),
-            child: GestureDetector(
-              onTap: () => _openFilterSheet(context),
-              child: const Icon(Icons.tune, color: Colors.white, size: 18),
+          SizedBox(
+            width: 48,
+            height: 48,
+            child: ElevatedButton(
+              onPressed: () => _openFilterSheet(context),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppTheme.primary,
+                foregroundColor: AppTheme.onPrimary,
+                elevation: 0,
+                padding: EdgeInsets.zero,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+                ),
+              ),
+              child: const Icon(Icons.tune, size: 20),
             ),
           ),
         ],
@@ -212,19 +221,23 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
     return BlocBuilder<HotelSearchCubit, HotelSearchState>(
       builder: (context, state) {
         if (state.isLoading) {
-          return const Center(child: CircularProgressIndicator());
+          return const SasaShimmerList(itemCount: 4);
         }
         final results = state.results;
         if (results.isEmpty) {
-          return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.search_off, size: 64, color: Colors.grey.shade300),
-                const SizedBox(height: 16),
-                Text(state.error ?? l10n.fun_noResults, textAlign: TextAlign.center),
-              ],
-            ),
+          if (state.error != null) {
+            return SasaErrorStateView(
+              title: l10n.fun_noResults,
+              message: state.error,
+              onRetry: () => context
+                  .read<HotelSearchCubit>()
+                  .search(query: _searchCtrl.text),
+            );
+          }
+          return SasaEmptyStateView(
+            icon: Icons.search_off,
+            title: l10n.fun_noResults,
+            message: l10n.fun_emptyExploreHint,
           );
         }
         // "AI Pick": rekomendasi rating tertinggi dari hasil nyata —
@@ -243,7 +256,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
               child: Text(l10n.fun_propertiesFound(results.length),
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                  style: const TextStyle(
+                      color: AppTheme.textTertiary, fontSize: 12)),
             ),
             Expanded(
               child: ListView.builder(
@@ -318,13 +332,14 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                     child: Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.all(8),
+                          width: 40,
+                          height: 40,
                           decoration: BoxDecoration(
-                            color: AppTheme.primary.withOpacity(0.08),
-                            borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
+                            color: AppTheme.primaryTint,
+                            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
                           ),
                           child: const Icon(Icons.history,
-                              size: 18, color: AppTheme.primary),
+                              size: 20, color: AppTheme.primary),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -352,10 +367,9 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppTheme.secondaryContainer.withOpacity(0.12),
+        color: AppTheme.warningContainer,
         borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-        border:
-            Border.all(color: AppTheme.secondaryContainer.withOpacity(0.35)),
+        border: Border.all(color: AppTheme.accentColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -368,7 +382,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
             ),
             child: Text(l10n.fun_aiPickTitle,
                 style: const TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.onCta,
                     fontSize: 11,
                     fontWeight: FontWeight.w700)),
           ),
@@ -387,7 +401,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                   context.push(AppRouter.hotelDetailPath(hotel.id)),
               style: AppTheme.heroButtonStyle,
               child: Text(l10n.fun_viewDetail,
-                  style: const TextStyle(fontWeight: FontWeight.bold)),
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w600, color: AppTheme.onCta)),
             ),
           ),
         ],
@@ -469,9 +484,9 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                   return ChoiceChip(
                     label: Text(r == 0 ? l10n.fun_allLabel : '$r+'),
                     selected: selected,
-                    selectedColor: AppTheme.primaryColor.withOpacity(0.15),
+                    selectedColor: AppTheme.primaryTint,
                     labelStyle: TextStyle(
-                      color: selected ? AppTheme.primaryColor : Colors.black87,
+                      color: selected ? AppTheme.primary : AppTheme.onSurface,
                       fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                     ),
                     onSelected: (_) => setSheetState(() => minRating = r),
@@ -489,9 +504,9 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                   return FilterChip(
                     label: Text(a),
                     selected: selected,
-                    selectedColor: AppTheme.primaryColor.withOpacity(0.15),
+                    selectedColor: AppTheme.primaryTint,
                     labelStyle: TextStyle(
-                      color: selected ? AppTheme.primaryColor : Colors.black87,
+                      color: selected ? AppTheme.primary : AppTheme.onSurface,
                       fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                     ),
                     onSelected: (_) => setSheetState(() {
@@ -591,21 +606,26 @@ class _FilterChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: filled ? AppTheme.primaryContainer : AppTheme.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-          border: filled ? null : Border.all(color: AppTheme.outlineVariant.withOpacity(0.5)),
+                      color: filled ? AppTheme.primary : AppTheme.surfaceContainerLowest,
+                      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                      border: filled
+                          ? null
+                          : Border.all(
+                              color: AppTheme.outline.withValues(alpha: 0.5)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 15, color: filled ? Colors.white : AppTheme.onSurfaceVariant),
+              Icon(icon,
+                  size: 15,
+                  color: filled ? AppTheme.onPrimary : AppTheme.onSurfaceVariant),
               const SizedBox(width: 6),
             ],
             Text(label,
                 style: TextStyle(
-                    fontSize: 12.5,
-                    color: filled ? Colors.white : AppTheme.onSurfaceVariant,
+                    fontSize: 12,
+                    color: filled ? AppTheme.onPrimary : AppTheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600)),
           ],
         ),
@@ -644,8 +664,8 @@ class _HotelResultCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 20),
         decoration: BoxDecoration(
           color: AppTheme.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-          boxShadow: AppTheme.softCardShadow,
+          borderRadius: BorderRadius.circular(AppTheme.radiusCardOuter),
+          boxShadow: AppTheme.elevationSm,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -653,7 +673,8 @@ class _HotelResultCard extends StatelessWidget {
             Stack(
               children: [
                 ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusCard)),
+                  borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(AppTheme.radiusCardOuter)),
                   child: Image.network(
                     image,
                     height: 180,
@@ -675,7 +696,7 @@ class _HotelResultCard extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.85),
+                        color: AppTheme.surfaceContainerLowest.withValues(alpha: 0.85),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
@@ -704,8 +725,8 @@ class _HotelResultCard extends StatelessWidget {
                       ),
                       MoneyText(price,
                           style: const TextStyle(
-                              color: AppTheme.secondary,
-                              fontWeight: FontWeight.w700,
+                              color: AppTheme.accentColor,
+                              fontWeight: FontWeight.w600,
                               fontSize: 15)),
                     ],
                   ),
@@ -729,12 +750,15 @@ class _HotelResultCard extends StatelessWidget {
                       runSpacing: 6,
                       children: amenities.take(2).map((a) => Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                            decoration: BoxDecoration(
-                              color: AppTheme.surfaceContainerLow,
-                              borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
-                            ),
-                            child: Text(a,
-                                style: const TextStyle(fontSize: 11, color: AppTheme.onSurfaceVariant)),
+                              decoration: BoxDecoration(
+                                color: AppTheme.surfaceContainer,
+                                borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                              ),
+                              child: Text(a,
+                                  style: const TextStyle(
+                                      fontSize: 12,
+                                      color: AppTheme.textTertiary,
+                                      fontWeight: FontWeight.w500)),
                           )).toList(),
                     ),
                   ],

@@ -10,6 +10,8 @@ import 'package:sasacation/data/repo/explore_repository.dart';
 import 'package:sasacation/data/repo/hotel_repository.dart';
 import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/ui/widget/pill_badge.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/wishlist/explore_wishlist_cubit.dart';
 import 'package:sasacation/viewmodel/wishlist/wishlist_cubit.dart';
@@ -96,7 +98,16 @@ class _WishlistScreenState extends State<WishlistScreen> {
         backgroundColor: AppTheme.surface,
         body: SafeArea(
           child: _loading
-              ? const Center(child: CircularProgressIndicator())
+              ? Padding(
+                  padding: const EdgeInsets.all(AppTheme.spacingGutter),
+                  child: Column(
+                    children: const [
+                      SasaShimmerCard(height: 200),
+                      SizedBox(height: AppTheme.spacingLg),
+                      SasaShimmerCard(height: 200),
+                    ],
+                  ),
+                )
               : CustomScrollView(
                   slivers: [
                     SliverPadding(
@@ -145,18 +156,12 @@ class _WishlistScreenState extends State<WishlistScreen> {
                     if (empty)
                       SliverFillRemaining(
                         hasScrollBody: false,
-                        child: Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.favorite_border, size: 72, color: AppTheme.outlineVariant),
-                              const SizedBox(height: 16),
-                              Text(l10n.fun_emptyWishlistTitle, style: Theme.of(context).textTheme.titleLarge),
-                              const SizedBox(height: 6),
-                              Text(l10n.fun_emptyWishlistHint,
-                                  style: Theme.of(context).textTheme.bodyMedium),
-                            ],
-                          ),
+                        child: SasaEmptyStateView(
+                          icon: Icons.favorite_border,
+                          title: l10n.fun_emptyWishlistTitle,
+                          message: l10n.fun_emptyWishlistHint,
+                          actionLabel: l10n.auth_navExplore,
+                          onAction: () => context.go(AppRouter.home),
                         ),
                       )
                     else ...[
@@ -299,10 +304,10 @@ class _SavedDestinationCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 20),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-          boxShadow: AppTheme.softCardShadow,
+          borderRadius: BorderRadius.circular(AppTheme.radiusCardOuter),
+          boxShadow: AppTheme.elevationSm,
           border: selecting && selected
-              ? Border.all(color: AppTheme.primaryColor, width: 2)
+              ? Border.all(color: AppTheme.primary, width: 2)
               : null,
         ),
         child: Column(
@@ -311,7 +316,8 @@ class _SavedDestinationCard extends StatelessWidget {
             Stack(
               children: [
                 ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusCard)),
+                  borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(AppTheme.radiusCardOuter)),
                   child: Container(
                     height: 200,
                     width: double.infinity,
@@ -335,7 +341,10 @@ class _SavedDestinationCard extends StatelessWidget {
                     child: PillBadge(
                       label: badge,
                       backgroundColor: _badgeColor(context, badge),
-                      foregroundColor: Colors.white,
+                      foregroundColor: _badgeColor(context, badge) ==
+                              AppTheme.secondaryContainer
+                          ? AppTheme.onCta
+                          : Colors.white,
                     ),
                   ),
                 Positioned(
@@ -359,7 +368,7 @@ class _SavedDestinationCard extends StatelessWidget {
                           child: Icon(
                             selected ? Icons.check_circle : Icons.radio_button_unchecked,
                             size: 24,
-                            color: selected ? AppTheme.primaryColor : Colors.grey,
+                            color: selected ? AppTheme.primary : AppTheme.outline,
                           ),
                         )
                       : GestureDetector(
@@ -367,7 +376,7 @@ class _SavedDestinationCard extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.all(7),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.85),
+                        color: AppTheme.surfaceContainerLowest.withValues(alpha: 0.85),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(Icons.favorite_rounded, size: 18, color: AppTheme.loveColor),
@@ -499,7 +508,7 @@ class _SavedExploreCard extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.all(7),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.85),
+                        color: AppTheme.surfaceContainerLowest.withValues(alpha: 0.85),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.favorite_rounded,

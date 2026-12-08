@@ -1,0 +1,96 @@
+# 📘 Sasacation Master Technical Specification (MTS)
+## Volume 8: Enterprise DevOps, Cloud Infrastructure, Multi-Region Active-Active & Disaster Recovery
+**Version:** 1.0 (Draft Final)  
+**Status:** Approved for Infrastructure, SRE & Platform Engineering  
+**Document Owner:** Head of Infrastructure, Principal SRE & Chief Cloud Architect  
+**Target Audience:** DevOps Engineers, Site Reliability Engineers (SRE), Cloud Platform Architects, Security Ops  
+
+---
+
+### Table of Contents
+1. Executive Cloud Strategy & 99.99% Availability Architecture
+2. Multi-Region Active-Active Topology (Jakarta `id-jkt-1`, Singapore `ap-se-1`, Tokyo `ap-ne-1`)
+3. Edge Routing, Anycast DNS & Dynamic Mesh Load Balancing (Cloudflare Magic Transit / Envoy)
+4. Data Persistence Strategy: Distributed Consensus, CockroachDB & Cockroach/pgvector Geo-Partitioning
+5. Event Backplane Replication (NATS Supercluster & JetStream Cross-Region Sync)
+6. Chaos Engineering, Disaster Recovery (RPO=0, RTO<15s) & Automated Failover
+7. Infrastructure as Code (IaC), GitOps & Continuous Compliance
+
+---
+
+### Chapter 1 — Executive Cloud Strategy & 99.99% SLA Architecture
+Sebagai AI Travel Operating System yang mengawal perjalanan wisatawan secara riil di lokasi (*real-time on-trip navigation*, telemetri keselamatan GPS, dan pembayaran valuta asing seketika), Sasacation tidak dapat mentoleransi *downtime* regional atau gangguan jaringan telekomunikasi antarbenua.
+
+Arsitektur Sasacation mengadopsi prinsip **Multi-Region Active-Active Edge First**, menghilangkan titik kegagalan tunggal (*Single Point of Failure / SPoF*) dan memastikan latensi p99 < 80ms di seluruh destinasi Asia Pasifik dan global.
+
+```
+                         ┌─────────────────────────────────────────┐
+                         │   Global Traveler Clients (Mobile/HUD)  │
+                         └────────────────────┬────────────────────┘
+                                              │ Anycast DNS / BGP
+                                              ▼
+                         ┌─────────────────────────────────────────┐
+                         │     Cloudflare Edge / Anycast Network   │
+                         │    WAF, DDoS Shield, TLS 1.3, Geo-DNS   │
+                         └───────┬─────────────────────────┬───────┘
+                                 │                         │
+            ┌────────────────────┘                         └────────────────────┐
+            ▼ (Latency-based routing)                                           ▼
+ ┌──────────────────────┐                                            ┌──────────────────────┐
+ │ Primary Region (JKT) │                                            │ Secondary Region(SIN)│
+ │ id-jkt-1 (Active)    │                                            │ ap-se-1 (Active)     │
+ │ ├── Kong Gateway     │                                            │ ├── Kong Gateway     │
+ │ ├── K8s EKS Cluster  │                                            │ ├── K8s EKS Cluster  │
+ │ ├── LangGraph Swarm  │                                            │ ├── LangGraph Swarm  │
+ │ └── NATS Leaf Node   │                                            │ └── NATS Leaf Node   │
+ └──────────┬───────────┘                                            └──────────┬───────────┘
+            │                                                                   │
+            └───────────────────────────────┬───────────────────────────────────┘
+                                            ▼
+                         ┌─────────────────────────────────────┐
+                         │ Distributed Data Plane (Consensus)  │
+                         │ - Distributed Multi-Raft DB         │
+                         │ - NATS Supercluster JetStream       │
+                         │ - Geographically Partitioned State  │
+                         └─────────────────────────────────────┘
+```
+
+---
+
+### Chapter 2 — Multi-Region Active-Active Topology
+Sasacation beroperasi di tiga *core regions* utama yang melayani kawasan pariwisata Nusantara dan internasional:
+1. **Jakarta (`id-jkt-1`)**: Hub utama telemetri domestik, integrasi QRIS, gateway perbankan nasional, dan kedaulatan data (UU PDP).
+2. **Singapore (`ap-se-1`)**: Hub regional transit internasional, interkoneksi Tier 1 Global OTAs/GDS, dan komputasi cadangan instan.
+3. **Tokyo (`ap-ne-1`)**: Hub komputasi akselerasi GPU (NVIDIA H100/A100 clusters) untuk *inference* swarm AI multimodal berkapasitas tinggi.
+
+Semua region berstatus **Active**, menerima lalu lintas baca-tulis (*read-write*) secara simultan melalui routing geospasial berbasis latensi.
+
+---
+
+### Chapter 3 — Distributed Data Plane & Geo-Partitioning
+Untuk mengatasi tantangan *CAP Theorem* pada transaksi finansial dan telemetri itinerary:
+1. **Multi-Raft Consensus Storage:**
+   - Data akun pengguna dan *Double-Entry Ledger* didistribusikan dengan konsensus Raft per-range.
+   - Partisi tabel berdasarkan lokasi fisik pengguna (`locality: region=id-jkt-1` untuk traveler di Bali/Lombok), memastikan akses lokal dengan latensi <5ms dan replikasi kuorum multi-region asynchronous untuk ketahanan bencana.
+2. **Global pgvector Indexing:**
+   - Vektor embedding selera perjalanan dan preferensi pengguna disimpan di Qdrant/pgvector cluster dengan replikasi lintas region via Change Data Capture (Debezium + Kafka/NATS).
+
+---
+
+### Chapter 4 — Real-Time Event Mesh: NATS Supercluster
+Semua event kritis platform (`otp.booking.dispatched`, `telemetry.gps.ping`, `weather.reroute.alert`):
+* Diterbitkan ke **NATS Supercluster** dengan JetStream replication factor 3.
+* Jika satu data center mengalami pemadaman mendadak (*blackout* kabel optik bawah laut), koneksi mobile client secara otomatis dialihkan ke gateway regional terdekat tanpa kehilangan satu pun event log di buffer lokal (*zero-message loss*).
+
+---
+
+### Chapter 5 — Disaster Recovery (DR) & Chaos Engineering
+* **Recovery Point Objective (RPO):** `0` (Zero transaction loss untuk transaksi finansial & smart escrow).
+* **Recovery Time Objective (RTO):** `< 15 detik` untuk failover otomatis seluruh klaster aplikasi via BGP health check Cloudflare Anycast.
+* **Continuous Chaos Testing:** Menggunakan Chaos Mesh / LitmusChaos di lingkungan *staging & canary production* untuk menguji simulasi pemutusan partisi jaringan antarnegara secara berkala setiap pekan.
+
+---
+
+### Chapter 6 — Infrastructure as Code (IaC) & Zero-Trust GitOps
+* Seluruh topologi didefinisikan menggunakan **Terraform** dan modular **Crossplane**.
+* Pipeline deployment dikelola secara deklaratif menggunakan **ArgoCD (GitOps)** dengan audit kriptografis mTLS pada setiap *pull request* yang disetujui.

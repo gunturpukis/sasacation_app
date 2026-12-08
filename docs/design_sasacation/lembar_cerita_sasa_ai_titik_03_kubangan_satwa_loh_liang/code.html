@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface": "#fcf9f8", "tertiary-fixed-dim": "#ffb59d", "on-surface": "#1b1c1c", "surface-container": "#efeded", "cta": "#fe6a34", "secondary": "#ab3500", "surface-dim": "#dbdad9", "on-primary-fixed-variant": "#004f4f", "surface-high": "#eae7e7", "on-primary": "#ffffff", "secondary-container": "#fe6a34", "tertiary": "#7c2400", "on-secondary-fixed": "#390c00", "primary-tint": "#e3fffe", "secondary-fixed-dim": "#ffb59d", "on-tertiary-container": "#ffc5b2", "on-tertiary-fixed": "#390c00", "surface-lowest": "#ffffff", "primary": "#004b4b", "on-secondary": "#ffffff", "secondary-fixed": "#ffdbd0", "surface-variant": "#e3e2e2", "tertiary-fixed": "#ffdbd0", "on-secondary-container": "#5d1900", "error-container": "#ffdad6", "surface-bright": "#fbf9f8", "on-surface-variant": "#3f4948", "outline": "#6e7979", "on-secondary-fixed-variant": "#832600", "surface-tint": "#0b6969", "success-text": "#15803d", "text-tertiary": "#5a6565", "on-background": "#1b1c1c", "primary-container": "#006565", "primary-fixed": "#a3f0ef", "error": "#ba1a1a", "inverse-primary": "#87d4d3", "tertiary-container": "#a43300", "on-primary-container": "#92dfdf", "outline-variant": "#bec9c8", "surface-container-low": "#f5f3f3", "on-error": "#ffffff", "on-tertiary": "#ffffff", "primary-fixed-dim": "#87d4d3", "surface-container-high": "#e9e8e7", "inverse-surface": "#303030", "background": "#fbf9f8", "on-cta-deep": "#5d1900", "surface-container-highest": "#e3e2e2", "inverse-on-surface": "#f2f0f0", "surface-container-lowest": "#ffffff", "surface-low": "#f6f3f2", "success": "#16a34a", "on-tertiary-fixed-variant": "#832700", "on-primary-fixed": "#002020", "on-error-container": "#93000a" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-md": "0.75rem", "gutter": "20px", "space-xs": "0.25rem", "space-xl": "1.5rem", "margin": "1.25rem", "space-lg": "1rem", "space-sm": "0.5rem" }, fontFamily: { "headline-md": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-strong": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"] }, fontSize: { "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "body-strong": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0 flex-1"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full hover:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-title-md text-title-md text-on-surface truncate tracking-tight">Sasa Ai Audio Guide</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Bookmark story" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-cta rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">bookmark</span></button><button aria-label="Share story" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-primary rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">share</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-28">
+<!-- GPS Context & Ambient Geotag Bar -->
+<section class="px-margin pt-3 pb-2 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint text-primary shadow-sm"><span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">near_me</span><span class="font-label-md text-label-md tracking-wide">GPS Geofence Titik #03 Terkunci • Kubangan Loh Liang</span></div><div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-success-text shadow-sm"><span class="material-symbols-outlined text-[14px]">offline_pin</span><span class="font-label-sm text-label-sm font-semibold">Tersedia Offline • Audio Sinkron</span></div></div>
+<!-- Title & Voice Selector -->
+<div class="flex flex-col gap-1.5 mt-1"><h2 class="font-headline-md text-headline-md text-on-surface leading-tight tracking-tight">Titik #03: Rahasia Kubangan Air Purba &amp; Lubang Kamuflase Telur Komodo</h2><p class="font-body-md text-body-md text-text-tertiary">Sains Konservasi, Ekologi Predator, &amp; Tutur Kearifan Lokal Loh Liang</p><div class="flex items-center justify-between gap-2 pt-1"><div class="flex items-center gap-2 min-w-0"><div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">record_voice_over</span></div><p class="font-label-sm text-label-sm text-text-tertiary truncate">Narator: <span class="text-on-surface font-semibold">Sasa AI (Hangat &amp; Alami)</span></p></div><div class="flex items-center bg-surface-container-high rounded-full p-0.5 shrink-0"><button class="px-2.5 py-1 rounded-full bg-surface-lowest text-primary font-label-md text-label-md shadow-sm transition-all" id="lang-id">ID</button><button class="px-2.5 py-1 rounded-full text-text-tertiary hover:text-on-surface font-label-md text-label-md transition-all" id="lang-en">EN</button></div></div><div class="flex items-center gap-2 overflow-x-auto py-1.5 no-scrollbar"><span class="shrink-0 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-secondary">nest_cam_wired_stand</span>Ekologi Sarang &amp; Kubangan</span><span class="shrink-0 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">schedule</span>Durasi: 03:20</span><span class="shrink-0 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm flex items-center gap-1 font-semibold"><span class="material-symbols-outlined text-[14px]">spatial_audio_off</span>Audio 3D Spatial Sound</span></div></div>
+</section>
+<!-- Immersive Audio Player Hero Section -->
+<section class="px-margin pt-2 pb-4">
+<div class="relative w-full rounded-2xl bg-surface-lowest p-4 shadow-md flex flex-col gap-4 overflow-hidden">
+<!-- Ambient Visual Canvas with Scrim -->
+<div class="relative w-full h-52 rounded-xl overflow-hidden shadow-sm">
+<div class="bg-cover bg-center w-full h-full transform hover:scale-105 transition-transform duration-700" data-alt="An ethereal golden-hour landscape illustration of Loh Liang bay in Komodo Island with calm turquoise waters, rugged savannah hills, a graceful traditional wooden Phinisi schooner resting at anchor, soft amber glow, lush mangroves, warm teal and terracotta color palette, fine cultural illustration style" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0xZwOuZyW0pTddxn1vjvDloDjqBehxvLGC57cN9tNo2HbBpAIGLvdLWAQWYTkLen0Su_cM8DrbhXotIrHRtRYRiDcvuqBqnbkgPz58CKNDESjn6UCS0qum4YUNug7iM5SuBcAJyMrkNj4Ng74oIDu1uz9OhG_UU-UzigzxLhHqkWm91sEQjkHcdWbj58w2njSk_DQs8s3oiKnwl5hC0lPQTzSfii_6nRMAO1bvpM')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/30 to-transparent flex flex-col justify-between p-3.5"><div class="flex justify-between items-center"><span class="px-2.5 py-1 rounded-full bg-on-surface/50 backdrop-blur-md text-surface font-label-sm text-label-sm flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cta animate-ping"></span>Titik #03 Waterhole Loh Liang (Elevasi 42 mdpl)</span><button aria-label="Simpan trek" class="w-9 h-9 rounded-full bg-surface-lowest/80 backdrop-blur-md text-on-surface flex items-center justify-center hover:bg-surface-lowest transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">favorite</span></button></div><div class="bg-surface-lowest/95 backdrop-blur-md rounded-xl p-2.5 flex items-center justify-between shadow-sm"><div class="flex items-center gap-2 min-w-0"><div class="w-8 h-8 rounded-lg bg-primary-tint text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px] animate-pulse">waves</span></div><div class="flex flex-col min-w-0"><p class="font-label-md text-label-md text-on-surface truncate">Binaural Suara Savana &amp; Kubangan Air Purba</p><p class="font-label-sm text-label-sm text-text-tertiary">Binaural Ambience 3D • Aktif</p></div></div><button class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors focus:outline-none" id="ambience-toggle"><span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span></button></div></div>
+</div>
+<!-- Interactive Soundwave Seeker -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between text-text-tertiary font-label-md text-label-md"><span class="text-primary font-bold" id="current-time">01:45</span><div class="flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">headphones</span><span>Spatial Head-Tracking Active</span></div><span>03:20</span></div>
+<!-- Dynamic Waveform Bars (Interactive) -->
+<div class="relative w-full h-12 flex items-center gap-1 px-1 bg-surface-low rounded-xl cursor-pointer overflow-hidden group" id="waveform-track">
+<!-- Active Wave Progress Overlay -->
+<div class="absolute inset-y-0 left-0 bg-primary/10 rounded-l-xl w-[42%] pointer-events-none transition-all duration-200"></div>
+<!-- Sampled Sound Wave Bars -->
+<div class="w-1.5 h-4 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-9 bg-primary rounded-full"></div>
+<div class="w-1.5 h-5 bg-primary rounded-full"></div>
+<div class="w-1.5 h-10 bg-primary rounded-full"></div>
+<div class="w-1.5 h-8 bg-primary rounded-full"></div>
+<div class="w-1.5 h-11 bg-primary rounded-full animate-pulse"></div>
+<div class="w-1.5 h-7 bg-primary rounded-full"></div>
+<div class="w-1.5 h-9 bg-primary rounded-full"></div>
+<div class="w-1.5 h-12 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-10 bg-primary rounded-full"></div>
+<div class="w-1.5 h-7 bg-primary rounded-full"></div>
+<!-- Seek Indicator Pin -->
+<div class="w-2 h-12 bg-cta rounded-full shadow-md z-10 scale-110"></div>
+<!-- Remaining Inactive Bars -->
+<div class="w-1.5 h-8 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-5 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-10 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-7 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-11 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-4 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-8 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-6 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-9 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-5 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-7 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-3 bg-outline-variant/60 rounded-full"></div>
+<div class="w-1.5 h-8 bg-outline-variant/60 rounded-full"></div>
+</div>
+</div>
+<!-- Audio Main Controls -->
+<div class="flex items-center justify-between pt-1">
+<!-- Speed Selector Toggle -->
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-transform" id="speed-btn">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span id="speed-val">1.0x</span>
+</button>
+<!-- Transport Controls -->
+<div class="flex items-center gap-3">
+<button aria-label="Mundur 15 detik" class="w-11 h-11 rounded-full text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[26px]">export_notes</span>
+</button>
+<button aria-label="Play / Jeda Audio" class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg active:scale-95 transition-all" id="play-pause-btn">
+<span class="material-symbols-outlined text-[36px]" id="play-icon" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button aria-label="Maju 15 detik" class="w-11 h-11 rounded-full text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[26px]">apps</span>
+</button>
+</div>
+<!-- Sleep Timer Selector -->
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-transform" id="timer-btn">
+<span class="material-symbols-outlined text-[16px]">bedtime</span>
+<span id="timer-val">15m</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Synchronized Transcript: Lembar Cerita Budaya -->
+<section class="px-margin py-3">
+<div class="bg-surface-lowest rounded-2xl p-5 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Lembar Cerita Budaya</h3>
+<p class="font-label-sm text-label-sm text-text-tertiary">Sinkronisasi Audio Waktu Nyata</p>
+</div>
+</div>
+<!-- Utility Actions -->
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center hover:bg-surface-high transition-colors" id="text-size-btn" title="Ubah Ukuran Font">
+<span class="font-label-md text-label-md font-bold">A/A+</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center hover:bg-surface-high transition-colors" title="Salin Cerita">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="px-2.5 py-1.5 rounded-full bg-primary-tint text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">translate</span>
+            Manggarai
+          </button>
+</div>
+</div>
+<!-- Real-time Synchronized Karaoke Paragraphs -->
+<div class="flex flex-col gap-3.5 pt-1" id="transcript-body"><p class="font-body-md text-body-md text-text-tertiary opacity-70 leading-relaxed">...Pemberhentian kita kini berada di kubangan air alami Loh Liang, sumber air tawar paling krusial di savana gersang Pulau Komodo...</p><div class="p-3.5 rounded-xl bg-primary-tint/60 text-on-surface relative shadow-sm"><div class="flex items-center gap-2 mb-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>Sedang Dinarasikan</span><span class="font-label-sm text-label-sm text-primary font-bold">01:45</span></div><p class="font-body-lg text-body-lg text-primary font-semibold leading-relaxed">"Gundukan tanah berdiameter tiga meter di hadapan Anda bukan gundukan biasa. Komodo betina menggali hingga <span class="bg-secondary-fixed text-on-secondary-fixed px-1 rounded">4–5 lubang jebakan tiruan</span> sedalam dua meter di sekitar sarang utama untuk mengecoh predator alami—terutama burung gagak, babi hutan, dan bahkan <span class="bg-secondary-fixed text-on-secondary-fixed px-1 rounded font-bold underline decoration-secondary">komodo jantan kanibal</span> yang memangsa telur mereka sendiri..."</p></div><div class="flex flex-col gap-2.5"><p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Di musim kemarau panjang, kubangan air purba ini menjadi arena perburuan sunyi. Rusa timor dan babi hutan yang kehausan terpaksa mendekat, sementara komodo dewasa berbaring tak bergerak berkamuflase di balik dedaunan kering.</p><div class="p-3 rounded-xl bg-surface-container-low flex items-start gap-2.5"><span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">shield</span><div class="flex flex-col gap-0.5"><span class="font-label-md text-label-md text-secondary font-bold">Catatan Lapangan Ranger HPI Loh Liang: Jarak Aman 5 Meter</span><p class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Kubangan ini adalah zona penyergapan predator. Seluruh pengunjung wajib berdiri di belakang garis batas tongkat bercabang ranger dengan jarak minimal 5 meter dari bibir air, terutama saat siang terik.</p></div></div><div class="p-3 rounded-xl bg-surface-container-low flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">auto_stories</span><div class="flex flex-col gap-0.5"><span class="font-label-md text-label-md text-primary font-bold">Tutur Adat Komodo: 'Wae Wolo' Sang Penjaga Kehidupan</span><p class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Masyarakat adat meyakini kubangan air tawar di tengah bukit Loh Liang dijaga roh leluhur agar satwa tidak punah karena kehausan, menjadikannya tempat sakral yang pantang dikotori.</p></div></div></div></div>
+</div>
+</section>
+<!-- Cultural Wisdom & Naturalist Ranger Guide -->
+<section class="px-margin py-3">
+<div class="bg-surface-lowest rounded-2xl p-5 shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2.5 pb-2">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<h3 class="font-title-md text-title-md text-on-surface">Petuah Naturalist Guide</h3>
+<span class="px-2 py-0.5 rounded-full bg-success text-on-primary font-label-sm text-label-sm">HPI Verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-text-tertiary">Balai Taman Nasional Komodo &amp; Tokoh Adat</p>
+</div>
+</div>
+<!-- Guidelines Grid Cards -->
+<div class="grid grid-cols-1 gap-2.5"><div class="p-3 rounded-xl bg-surface-low flex items-start gap-3"><span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">visibility</span><div><h4 class="font-body-strong text-body-strong text-on-surface">Waspada Kamuflase di Balik Semak</h4><p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Kulit komodo memiliki warna menyerupai tanah dan daun savana kering. Selalu perhatikan instruksi mata ranger sebelum melangkah di sekitar kubangan.</p></div></div><div class="p-3 rounded-xl bg-surface-low flex items-start gap-3"><span class="material-symbols-outlined text-error text-[20px] shrink-0 mt-0.5">volume_off</span><div><h4 class="font-body-strong text-body-strong text-on-surface">Aturan Hening Mutlak di Area Sarang</h4><p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Komodo betina yang menjaga sarang sangat sensitif dan agresif terhadap suara berfrekuensi tinggi. Matikan dering ponsel dan tahan suara langkah keras.</p></div></div><div class="p-3 rounded-xl bg-surface-low flex items-start gap-3"><span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">security</span><div><h4 class="font-body-strong text-body-strong text-on-surface">Pengawalan Ranger Patrol Alpha Tetap Siaga (280m)</h4><p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Regu Ranger Patrol Alpha memonitor pergerakan reptil dengan tongkat bercabang tradisional dan radio komunikasi aktif di perimeter 280 meter.</p></div></div></div>
+</div>
+</section>
+<!-- Sasa AI Interactive Story Query (Tanya Cerita) -->
+<section class="px-margin py-3">
+<div class="bg-surface-lowest rounded-2xl p-5 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-cta text-on-cta-deep flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Tanya Sasa AI Budaya</h3>
+<p class="font-label-sm text-label-sm text-text-tertiary">Ajukan pertanyaan seputar legenda &amp; satwa</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-primary-tint text-primary font-semibold">Respon Cepat</span>
+</div>
+<!-- Quick Interactive Query Chips -->
+<div class="flex flex-col gap-2"><button class="w-full text-left p-2.5 rounded-xl bg-surface-low hover:bg-surface-container text-on-surface font-body-strong text-body-strong flex items-center justify-between group transition-colors"><span class="truncate">"Berapa lama telur komodo menetas?"</span><span class="material-symbols-outlined text-[18px] text-cta group-hover:translate-x-1 transition-transform">arrow_forward</span></button><button class="w-full text-left p-2.5 rounded-xl bg-surface-low hover:bg-surface-container text-on-surface font-body-strong text-body-strong flex items-center justify-between group transition-colors"><span class="truncate">"Mengapa komodo membuat sarang tipuan?"</span><span class="material-symbols-outlined text-[18px] text-cta group-hover:translate-x-1 transition-transform">arrow_forward</span></button><button class="w-full text-left p-2.5 rounded-xl bg-surface-low hover:bg-surface-container text-on-surface font-body-strong text-body-strong flex items-center justify-between group transition-colors"><span class="truncate">"Apakah air kubangan aman diminum satwa lain?"</span><span class="material-symbols-outlined text-[18px] text-cta group-hover:translate-x-1 transition-transform">arrow_forward</span></button></div>
+<!-- Sasa AI Interactive Answer Card Preview -->
+<div class="p-3.5 rounded-xl bg-surface-container flex flex-col gap-2"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">psychology</span><span class="font-label-md text-label-md text-primary font-bold">Jawaban Terpilih Sasa AI</span></div><p class="font-body-md text-body-md text-on-surface leading-relaxed">Komodo betina bertelur sekitar 20–30 butir yang membutuhkan masa inkubasi 7 hingga 8 bulan. Lubang kamuflase dibuat untuk mengecoh predator seperti babi hutan dan komodo dewasa lain yang tertarik bau asam lendir telur segar.</p><div class="flex items-center justify-between pt-1 font-label-sm text-label-sm text-text-tertiary"><span>Sitasi: Riset Biologi Konservasi BTNK Loh Liang (2024)</span><button class="text-primary font-semibold hover:underline flex items-center gap-0.5">Eksplor Lebih Dalam<span class="material-symbols-outlined text-[14px]">north_east</span></button></div></div>
+</div>
+</section>
+<!-- Related Audio Stories in this Maritime Route -->
+<section class="px-margin py-3 mb-4">
+<div class="flex items-center justify-between mb-3">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Cerita Terkait Rute Phinisi</h3>
+<p class="font-label-sm text-label-sm text-text-tertiary">Perjalanan Berlayar 4D3N Labuan Bajo</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Lihat Semua</span>
+</div>
+<!-- List Rows (76px Height Standard) -->
+<div class="flex flex-col gap-2.5">
+<!-- Story 1 -->
+<div class="h-[76px] px-3.5 bg-surface-lowest rounded-2xl shadow-sm flex items-center justify-between gap-3">
+<div class="w-10 h-10 rounded-xl bg-cover bg-center shrink-0" data-alt="Sunlight beam entering dark limestone cave of Batu Cermin in Labuan Bajo, illuminating prehistoric coral fossils embedded into stone walls, warm teal cinematic atmosphere" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBRegRLz8x6QZ8SPSD29GZ9IPU4OALFn3wTbe7rF1cTN2NMO2FEGp4C8CFZGipwvDtgFVGnIWp3NNq2O3vUm0iTtj3gIkCWUeBlk0QYcUQbIy31YfXQdnC415JHG7ngaSOUecNvGTx8CAHE0YdNFuOUcikyYqwXjyubau1f2_P4xM-XOU1Cx05v_et4bqeea2EbNpuWBxpKtT_qAyliyppIquRGY9CH5cULPMqCBIU')">
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h4 class="font-body-strong text-body-strong text-on-surface truncate">Misteri Goa Batu Cermin &amp; Fosil Laut</h4>
+<div class="flex items-center gap-2 mt-0.5 text-text-tertiary font-label-sm text-label-sm">
+<span>03:15</span>
+<span>•</span>
+<span class="truncate">Labuan Bajo Mainland</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Unduh audio" class="w-9 h-9 rounded-full text-text-tertiary hover:text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">download_for_offline</span>
+</button>
+<button aria-label="Putar cerita" class="w-9 h-9 rounded-full bg-primary-tint text-primary hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Story 2 -->
+<div class="h-[76px] px-3.5 bg-surface-lowest rounded-2xl shadow-sm flex items-center justify-between gap-3">
+<div class="w-10 h-10 rounded-xl bg-cover bg-center shrink-0" data-alt="Vibrant Pink Beach coastline in Padar Island with reddish coral sand, turquoise sea waves gently breaking, glowing warm afternoon light, fine scenic travel photography" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5kCWyDvvPsZd5HKrqNHiaENQ4TND8VF6EEfB8vAIwLrTlAmx9AJqdJt12BsgvXsHP-PRp9axOwL5telVc7kGZU0EZgVuRkwGn5lO7h8bmDOS_uDjVnf1zppOeRhvsf6WpV9cMqXtzHVvNx2wl_Zk_EERAe6r1dcRRo_rB1e8Bu-UoIK2fwEZ7e1bubZzXbuFMLueKDqDBcrhaUyOIYu5TMybVcm1lsh0zalxK0z0')">
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h4 class="font-body-strong text-body-strong text-on-surface truncate">Legenda Pasir Merah Muda Pink Beach</h4>
+<div class="flex items-center gap-2 mt-0.5 text-text-tertiary font-label-sm text-label-sm">
+<span>04:10</span>
+<span>•</span>
+<span class="truncate">Pulau Padar</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Unduh audio" class="w-9 h-9 rounded-full text-text-tertiary hover:text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">download_for_offline</span>
+</button>
+<button aria-label="Putar cerita" class="w-9 h-9 rounded-full bg-primary-tint text-primary hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Story 3 -->
+<div class="h-[76px] px-3.5 bg-surface-lowest rounded-2xl shadow-sm flex items-center justify-between gap-3">
+<div class="w-10 h-10 rounded-xl bg-cover bg-center shrink-0" data-alt="Bajau sea nomad fishermen casting traditional nets at sunrise over turbulent currents of Sape Strait with dramatic Komodo volcanic archipelago silhouettes in background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXTOVbL0lM-KloC6PEcednwdnTxnY7qyZCPK3V3dc-JqQxg9b1ZQdZ2MKZtjSc5LxrWbY5xEuwzhYn8ylkUPVuZ8onNHdqboVNXTAb6-MYBNgMvSrUFZ2GLVpjMYW9UQS8llIYP_FSw9QihmJwoG64IkNfHDG7LXYiMTC6GNMdMbQxFEC8HfTwD_FfQDm7qYwIW7Jmrmll9ZNA0Q2mBGJ_uo3tIuFGnqk7B-EY9iQ')">
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h4 class="font-body-strong text-body-strong text-on-surface truncate">Ritual Nelayan Suku Bajo Selat Sape</h4>
+<div class="flex items-center gap-2 mt-0.5 text-text-tertiary font-label-sm text-label-sm">
+<span>03:50</span>
+<span>•</span>
+<span class="truncate">Perairan Komodo</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Unduh audio" class="w-9 h-9 rounded-full text-text-tertiary hover:text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">download_for_offline</span>
+</button>
+<button aria-label="Putar cerita" class="w-9 h-9 rounded-full bg-primary-tint text-primary hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Mini Player & Route Action Bottom Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-lowest/95 backdrop-blur-xl shadow-[0_-4px_16px_rgba(0,0,0,0.08)] pb-safe">
+<div class="px-margin py-3 flex flex-col gap-2">
+<!-- Mini Status Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-2.5 h-2.5 rounded-full bg-cta animate-ping shrink-0"></div>
+<p class="font-label-sm text-label-sm text-text-tertiary truncate">Audio Aktif: <span class="font-semibold text-on-surface">Titik #03: Kubangan Satwa &amp; Sarang Telur</span> • 12.6 MB Tersimpan</p>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-[18px] text-text-tertiary">volume_up</span>
+<div class="w-16 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-4/5 h-full bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Action Button 56px Primary / CTA -->
+<div class="flex items-center gap-2"><button class="flex-1 h-14 rounded-2xl bg-cta text-on-cta-deep font-body-strong text-body-strong flex items-center justify-center gap-2 shadow-md active:scale-98 transition-all"><span class="material-symbols-outlined text-[20px]">map</span><span>Kembali ke Peta GPS Rute Loh Liang</span></button><button class="px-4 h-14 rounded-2xl bg-surface-container hover:bg-surface-high text-primary font-body-strong text-body-strong flex items-center justify-center gap-1.5 active:scale-95 transition-all"><span class="truncate">Ke Titik #04 (180m)</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactive UI micro-behaviors
+  document.addEventListener('DOMContentLoaded', () => {
+    // Play / Pause Toggle State
+    const playBtn = document.getElementById('play-pause-btn');
+    const playIcon = document.getElementById('play-icon');
+    let isPlaying = true;
+
+    playBtn?.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+    });
+
+    // Speed Cycle Selector (1.0x -> 1.25x -> 1.5x)
+    const speedBtn = document.getElementById('speed-btn');
+    const speedVal = document.getElementById('speed-val');
+    const speeds = ['1.0x', '1.25x', '1.5x'];
+    let speedIdx = 0;
+
+    speedBtn?.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      speedVal.textContent = speeds[speedIdx];
+    });
+
+    // Sleep Timer Toggle (15m -> 30m -> Akhir -> Nonaktif)
+    const timerBtn = document.getElementById('timer-btn');
+    const timerVal = document.getElementById('timer-val');
+    const timers = ['15m', '30m', 'Akhir Cerita', 'Off'];
+    let timerIdx = 0;
+
+    timerBtn?.addEventListener('click', () => {
+      timerIdx = (timerIdx + 1) % timers.length;
+      timerVal.textContent = timers[timerIdx];
+    });
+
+    // Language Toggle
+    const langId = document.getElementById('lang-id');
+    const langEn = document.getElementById('lang-en');
+
+    langEn?.addEventListener('click', () => {
+      langEn.className = 'px-2.5 py-1 rounded-full bg-surface-lowest text-primary font-label-md text-label-md shadow-sm transition-all';
+      langId.className = 'px-2.5 py-1 rounded-full text-text-tertiary hover:text-on-surface font-label-md text-label-md transition-all';
+    });
+
+    langId?.addEventListener('click', () => {
+      langId.className = 'px-2.5 py-1 rounded-full bg-surface-lowest text-primary font-label-md text-label-md shadow-sm transition-all';
+      langEn.className = 'px-2.5 py-1 rounded-full text-text-tertiary hover:text-on-surface font-label-md text-label-md transition-all';
+    });
+
+    // Text Size Step Toggle
+    const textSizeBtn = document.getElementById('text-size-btn');
+    const transcriptBody = document.getElementById('transcript-body');
+    let isLarge = false;
+
+    textSizeBtn?.addEventListener('click', () => {
+      isLarge = !isLarge;
+      if (isLarge) {
+        transcriptBody.classList.add('scale-[1.03]', 'origin-top');
+      } else {
+        transcriptBody.classList.remove('scale-[1.03]', 'origin-top');
+      }
+    });
+
+    // Ambience switch toggle
+    const ambienceToggle = document.getElementById('ambience-toggle');
+    let ambienceActive = true;
+    ambienceToggle?.addEventListener('click', () => {
+      ambienceActive = !ambienceActive;
+      const circle = ambienceToggle.querySelector('span');
+      if (ambienceActive) {
+        ambienceToggle.classList.replace('bg-surface-dim', 'bg-primary');
+        circle.classList.replace('translate-x-1', 'translate-x-6');
+      } else {
+        ambienceToggle.classList.replace('bg-primary', 'bg-surface-dim');
+        circle.classList.replace('translate-x-6', 'translate-x-1');
+      }
+    });
+  });
+</script></main></body></html>

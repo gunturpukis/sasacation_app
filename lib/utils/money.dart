@@ -60,9 +60,12 @@ class ForexService {
 class Money {
   Money._();
 
-  static String _idr(double amountIdr) =>
-      NumberFormat.currency(locale: 'id_ID', symbol: 'Rp', decimalDigits: 0)
-          .format(amountIdr);
+  /// Format Rupiah sesuai Design System v1.1: `Rp 1.250.000`
+  /// (spasi setelah Rp, pemisah ribuan titik, tanpa desimal).
+  static String _idr(double amountIdr) {
+    final grouped = NumberFormat.decimalPattern('id_ID').format(amountIdr);
+    return 'Rp $grouped';
+  }
 
   /// Format jumlah USD ke tampilan. Bila [rate] ada → Rp, bila tidak → $.
   static String format(double usdAmount,

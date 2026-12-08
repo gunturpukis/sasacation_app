@@ -9,6 +9,7 @@ import 'package:sasacation/data/model/ai_model.dart';
 import 'package:sasacation/data/model/trip_model.dart';
 import 'package:sasacation/data/repo/ai_repository.dart';
 import 'package:sasacation/route/approuter.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/trip/trip_bloc.dart';
 
@@ -214,9 +215,8 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
                                       _interests.add(v);
                                     }
                                   }),
-                          selectedColor: AppTheme.primaryContainer
-                              .withOpacity(0.25),
-                          checkmarkColor: AppTheme.primary,
+                          selectedColor: AppTheme.primary,
+                          checkmarkColor: AppTheme.onPrimary,
                         );
                       }).toList(),
                     ),
@@ -335,7 +335,7 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
                             _formatElapsed(_elapsedSec),
                             style: TextStyle(
                               fontSize: 12,
-                              color: AppTheme.onSurfaceVariant.withOpacity(0.7),
+                              color: AppTheme.onSurfaceVariant.withValues(alpha: 0.7),
                               fontFeatures: const [FontFeature.tabularFigures()],
                             ),
                           ),
@@ -353,7 +353,7 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
                                   borderRadius: BorderRadius.circular(2),
                                   color: i <= _stageIndex
                                       ? AppTheme.primary
-                                      : AppTheme.onSurfaceVariant.withOpacity(0.2),
+                                      : AppTheme.onSurfaceVariant.withValues(alpha: 0.2),
                                 ),
                               ),
                             ),
@@ -362,38 +362,16 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
                       ),
                     )
                   : _errorMessage != null
-                      ? Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(
-                                  Icons.error_outline,
-                                  size: 56,
-                                  color: AppTheme.error,
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  _errorMessage!,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-                                const SizedBox(height: 20),
-                                ElevatedButton.icon(
-                                  onPressed: () {
-                                    setState(() {
-                                      _errorMessage = null;
-                                      _generatedPlan = null;
-                                    });
-                                    _generateTripPlan();
-                                  },
-                                  icon: const Icon(Icons.refresh),
-                                  label: Text(l10n.common_retry),
-                                ),
-                              ],
-                            ),
-                          ),
+                      ? SasaErrorStateView(
+                          title: l10n.ait_plannerErrorTitle,
+                          message: _errorMessage,
+                          onRetry: () {
+                            setState(() {
+                              _errorMessage = null;
+                              _generatedPlan = null;
+                            });
+                            _generateTripPlan();
+                          },
                         )
                       : _generatedPlan != null
                           ? _buildResult(_generatedPlan!)
@@ -606,7 +584,7 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
                 day.dailyCost,
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colors.grey.shade600,
+                  color: AppTheme.textTertiary,
                 ),
               ),
             ],
@@ -653,7 +631,7 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
                       activity.time,
                       style: TextStyle(
                         fontSize: 11,
-                        color: Colors.grey.shade500,
+                        color: AppTheme.textTertiary,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -675,7 +653,7 @@ class _TripPlannerScreenState extends State<TripPlannerScreen> {
                       activity.notes,
                       style: TextStyle(
                         fontSize: 12,
-                        color: Colors.grey.shade600,
+                        color: AppTheme.textTertiary,
                       ),
                     ),
                   ),

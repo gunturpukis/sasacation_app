@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sasa AI - Your Travel Assistant</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary-container": "#008173",
+                "inverse-surface": "#303030",
+                "on-tertiary": "#ffffff",
+                "tertiary": "#00665a",
+                "surface-tint": "#006a6a",
+                "outline-variant": "#bdc9c8",
+                "background": "#fcf9f8",
+                "outline": "#6e7979",
+                "inverse-on-surface": "#f3f0ef",
+                "surface-container-highest": "#e5e2e1",
+                "primary": "#006565",
+                "surface-dim": "#dcd9d9",
+                "secondary-fixed-dim": "#ffb59d",
+                "on-surface": "#1b1c1c",
+                "on-secondary-container": "#5d1900",
+                "on-secondary": "#ffffff",
+                "inverse-primary": "#76d6d5",
+                "on-tertiary-fixed": "#00201c",
+                "surface-container": "#f0eded",
+                "on-error-container": "#93000a",
+                "surface-variant": "#e5e2e1",
+                "on-tertiary-container": "#e4fff8",
+                "secondary-fixed": "#ffdbd0",
+                "on-primary-fixed-variant": "#004f4f",
+                "on-error": "#ffffff",
+                "surface-container-high": "#eae7e7",
+                "primary-container": "#008080",
+                "surface-bright": "#fcf9f8",
+                "on-tertiary-fixed-variant": "#005047",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "surface-container-low": "#f6f3f2",
+                "secondary-container": "#fe6a34",
+                "on-secondary-fixed": "#390c00",
+                "on-surface-variant": "#3e4949",
+                "on-primary-fixed": "#002020",
+                "primary-fixed": "#93f2f2",
+                "on-background": "#1b1c1c",
+                "tertiary-fixed": "#79f7e3",
+                "on-secondary-fixed-variant": "#832600",
+                "surface": "#fcf9f8",
+                "on-primary-container": "#e3fffe",
+                "tertiary-fixed-dim": "#59dbc7",
+                "surface-container-lowest": "#ffffff",
+                "secondary": "#ab3500",
+                "primary-fixed-dim": "#76d6d5",
+                "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "section-gap": "28px",
+                "baseline": "4px",
+                "margin-mobile": "20px",
+                "gutter": "16px"
+            },
+            "fontFamily": {
+                "label-sm": ["Plus Jakarta Sans"],
+                "display-lg": ["Plus Jakarta Sans"],
+                "body-lg": ["Plus Jakarta Sans"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "headline-lg-mobile": ["Plus Jakarta Sans"],
+                "body-md": ["Plus Jakarta Sans"],
+                "title-lg": ["Plus Jakarta Sans"],
+                "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "display-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fcf9f8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .message-in {
+            border-radius: 18px 18px 18px 4px;
+        }
+        .message-out {
+            border-radius: 18px 18px 4px 18px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bdc9c8;
+            border-radius: 10px;
+        }
+        .glass-header {
+            background: rgba(252, 249, 248, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 glass-header shadow-sm h-16 flex items-center justify-between px-margin-mobile">
+<div class="flex items-center gap-3">
+<button class="p-2 transition-all duration-300 ease-in-out active:scale-95 hover:bg-surface-variant/50 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm border-2 border-white">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h1 class="font-title-lg text-title-lg text-on-surface tracking-tight leading-none">Sasa AI</h1>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">Travel Assistant</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 transition-all duration-300 ease-in-out active:scale-95 hover:bg-surface-variant/50 rounded-full">
+<span class="material-symbols-outlined text-outline" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat Area -->
+<main class="flex-1 pt-20 pb-40 px-margin-mobile overflow-y-auto custom-scrollbar space-y-6 max-w-2xl mx-auto w-full">
+<!-- Welcome Message -->
+<div class="flex items-end gap-2 max-w-[85%] animate-fade-in">
+<div class="flex-shrink-0 mb-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A friendly, digital avatar of a female travel assistant with a warm smile, wearing a modern teal blazer, set against a soft tropical sunset gradient. The illustration is clean, corporate-modern, and utilizes a vibrant color palette of teal and soft orange." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvp3gyPZOEAUrpK5rFgl8e66-P1Eme5M9imXLsurScoyvwAE3TOq8LosCPnXHM0CmEDm_dz1hfiHAMa1y-ncs1SPV2z2l3MWQ6x-YIG3uMTrCnKY8b1ezthVsIzuaDI03qq0eUa9yuYRbreXhUEOraKU_Tbp0B0cjoM0OzSf2hkxT3Be0vG_5Wxf7RJ1EHKe-DSzGp3qRQPFllTnzMH5FZB8w1xz9Dh-P9a6DIxJIPgF6e5Qiv-s5u8V82zmvLuZHQNLSia9CIOMI"/>
+</div>
+</div>
+<div class="bg-primary-container text-on-primary-container p-4 message-in shadow-sm">
+<p class="font-body-md text-body-md">Hi Alex! I'm Sasa, your personal travel assistant. How can I help you plan your next adventure today? 🌴</p>
+</div>
+</div>
+<!-- User Query -->
+<div class="flex justify-end animate-fade-in" style="animation-delay: 0.2s;">
+<div class="bg-surface-container-low text-on-surface-variant p-4 message-out max-w-[85%] shadow-sm border border-outline-variant/30">
+<p class="font-body-md text-body-md">I'm looking for a tropical beach villa for 3 people next month.</p>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex items-end gap-2 max-w-[85%] animate-fade-in" style="animation-delay: 0.4s;">
+<div class="flex-shrink-0 mb-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="bg-primary-container text-on-primary-container p-4 message-in shadow-sm">
+<p class="font-body-md text-body-md">That sounds wonderful! Based on your preferences, I found a few stunning villas in Bora Bora and the Maldives. Would you like to see them?</p>
+</div>
+<!-- Cards for Villa Options -->
+<div class="flex gap-3 overflow-x-auto pb-2 -ml-10 pl-10 custom-scrollbar snap-x">
+<div class="min-w-[200px] bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/20 snap-start transition-transform active:scale-95">
+<div class="h-28 w-full bg-cover bg-center" data-alt="A breathtaking luxury overwater villa in Bora Bora, with crystal clear turquoise water below and a clear blue sky above. The architecture is modern yet tropical, featuring natural wood and thatched roofs. The lighting is bright and sunny, capturing the essence of a premium tropical vacation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZgQ0F4lnFS1QrXLNLRX73wYszWr__pMMDOJhuonxOeQlDYlPXyh89W7Gf-BgDVmMc4sR4kj6dBh31yGzHVM1NXGwQM5D174ON1w78hqxXwBVn4gqGjrSXKkIaAsqcreefoemIJT-SPPRu0I4kApzuZmauCnbLqjzxAl8hBGgk4fd_Ww5QEmxXbfoFbhtviJ9v2k9D6PgGjv0dhneXfd1kkaLw7WkuuIqRun3Npa0QE-TF5lH87Qyrv972HhogTFKFm_5aHbm93HQ')"></div>
+<div class="p-3">
+<h3 class="font-title-lg text-body-md font-bold truncate">Bora Bora Pearl</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.9 (120)</span>
+</div>
+</div>
+</div>
+<div class="min-w-[200px] bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/20 snap-start transition-transform active:scale-95">
+<div class="h-28 w-full bg-cover bg-center" data-alt="A serene beachfront villa in the Maldives surrounded by lush white sand and swaying palm trees. The villa has a minimalist, clean white aesthetic with large glass windows. The scene is illuminated by the soft, warm golden light of a late afternoon sun, creating a peaceful and inviting atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCHl0MN84uBsCfbvO0lfQbPbNLu0hDeq6AU87bTiCAA18A-Jx_fzFm4UXtLxEYkEpM81MoIlYHR-dwY8DbtzLR4zmbCsYUK9AejdwGoCZY6Z62WSNv31tJrati7GtGyapwCorfyQLcHQTO5KbNu30HStJI4F7TCQCZsYuXgDVFOVW3XbHK7st0r_lndl_UUl7l3zl-GP9qe606y9AvhZj65LjiCi86pNg6sdnkcSQkLyv02gz1corhzLOIbRHKyl7SIqo5pFhXHT0M')"></div>
+<div class="p-3">
+<h3 class="font-title-lg text-body-md font-bold truncate">Maldives Azure</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.8 (85)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Interaction Area -->
+<div class="fixed bottom-0 left-0 w-full z-50">
+<!-- Quick Actions / Suggestion Chips -->
+<div class="px-margin-mobile pb-4 flex gap-2 overflow-x-auto no-scrollbar mask-gradient-to-r">
+<button class="whitespace-nowrap px-4 py-2 bg-white/90 backdrop-blur-md border border-primary/20 rounded-full text-primary font-label-sm text-label-sm shadow-sm hover:bg-primary-container/10 transition-colors">
+                Beach Destinations
+            </button>
+<button class="whitespace-nowrap px-4 py-2 bg-white/90 backdrop-blur-md border border-primary/20 rounded-full text-primary font-label-sm text-label-sm shadow-sm hover:bg-primary-container/10 transition-colors">
+                Budget-friendly Trips
+            </button>
+<button class="whitespace-nowrap px-4 py-2 bg-white/90 backdrop-blur-md border border-primary/20 rounded-full text-primary font-label-sm text-label-sm shadow-sm hover:bg-primary-container/10 transition-colors">
+                Check my bookings
+            </button>
+</div>
+<!-- Input Bar -->
+<div class="bg-surface p-4 border-t border-outline-variant/30 flex items-center gap-3">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<div class="relative flex-1">
+<input class="w-full h-12 bg-surface-container-low border-none rounded-2xl px-5 font-body-md text-body-md focus:ring-1.5 focus:ring-primary transition-all shadow-inner placeholder:text-on-surface-variant/50" placeholder="Ask Sasa anything..." type="text"/>
+</div>
+<button class="w-12 h-12 bg-secondary-container rounded-2xl flex items-center justify-center text-white shadow-lg transition-all duration-300 active:scale-90">
+<span class="material-symbols-outlined" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+<!-- Platform Navigation (Shared Component Integration) -->
+<nav class="md:hidden flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-lowest border-t border-outline-variant/30 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center gap-1 text-on-surface-variant transition-transform duration-200 active:scale-90 hover:text-primary">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-sm text-label-sm">Discover</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1 text-on-surface-variant transition-transform duration-200 active:scale-90 hover:text-primary">
+<span class="material-symbols-outlined" data-icon="luggage">luggage</span>
+<span class="font-label-sm text-label-sm">Trips</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1 text-primary bg-primary-container/10 rounded-xl px-3 py-1 transition-transform duration-200 active:scale-90">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-sm text-label-sm">Sasa AI</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1 text-on-surface-variant transition-transform duration-200 active:scale-90 hover:text-primary">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.querySelector('input');
+            const sendBtn = document.querySelector('.bg-secondary-container');
+            const chatMain = document.querySelector('main');
+
+            // Simple active state for chips
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Visual feedback
+                    btn.classList.add('scale-95');
+                    setTimeout(() => btn.classList.remove('scale-95'), 100);
+                });
+            });
+
+            // Auto-scroll to bottom of chat
+            const scrollToBottom = () => {
+                chatMain.scrollTop = chatMain.scrollHeight;
+            };
+            scrollToBottom();
+
+            // Simulate sending message
+            sendBtn.addEventListener('click', () => {
+                if (input.value.trim() !== "") {
+                    const msg = input.value;
+                    const msgHtml = `
+                        <div class="flex justify-end animate-fade-in">
+                            <div class="bg-surface-container-low text-on-surface-variant p-4 message-out max-w-[85%] shadow-sm border border-outline-variant/30">
+                                <p class="font-body-md text-body-md">${msg}</p>
+                            </div>
+                        </div>
+                    `;
+                    chatMain.insertAdjacentHTML('beforeend', msgHtml);
+                    input.value = "";
+                    scrollToBottom();
+                }
+            });
+
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendBtn.click();
+            });
+        });
+    </script>
+<style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

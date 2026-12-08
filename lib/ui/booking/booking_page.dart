@@ -3,9 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/explore_model.dart';
+import 'package:sasacation/route/approuter.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/data/repo/booking_repository.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/booking/booking_bloc.dart';
@@ -44,7 +48,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
             content: Text(AppLocalizations.of(context).fun_cannotOpenPayment),
-            backgroundColor: Colors.red),
+            backgroundColor: AppTheme.error),
       );
     }
   }
@@ -60,9 +64,9 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
           centerTitle: true,
           bottom: TabBar(
             isScrollable: true,
-            labelColor: AppTheme.primaryColor,
-            unselectedLabelColor: Colors.grey,
-            indicatorColor: AppTheme.primaryColor,
+            labelColor: AppTheme.primary,
+            unselectedLabelColor: AppTheme.textTertiary,
+            indicatorColor: AppTheme.primary,
             tabs: [
               Tab(text: l10n.fun_allLabel),
               Tab(text: l10n.fun_statusPending),
@@ -80,7 +84,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(AppLocalizations.of(context).fun_bookingCancelledMsg),
-                  backgroundColor: Colors.green,
+                  backgroundColor: AppTheme.success,
                 ),
               );
             } else if (state is BookingResumeReady) {
@@ -95,7 +99,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                     content: Text(state.message),
-                    backgroundColor: Colors.red),
+                    backgroundColor: AppTheme.error),
               );
             } else if (state is BookingListLoaded) {
               setState(() => _resumingId = null);
@@ -104,7 +108,10 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
           builder: (context, state) {
             if (state is BookingLoading && _resumingId == null ||
                 state is BookingInitial) {
-              return const Center(child: CircularProgressIndicator());
+              return const Padding(
+                padding: EdgeInsets.all(AppTheme.spacingGutter),
+                child: SasaShimmerList(itemCount: 4),
+              );
             }
             if (state is BookingListLoaded) {
               final bookings = state.bookings;
@@ -130,26 +137,20 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
 
   Widget _buildEmptyState() {
     final l10n = AppLocalizations.of(context);
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.hotel_outlined, size: 80, color: Colors.grey.shade300),
-          const SizedBox(height: 16),
-          Text(l10n.fun_emptyBookingsTitle,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          Text(l10n.fun_emptyBookingsSubtitle, style: TextStyle(color: Colors.grey.shade600)),
-        ],
-      ),
+    return SasaEmptyStateView(
+      icon: Icons.luggage_outlined,
+      title: l10n.fun_emptyBookingsTitle,
+      message: l10n.fun_emptyBookingsSubtitle,
+      actionLabel: l10n.auth_navExplore,
+      onAction: () => context.go(AppRouter.home),
     );
   }
 
   Widget _bookingsList(BuildContext context, List<BookingModel> bookings) {
     if (bookings.isEmpty) {
-      return Center(
-        child: Text(AppLocalizations.of(context).fun_emptyCategoryBookings,
-            style: TextStyle(color: Colors.grey.shade500)),
+      return SasaEmptyStateView(
+        icon: Icons.event_busy_outlined,
+        title: AppLocalizations.of(context).fun_emptyCategoryBookings,
       );
     }
     return RefreshIndicator(
@@ -166,12 +167,12 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     final l10n = AppLocalizations.of(context);
     final fmt = DateFormat('dd MMM yyyy');
     final statusColor = booking.isPending
-        ? AppTheme.secondaryContainer
+        ? AppTheme.accentColor
         : booking.isConfirmed
-            ? Colors.green
+            ? AppTheme.successText
             : booking.isCancelled
-                ? Colors.red
-                : Colors.blue;
+                ? AppTheme.error
+                : AppTheme.primary;
     final statusLabel = booking.isPending
         ? l10n.fun_statusPending
         : booking.isConfirmed
@@ -197,9 +198,9 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => Container(
                 height: 130,
-                color: Colors.grey.shade200,
+                color: AppTheme.surfaceContainerHigh,
                 child: const Icon(Icons.hotel,
-                    size: 40, color: Colors.grey),
+                    size: 40, color: AppTheme.outline),
               ),
             ),
           ),
@@ -223,7 +224,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: statusColor.withOpacity(0.1),
+                        color: statusColor.withValues(alpha:0.1),
                         borderRadius:
                             BorderRadius.circular(20),
                       ),
@@ -239,7 +240,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                 Text(l10n.fun_bookingCodeWith(booking.bookingCode),
                     style: TextStyle(
                         fontSize: 12,
-                        color: Colors.grey.shade500,
+                        color: AppTheme.textTertiary,
                         letterSpacing: 1)),
                 // S1.3: countdown kedaluwarsa pembayaran (dari expiresAt
                 // resume aktif). Tanpa info = tidak tampil (jujur).
@@ -250,24 +251,24 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                 const SizedBox(height: 10),
                 Row(children: [
                   const Icon(Icons.calendar_today,
-                      size: 14, color: Colors.grey),
+                      size: 14, color: AppTheme.outline),
                   const SizedBox(width: 8),
                   Text(
                     '${fmt.format(booking.checkIn)} → ${fmt.format(booking.checkOut)}',
                     style: TextStyle(
-                        color: Colors.grey.shade700,
+                        color: AppTheme.onSurfaceVariant,
                         fontSize: 13),
                   ),
                 ]),
                 const SizedBox(height: 6),
                 Row(children: [
                   const Icon(Icons.nights_stay_outlined,
-                      size: 14, color: Colors.grey),
+                      size: 14, color: AppTheme.outline),
                   const SizedBox(width: 8),
                   Text(
                       l10n.fun_staySummary(booking.nights, booking.guestCount),
                       style: TextStyle(
-                          color: Colors.grey.shade700,
+                          color: AppTheme.onSurfaceVariant,
                           fontSize: 13)),
                 ]),
                 const SizedBox(height: 10),
@@ -320,7 +321,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                                 width: 16,
                                 child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    color: Colors.white),
+                                    color: AppTheme.onCta),
                               )
                             : Text(l10n.fun_completeBooking),
                       )
@@ -344,7 +345,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                                 size: 16),
                             label: Text(l10n.fun_cancelBookingAction),
                             style: TextButton.styleFrom(
-                                foregroundColor: Colors.red),
+                                foregroundColor: AppTheme.error),
                           ),
                         ],
                       ),
@@ -478,7 +479,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(confirmed['message'] ?? l10n.fun_rescheduleFailed),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.error,
           ),
         );
       }
@@ -507,7 +508,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                   .add(BookingCancelRequested(bookingId: bookingId));
             },
             style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red),
+                backgroundColor: AppTheme.error),
             child: Text(l10n.fun_dialogYesCancel),
           ),
         ],
@@ -589,7 +590,7 @@ class _PendingCountdownState extends State<_PendingCountdown> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: AppTheme.secondaryContainer.withOpacity(0.12),
+        color: AppTheme.secondaryContainer.withValues(alpha:0.12),
         borderRadius: BorderRadius.circular(AppTheme.radiusFull),
       ),
       child: Row(

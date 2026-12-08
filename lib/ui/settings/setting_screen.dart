@@ -9,6 +9,7 @@ import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/core/notification_service.dart';
 import 'package:sasacation/data/repo/settings_repository.dart';
 import 'package:sasacation/route/approuter.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
 import 'package:sasacation/viewmodel/auth/auth_bloc.dart';
  
 /// SettingsScreen — layar baru, sebelumnya TIDAK ADA sama sekali.
@@ -164,7 +165,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       backgroundColor: AppTheme.surface,
       appBar: AppBar(title: Text(l10n.me_settingsTitle), centerTitle: true),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Padding(
+              padding: EdgeInsets.all(AppTheme.spacingGutter),
+              child: SasaShimmerList(itemCount: 6),
+            )
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
@@ -200,7 +204,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SwitchListTile(
                     value: _pushEnabled,
                     onChanged: _togglePush,
-                    activeThumbColor: AppTheme.primaryContainer,
+                    activeThumbColor: AppTheme.primary,
                     title: Text(l10n.me_pushTitle, style: const TextStyle(fontWeight: FontWeight.w600)),
                     subtitle: Text(l10n.me_pushSubtitle,
                         style: const TextStyle(fontSize: 12)),
@@ -234,7 +238,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SwitchListTile(
                     value: _aiPersonalization,
                     onChanged: _toggleAi,
-                    activeThumbColor: AppTheme.primaryContainer,
+                    activeThumbColor: AppTheme.primary,
                     title: Text(l10n.me_aiTitle,
                         style: const TextStyle(fontWeight: FontWeight.w600)),
                     subtitle: Text(

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saved Destinations - Sasacation</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-heart {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00808033;
+            border-radius: 10px;
+        }
+    </style>
+<!-- Tailwind Config Injection -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-fixed-variant": "#004f4f",
+                        "primary-container": "#008080",
+                        "primary": "#006565",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-surface-variant": "#3e4949",
+                        "surface-container-high": "#eae7e7",
+                        "primary-fixed-dim": "#76d6d5",
+                        "on-primary": "#ffffff",
+                        "secondary": "#ab3500",
+                        "outline-variant": "#bdc9c8",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container": "#f0eded",
+                        "tertiary-container": "#008173",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary-fixed": "#00201c",
+                        "outline": "#6e7979",
+                        "surface-dim": "#dcd9d9",
+                        "primary-fixed": "#93f2f2",
+                        "tertiary-fixed": "#79f7e3",
+                        "background": "#fcf9f8",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#006a6a",
+                        "on-surface": "#1b1c1c",
+                        "secondary-fixed-dim": "#ffb59d",
+                        "secondary-fixed": "#ffdbd0",
+                        "on-secondary-container": "#5d1900",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-background": "#1b1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#390c00",
+                        "inverse-surface": "#303030",
+                        "inverse-primary": "#76d6d5",
+                        "error-container": "#ffdad6",
+                        "surface": "#fcf9f8",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#832600",
+                        "surface-variant": "#e5e2e1",
+                        "on-primary-fixed": "#002020",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#fe6a34",
+                        "tertiary-fixed-dim": "#59dbc7",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#e4fff8",
+                        "tertiary": "#00665a",
+                        "on-primary-container": "#e3fffe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.25rem",
+                        "3xl": "1.875rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "28px",
+                        "baseline": "4px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar (Based on Shared Components JSON) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out active:scale-95 flex items-center justify-between px-margin-mobile h-16">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-variant/50 rounded-full p-2">menu</button>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Sasacation</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="A professional and friendly user profile portrait of a modern traveler, Alex Adventurer, smiling against a soft, sun-drenched coastal background. The lighting is warm and golden, reflecting the premium Sasacation brand aesthetic. The shot is a clean, centered avatar style with a focus on a professional but adventurous vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6bo2hb0s4D7aIosq7P48pYi8uISFqIovKMbQUsu_GUcHVRKnw1q0Oo6sux4YpGjq0ZjU8_J-KnVhNpIBaR_KYUXJWB7ijW8DjU68zcOd6DE5jom_2_et0ypz2PvhbEk3JhK9yTcvvkUkAuWo6g9H5JY4uMWiahw-C_f45bURTmIE_vhzTx_6nYLd-pLqDqu9j1D5qlW50WHmLV2KKSZhji3O7OXNM6-0AYEOB5qHJcAt1ZZPAmT9clEiiDXjGyNl1eQwOvoN1EqE"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-margin-mobile max-w-5xl mx-auto">
+<!-- Header Section -->
+<div class="mb-8">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-2">Saved Destinations</h2>
+<p class="text-on-surface-variant font-body-md">Discover your dream vacations waiting for you.</p>
+</div>
+<!-- Search & Filter Bar -->
+<div class="relative mb-8">
+<div class="flex items-center bg-surface-container-lowest rounded-2xl shadow-sm px-4 py-3 border border-outline-variant/30 focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-300">
+<span class="material-symbols-outlined text-outline mr-3">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md text-on-surface placeholder:text-outline" placeholder="Search your favorites..." type="text"/>
+<button class="material-symbols-outlined text-primary hover:bg-primary/5 p-1 rounded-lg">tune</button>
+</div>
+</div>
+<!-- Favorites Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
+<!-- Card 1 -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-3xl shadow-sm hover:shadow-md transition-all duration-500 hover:-translate-y-1">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A breathtaking view of a turquoise lagoon in the Maldives with overwater bungalows and a vibrant sunset painting the sky in shades of orange and teal. The lighting is soft and ethereal, capturing the modern tropical luxury of Sasacation. Crystal clear water and white sand under a serene coastal sky." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXXxXcG28ZstXcJyjCBJVyAvt11oBydkzA3tg_q4fLCNdtBmE--7cy_4fEjNvOj5Iy1W3xXsRvRFURWp0I3igHn_bhACGObRftQZNFSI22oH_djV9naSWYQNmZ1dxweu96s-lhKazK3wOfVnN7u7KCpIrnXGj7KVv7h8j37T7MlF4BN7Vp6Ix1GmVLRc-d_LK8nppOT2abFr6rKNB-tzOILfaP0c5qMVYb9tWSbXC1xPBD76OwqTvcSH6logEe0hl0_Bu_OJN2hms')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+<button class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 active:scale-90 hover:bg-white/40">
+<span class="material-symbols-outlined filled-heart text-secondary-container" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 text-white">
+<span class="bg-primary/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 inline-block">Best Seller</span>
+<h3 class="font-title-lg text-title-lg leading-tight">Azure Haven, Maldives</h3>
+</div>
+</div>
+<div class="p-5 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-1 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-xs">South Malé Atoll</span>
+</div>
+<p class="text-primary font-title-lg text-title-lg">$1,250<span class="text-xs text-on-surface-variant font-normal"> / night</span></p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-5 py-2.5 rounded-2xl font-label-sm text-label-sm transition-all duration-300 hover:shadow-lg active:scale-95">Book Now</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-3xl shadow-sm hover:shadow-md transition-all duration-500 hover:-translate-y-1">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A luxurious minimalist villa in Bali surrounded by lush tropical palm trees and a private infinity pool reflecting the clear blue sky. The architecture is modern with clean lines and warm wood accents. The atmosphere is quiet, professional, and tranquil, embodying a high-end vacation experience in a serene garden setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB_bNssIjXhRNU-csalaALIWB0V85YD1KlvcjNYz4hT91Whxd-hIPN0v-NVY8ILv3WLl01VDLBahKp2yJ2dodNepzQYEeUJO0RAE1NfjpbXWtj3dZ5AlKTvhJLTVPmefu0Ds3Cv2vIdM9zFJo8uf066dFTOF-3J8mcW5n81U5-yqij2zTigrhJDIocan2p_OoQkcABSsIiZdmJ2gbaAKAlSSWnbOaM-pNqnfk7SclLNr80klaf88BGNltwfOyYJIc-3LvvDQPR8DGY')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+<button class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 active:scale-90 hover:bg-white/40">
+<span class="material-symbols-outlined filled-heart text-secondary-container" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 text-white">
+<span class="bg-secondary/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 inline-block">Special Offer</span>
+<h3 class="font-title-lg text-title-lg leading-tight">Ubud Retreat, Bali</h3>
+</div>
+</div>
+<div class="p-5 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-1 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-xs">Gianyar Regency</span>
+</div>
+<p class="text-primary font-title-lg text-title-lg">$890<span class="text-xs text-on-surface-variant font-normal"> / night</span></p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-5 py-2.5 rounded-2xl font-label-sm text-label-sm transition-all duration-300 hover:shadow-lg active:scale-95">Book Now</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-3xl shadow-sm hover:shadow-md transition-all duration-500 hover:-translate-y-1">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Stunning white-washed buildings with blue domes in Oia, Santorini, overlooking the deep blue Aegean Sea during the golden hour. The lighting is warm and dramatic, highlighting the clean textures of the architecture. A premium, iconic travel scene with a high-contrast palette of white, blue, and orange sunset hues." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9tLBhHaBZgSxgLWmThrRyj7zpW9BPkB4CNyyLv9zXUWyychrl8Aa3C-KBaNa8VlPQ15UtbNCE7Cv7NJJrrbX-v_o0jfyQhuGimVZ0wh_n_6UqXIg4Id2eV6svIg2jpLekfn8xoRBcUHnS4CgraqUqAdUjgsAh2CSOrWg7_phFlaE0McE0NAUgljIPeE_hxN_TMEB3pWOsHF7nThFRdUf2FPqDinLAnehA6q1d9ldUt08hnNSqYMMV6J0m6Csq8qRh9DnhHblNzuM')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+<button class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 active:scale-90 hover:bg-white/40">
+<span class="material-symbols-outlined filled-heart text-secondary-container" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="font-title-lg text-title-lg leading-tight">Clifftop Dream, Santorini</h3>
+</div>
+</div>
+<div class="p-5 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-1 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-xs">Cyclades Islands, Greece</span>
+</div>
+<p class="text-primary font-title-lg text-title-lg">$1,100<span class="text-xs text-on-surface-variant font-normal"> / night</span></p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-5 py-2.5 rounded-2xl font-label-sm text-label-sm transition-all duration-300 hover:shadow-lg active:scale-95">Book Now</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-3xl shadow-sm hover:shadow-md transition-all duration-500 hover:-translate-y-1">
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A modern luxury cruise ship docked in a vibrant Caribbean port with crystal clear water and lush green mountains in the distance. The lighting is bright and high-key, emphasizing the pristine white of the ship and the tropical blues of the ocean. A lively yet sophisticated vacation scene full of optimistic energy." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuADlk0L3VqfPurLpAKi0N_oQb4oclwPWr1QBzHHfDvpw5gOXkeU9NNlI-6d0YlhEKKE3ZUeCJkTwnJlAoUiwvlvVEwfu2k-GoAaDC1NnZzbWuUulzXZSfDWsmf-jowHqgMr3XZz7wnUnknulMEy0fbkrbvor5b5XB7wOLPrPa7la3EAPWaK_sQcL0W4N-C57jbkWcEFSk2-W7AiDw4R_gbRSFjlE3dwRmwJ580O7ZjlwdVC7I_VTY9nlFYVdjc3qw5AV9gbc6McQDs')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+<button class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 active:scale-90 hover:bg-white/40">
+<span class="material-symbols-outlined filled-heart text-secondary-container" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 text-white">
+<span class="bg-tertiary-container/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 inline-block">Trending</span>
+<h3 class="font-title-lg text-title-lg leading-tight">Caribbean Odyssey Cruise</h3>
+</div>
+</div>
+<div class="p-5 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-1 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-sm">directions_boat</span>
+<span class="text-xs">Multiple Ports</span>
+</div>
+<p class="text-primary font-title-lg text-title-lg">$2,400<span class="text-xs text-on-surface-variant font-normal"> / package</span></p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-5 py-2.5 rounded-2xl font-label-sm text-label-sm transition-all duration-300 hover:shadow-lg active:scale-95">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-20 text-center" id="empty-state">
+<div class="w-32 h-32 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-5xl text-outline-variant">heart_broken</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">No Saved Places Yet</h3>
+<p class="text-on-surface-variant font-body-md max-w-xs mx-auto mb-8">Start exploring the world and like the destinations that catch your eye!</p>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-title-lg text-title-lg shadow-lg hover:bg-primary-container transition-all active:scale-95">Explore Destinations</button>
+</div>
+</main>
+<!-- BottomNavBar (Based on Shared Components JSON) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-lowest border-t border-outline-variant/30 z-50">
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant dark:text-surface-variant transition-transform duration-200 active:scale-90 hover:text-primary" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant dark:text-surface-variant transition-transform duration-200 active:scale-90 hover:text-primary" href="#">
+<span class="material-symbols-outlined">luggage</span>
+<span class="font-label-sm text-label-sm">Trips</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-primary dark:text-primary-fixed-dim bg-primary-container/10 dark:bg-primary-container/20 rounded-xl px-3 py-1 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant dark:text-surface-variant transition-transform duration-200 active:scale-90 hover:text-primary" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button for Sasa AI (Contextual FAB) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-xl flex items-center justify-center z-40 transition-all duration-300 hover:scale-110 active:scale-90 ring-4 ring-white">
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+</button>
+<script>
+        // Simple micro-interaction for heart buttons
+        document.querySelectorAll('.filled-heart').forEach(heart => {
+            heart.parentElement.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isFilled = this.querySelector('.filled-heart').style.fontVariationSettings.includes("'FILL' 1");
+                if (isFilled) {
+                    this.querySelector('.filled-heart').style.fontVariationSettings = "'FILL' 0";
+                    this.querySelector('.filled-heart').classList.remove('text-secondary-container');
+                    this.querySelector('.filled-heart').classList.add('text-white');
+                } else {
+                    this.querySelector('.filled-heart').style.fontVariationSettings = "'FILL' 1";
+                    this.querySelector('.filled-heart').classList.add('text-secondary-container');
+                    this.querySelector('.filled-heart').classList.remove('text-white');
+                }
+                
+                // Trigger a small pop animation
+                this.animate([
+                    { transform: 'scale(1)' },
+                    { transform: 'scale(1.3)' },
+                    { transform: 'scale(1)' }
+                ], {
+                    duration: 300,
+                    easing: 'ease-out'
+                });
+            });
+        });
+
+        // Simple Search Filter Simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        const cards = document.querySelectorAll('.group.relative.overflow-hidden');
+        
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                if (title.includes(term)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const emptyState = document.getElementById('empty-state');
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+            }
+        });
+    </script>
+</body></html>

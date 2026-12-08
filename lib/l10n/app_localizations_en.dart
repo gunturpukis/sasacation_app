@@ -1435,6 +1435,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Describe your dream vacation and let Sasa craft the best plan!';
 
   @override
+  String get ait_plannerErrorTitle => 'Could not create the itinerary';
+
+  @override
   String get ait_plannerExamplesTitle => 'Example requests:';
 
   @override

@@ -1,111 +1,144 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
- 
+
 /// AppTheme — sumber kebenaran tunggal untuk semua token visual di app.
 ///
-/// PERUBAHAN BESAR dari versi sebelumnya: file ini sekarang mengikuti
-/// DESIGN.md dari design system "Sasacation" (Stitch export) secara persis —
-/// bukan cuma primary/secondary color lagi, tapi skema M3 penuh (surface
-/// tiers, outline, tertiary, dst) + tipografi Plus Jakarta Sans + token
-/// radius/shadow yang dipakai konsisten di semua widget baru.
+/// SOURCE OF TRUTH (prioritas):
+/// 1) docs/design_sasacation/sasacation_design_system_v1.1_production_spec.md
+/// 2) docs/design_sasacation/sasacation_design_system_v1.1/DESIGN.md
+/// 3) docs/design_sasacation/sasacation/DESIGN.md (referensi brand/historis)
 ///
-/// primaryColor & secondaryColor SENGAJA dipertahankan nilai lamanya
-/// (#008080, #FF6B35) karena sudah persis sama dengan token `primary-container`
-/// & `secondary-container` di DESIGN.md — tidak ada breaking change warna
-/// untuk kode lama yang masih mereferensikan AppTheme.primaryColor langsung.
+/// Catatan kompatibilitas:
+/// - Nama token lama dipertahankan sebagai alias agar kode existing tidak pecah.
+/// - Nilai token mengikuti v1.1 Production Spec saat ada konflik.
 class AppTheme {
-  // ─── Warna inti (dipertahankan, sudah sesuai DESIGN.md) ───────────────────
+  // ─── Warna inti (alias kompatibilitas) ────────────────────────────────────
   static const Color primaryColor = Color(0xFF008080); // primary-container
-  static const Color secondaryColor = Color(0xFFFF6B35); // dekat secondary-container (#fe6a34)
-  static const Color accentColor = Color(0xFF00A896);
- 
-  // ─── Skema warna M3 lengkap dari DESIGN.md ─────────────────────────────────
+  static const Color secondaryColor = Color(0xFFFE6A34); // CTA/secondary-container (v1.1)
+  static const Color accentColor = Color(0xFFAB3500); // accent harga/promo (v1.1)
+
+  // ─── Skema warna M3 (v1.1) ────────────────────────────────────────────────
   static const Color surface = Color(0xFFFCF9F8);
-  static const Color surfaceDim = Color(0xFFDCD9D9);
-  static const Color surfaceBright = Color(0xFFFCF9F8);
+  static const Color surfaceDim = Color(0xFFDBDAD9);
+  static const Color surfaceBright = Color(0xFFFBF9F8);
   static const Color surfaceContainerLowest = Color(0xFFFFFFFF);
-  static const Color surfaceContainerLow = Color(0xFFF6F3F2);
+  static const Color surfaceContainerLow = Color(0xFFF5F3F3);
   static const Color surfaceContainer = Color(0xFFF0EDED);
-  static const Color surfaceContainerHigh = Color(0xFFEAE7E7);
-  static const Color surfaceContainerHighest = Color(0xFFE5E2E1);
+  static const Color surfaceContainerHigh = Color(0xFFE9E8E7);
+  static const Color surfaceContainerHighest = Color(0xFFE3E2E2);
   static const Color onSurface = Color(0xFF1B1C1C);
   static const Color onSurfaceVariant = Color(0xFF3E4949);
   static const Color inverseSurface = Color(0xFF303030);
-  static const Color inverseOnSurface = Color(0xFFF3F0EF);
+  static const Color inverseOnSurface = Color(0xFFF2F0F0);
   static const Color outline = Color(0xFF6E7979);
-  static const Color outlineVariant = Color(0xFFBDC9C8);
- 
+  static const Color outlineVariant = Color(0xFFBEC9C8);
+  static const Color surfaceTint = Color(0xFF0B6969);
+
   static const Color primary = Color(0xFF006565);
   static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color primaryContainer = Color(0xFF008080);
-  static const Color onPrimaryContainer = Color(0xFFE3FFFE);
-  static const Color inversePrimary = Color(0xFF76D6D5);
- 
+  static const Color onPrimaryContainer = Color(0xFF92DFDF);
+  static const Color primaryTint = Color(0xFFE3FFFE); // latar badge/tile info
+  static const Color inversePrimary = Color(0xFF87D4D3);
+
   static const Color secondary = Color(0xFFAB3500);
   static const Color onSecondary = Color(0xFFFFFFFF);
   static const Color secondaryContainer = Color(0xFFFE6A34);
   static const Color onSecondaryContainer = Color(0xFF5D1900);
- 
-  static const Color tertiary = Color(0xFF00665A); // dipakai untuk fitur AI ("Sasa AI")
+
+  static const Color tertiary = Color(0xFF7C2400);
   static const Color onTertiary = Color(0xFFFFFFFF);
-  static const Color tertiaryContainer = Color(0xFF008173);
-  static const Color onTertiaryContainer = Color(0xFFE4FFF8);
- 
+  static const Color tertiaryContainer = Color(0xFFA43300);
+  static const Color onTertiaryContainer = Color(0xFFFFC5B2);
+
   static const Color error = Color(0xFFBA1A1A);
   static const Color onError = Color(0xFFFFFFFF);
   static const Color errorContainer = Color(0xFFFFDAD6);
   static const Color onErrorContainer = Color(0xFF93000A);
- 
-  // ─── Fungsional accent (dari DESIGN.md bagian "Functional Accents") ───────
-  static const Color successColor = Color(0xFF1B8A5A); // badge/"top-rated"
+
+  // ─── Semantic / status (v1.1 + audit) ─────────────────────────────────────
+  static const Color cta = secondaryContainer; // #FE6A34
+  static const Color onCta = onSurface; // #1B1C1C (WAJIB, kontras AA)
+  static const Color ctaDeep = onSecondaryContainer; // #5D1900
+
+  static const Color success = Color(0xFF16A34A);
+  static const Color successText = Color(0xFF15803D);
+  static const Color successContainer = Color(0xFFDCFCE7);
+  static const Color warning = Color(0xFFF59E0B);
+  static const Color warningContainer = Color(0xFFFEF3C7);
+  static const Color info = Color(0xFF06B6D4);
+  static const Color infoContainer = Color(0xFFCFFAFE);
+
+  // Alias kompatibilitas lama
+  static const Color successColor = success;
   static const Color loveColor = Color(0xFFEA4335); // wishlist aktif
   static const Color ratingColor = Color(0xFFFFC107); // bintang rating
- 
+
+  // Teks tersier (v1.1) — untuk satuan harga/timestamp/keterangan
+  static const Color textTertiary = Color(0xFF5A6565);
+
   static const Color backgroundColor = surface;
   static const Color surfaceColor = surfaceContainerLowest;
- 
-  // ─── Radius (dari DESIGN.md `rounded`) ─────────────────────────────────────
-  static const double radiusSm = 4;
-  static const double radiusDefault = 8;
-  static const double radiusMd = 12;
-  static const double radiusLg = 16;
-  static const double radiusXl = 24;
-  static const double radiusFull = 9999;
-  // Radius spesifik yang disebut eksplisit di DESIGN.md bagian "Shapes"
-  static const double radiusButton = 15; // "Standard Elements: 15px radius"
-  static const double radiusCard = 20; // "Product Cards: 20px rounded corners"
-  static const double radiusSheet = 24; // bottom sheet / container besar, sisi atas
- 
-  // ─── Spacing (dari DESIGN.md `spacing`) ────────────────────────────────────
+
+  // ─── Radius ──────────────────────────────────────────────────────────────
+  // Token skala v1.1 (nilai eksplisit) — gunakan ini untuk komponen baru.
+  static const double radius4 = 4; // badge mikro / baris tipis
+  static const double radius8 = 8; // input kecil, tooltip
+  static const double radius12 = 12; // tile ListRow, thumbnail kecil
+  static const double radius16 = 16; // tombol CTA, kartu sekunder/daftar
+  static const double radius24 = 24; // kartu besar, bottom sheet
+  static const double radiusPill = 9999;
+
+  // Alias kompatibilitas kode lama (JANGAN ubah nilai tanpa migrasi).
+  static const double radiusSm = radius4;
+  static const double radiusDefault = radius8;
+  static const double radiusMd = radius12;
+  static const double radiusInput = radius12;
+  static const double radiusLg = radius16;
+  static const double radiusXl = radius24;
+  static const double radiusFull = radiusPill;
+  static const double radiusButton = radius16; // Button v1.1
+  static const double radiusCard = 20; // legacy card radius (tetap)
+  static const double radiusCardOuter = radius24; // Card luar v1.1
+  static const double radiusCardInner = radius16; // Card dalam v1.1
+  static const double radiusSheet = radius24; // BottomSheet v1.1
+
+  // ─── Spacing (v1.1) ───────────────────────────────────────────────────────
   static const double spacingBaseline = 4;
-  static const double spacingGutter = 16;
+  static const double spacingXs = 4;
+  static const double spacingSm = 8;
+  static const double spacingMd = 12;
+  static const double spacingLg = 16;
+  static const double spacingGutter = 20; // gutter halaman mobile v1.1
   static const double spacingMarginMobile = 20;
   static const double spacingSectionGap = 28;
- 
-  // ─── Shadow (dari DESIGN.md "Elevation & Depth") ───────────────────────────
-  // "extremely soft, low-opacity shadows (Black 5%, Blur 10px, Offset Y=2)"
-  static List<BoxShadow> get softCardShadow => [
-        BoxShadow(
-          color: Colors.black.withValues(alpha: 0.05),
-          blurRadius: 10,
-          offset: const Offset(0, 2),
-        ),
+  static const double spacingXl = 24;
+  static const double spacingXxl = 32;
+  static const double minTouchTarget = 44;
+
+  // ─── Shadow / elevation (v1.1) ────────────────────────────────────────────
+  static List<BoxShadow> get elevationSm => const [
+        BoxShadow(color: Color(0x0D000000), blurRadius: 2, offset: Offset(0, 1)),
       ];
- 
-  // Untuk elemen "floating"/sticky (search bar, bottom bar) — elevasi lebih tinggi
-  static List<BoxShadow> get floatingShadow => [
-        BoxShadow(
-          color: Colors.black.withValues(alpha: 0.08),
-          blurRadius: 16,
-          offset: const Offset(0, 4),
-        ),
+  static List<BoxShadow> get elevationMd => const [
+        BoxShadow(color: Color(0x1A000000), blurRadius: 6, offset: Offset(0, 4)),
       ];
- 
+  static List<BoxShadow> get elevationLg => const [
+        BoxShadow(color: Color(0x1A000000), blurRadius: 15, offset: Offset(0, 10)),
+      ];
+  static List<BoxShadow> get elevationXl => const [
+        BoxShadow(color: Color(0x1A000000), blurRadius: 25, offset: Offset(0, 20)),
+      ];
+
+  // Alias lama
+  static List<BoxShadow> get softCardShadow => elevationSm;
+  static List<BoxShadow> get floatingShadow => elevationLg;
+
   // Gradient bottom-up untuk overlay teks di atas gambar (Product Cards)
   static const LinearGradient imageOverlayGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Colors.transparent, Colors.transparent, Color(0x9C000000)],
+    colors: [Colors.transparent, Colors.transparent, Color(0xA6000000)],
     stops: [0.0, 0.4, 1.0],
   );
  
@@ -135,6 +168,7 @@ class AppTheme {
         onErrorContainer: onErrorContainer,
         surface: surface,
         onSurface: onSurface,
+        onSurfaceVariant: onSurfaceVariant,
         surfaceContainerLowest: surfaceContainerLowest,
         surfaceContainerLow: surfaceContainerLow,
         surfaceContainer: surfaceContainer,
@@ -145,6 +179,7 @@ class AppTheme {
         inverseSurface: inverseSurface,
         onInverseSurface: inverseOnSurface,
         inversePrimary: inversePrimary,
+        surfaceTint: surfaceTint,
       ),
       scaffoldBackgroundColor: backgroundColor,
       textTheme: textTheme,
@@ -152,9 +187,10 @@ class AppTheme {
         centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 0,
+        toolbarHeight: 64,
         backgroundColor: surface.withValues(alpha: 0.8),
         foregroundColor: onSurface,
-        titleTextStyle: textTheme.headlineMedium?.copyWith(color: primary),
+        titleTextStyle: textTheme.headlineMedium?.copyWith(color: onSurface),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -169,24 +205,25 @@ class AppTheme {
         fillColor: surfaceContainerLow,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusButton),
+          borderRadius: BorderRadius.circular(radiusLg),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusButton),
+          borderRadius: BorderRadius.circular(radiusLg),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusButton),
+          borderRadius: BorderRadius.circular(radiusLg),
           borderSide: const BorderSide(color: primaryContainer, width: 1.5),
         ),
-        hintStyle: TextStyle(color: outline, fontFamily: GoogleFonts.plusJakartaSans().fontFamily),
+        hintStyle: TextStyle(color: textTertiary, fontFamily: GoogleFonts.plusJakartaSans().fontFamily),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryContainer,
           foregroundColor: onPrimary,
           elevation: 0,
+          minimumSize: const Size(minTouchTarget, 48),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           textStyle: textTheme.labelLarge,
           shape: RoundedRectangleBorder(
@@ -195,27 +232,27 @@ class AppTheme {
         ),
       ),
       // Tombol CTA hero (orange) tidak punya ThemeData bawaan Flutter —
-      // dipakai lewat AppTheme.heroButtonStyle di widget yang butuh (lihat
-      // pill_badge.dart & widget lain di lib/ui/widget/)
+      // dipakai lewat AppTheme.heroButtonStyle di widget yang butuh.
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: surfaceContainerLowest,
-        selectedItemColor: primaryContainer,
+        selectedItemColor: primary,
         unselectedItemColor: outline,
         selectedLabelStyle: textTheme.labelSmall,
         unselectedLabelStyle: textTheme.labelSmall,
         type: BottomNavigationBarType.fixed,
-        elevation: 8,
+        elevation: 0,
       ),
     );
   }
- 
-  // Style tombol hero CTA orange — dipakai eksplisit (bukan lewat Theme)
-  // karena Flutter cuma punya 1 slot ElevatedButtonThemeData per app, dan
-  // primary button (teal) sudah pakai slot itu.
+
+  // Style tombol hero CTA orange — WAJIB teks gelap on-surface (#1B1C1C)
+  // sesuai Production Spec v1.1 (kontras 5.96:1). Teks putih GAGAL WCAG AA.
   static ButtonStyle heroButtonStyle = ElevatedButton.styleFrom(
-    backgroundColor: secondaryContainer,
-    foregroundColor: Colors.white,
+    backgroundColor: cta,
+    foregroundColor: onCta,
     elevation: 0,
+    minimumSize: const Size(minTouchTarget, 56),
+    textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: onCta),
     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusButton)),
   );

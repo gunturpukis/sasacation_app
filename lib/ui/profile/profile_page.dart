@@ -239,6 +239,7 @@ import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/explore_model.dart';
 import 'package:sasacation/data/repo/notification_repository.dart';
 import 'package:sasacation/route/approuter.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/auth/auth_bloc.dart';
 import 'package:sasacation/viewmodel/booking/booking_bloc.dart';
@@ -287,7 +288,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
         },
         builder: (context, state) {
           if (state is AuthLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return const Padding(
+              padding: EdgeInsets.all(AppTheme.spacingGutter),
+              child: Column(
+                children: [
+                  SasaShimmerCard(height: 280),
+                  SizedBox(height: AppTheme.spacingLg),
+                  SasaShimmerBox(height: 120),
+                ],
+              ),
+            );
           }
  
           final user = state is AuthAuthenticated ? state.user : null;
@@ -301,8 +311,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   height: 100,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppTheme.primary.withOpacity(0.1),
-                    border: Border.all(color: AppTheme.primaryContainer, width: 3),
+                    color: AppTheme.primaryTint,
+                    border: Border.all(color: AppTheme.primary, width: 3),
                   ),
                   child: const Icon(Icons.person, size: 50, color: AppTheme.primary),
                 ),
@@ -323,13 +333,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                         decoration: BoxDecoration(
-                          color: AppTheme.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+                          color: AppTheme.warningContainer,
+                          borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.stars_rounded, size: 15, color: AppTheme.secondary),
+                            const Icon(Icons.stars_rounded,
+                                size: 15, color: AppTheme.accentColor),
                             const SizedBox(width: 6),
                             Text(l10n.me_tripsCompleted(completedCount),
                                 style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
@@ -517,8 +528,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         width: 36,
         height: 36,
         decoration: BoxDecoration(
-          color: (textColor ?? AppTheme.primary).withOpacity(0.1),
-          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+          color: AppTheme.primaryTint,
+          borderRadius: BorderRadius.circular(AppTheme.radiusLg),
         ),
         child: Icon(icon, color: textColor ?? AppTheme.primary, size: 18),
       ),
@@ -528,7 +539,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
  
-  Widget _divider() => Divider(height: 0, thickness: 0.5, color: AppTheme.outlineVariant.withOpacity(0.4));
+  Widget _divider() => Divider(
+      height: 0,
+      thickness: 0.5,
+      color: AppTheme.outlineVariant.withValues(alpha: 0.4));
  
   /// Memicu push notification test ke device ini sendiri, lewat FCM token
   /// yang sudah teregistrasi ke backend saat login. Berguna untuk QA
@@ -595,8 +609,8 @@ class _UpcomingTripCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         color: AppTheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-        boxShadow: AppTheme.softCardShadow,
+        borderRadius: BorderRadius.circular(AppTheme.radiusCardOuter),
+        boxShadow: AppTheme.elevationSm,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -605,7 +619,7 @@ class _UpcomingTripCard extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(AppTheme.radiusCard)),
+                    top: Radius.circular(AppTheme.radiusCardOuter)),
                 child: Image.network(
                   booking.hotelImage,
                   height: 150,
@@ -631,9 +645,9 @@ class _UpcomingTripCard extends StatelessWidget {
                         BorderRadius.circular(AppTheme.radiusFull),
                   ),
                   child: Text(badgeLabel,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
+                      style: TextStyle(
+                          color: isPending ? AppTheme.onCta : AppTheme.onPrimary,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700)),
                 ),
               ),

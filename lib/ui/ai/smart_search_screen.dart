@@ -41,7 +41,7 @@
 //                       hintText: 'Cari dengan bahasa natural...',
 //                       prefixIcon: const Icon(
 //                         Icons.auto_awesome,
-//                         color: AppTheme.primaryColor,
+//                         color: AppTheme.primary,
 //                       ),
 //                       border: OutlineInputBorder(
 //                         borderRadius: BorderRadius.circular(16),
@@ -87,7 +87,7 @@
 //                         const SizedBox(height: 16),
 //                         Text(
 //                           '🤖 Menganalisis "${state.query}"...',
-//                           style: TextStyle(color: Colors.grey.shade600),
+//                           style: TextStyle(color: AppTheme.textTertiary),
 //                         ),
 //                       ],
 //                     ),
@@ -121,7 +121,7 @@
 //             children: [
 //               Icon(
 //                 Icons.lightbulb_outline,
-//                 color: AppTheme.primaryColor,
+//                 color: AppTheme.primary,
 //                 size: 18,
 //               ),
 //               const SizedBox(width: 8),
@@ -143,18 +143,18 @@
 //                 padding: const EdgeInsets.symmetric(vertical: 10),
 //                 child: Row(
 //                   children: [
-//                     Icon(Icons.search, size: 16, color: Colors.grey.shade400),
+//                     Icon(Icons.search, size: 16, color: AppTheme.outline),
 //                     const SizedBox(width: 12),
 //                     Expanded(
 //                       child: Text(
 //                         e,
-//                         style: TextStyle(color: Colors.grey.shade700),
+//                         style: TextStyle(color: AppTheme.textTertiary),
 //                       ),
 //                     ),
 //                     Icon(
 //                       Icons.arrow_forward_ios,
 //                       size: 12,
-//                       color: Colors.grey.shade400,
+//                       color: AppTheme.outline,
 //                     ),
 //                   ],
 //                 ),
@@ -177,23 +177,23 @@
 //           Container(
 //             padding: const EdgeInsets.all(12),
 //             decoration: BoxDecoration(
-//               color: AppTheme.primaryColor.withOpacity(0.06),
+//               color: AppTheme.primary.withValues(alpha: 0.06),
 //               borderRadius: BorderRadius.circular(12),
-//               border: Border.all(color: AppTheme.primaryColor.withOpacity(0.2)),
+//               border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
 //             ),
 //             child: Row(
 //               children: [
 //                 Icon(
 //                   Icons.auto_awesome,
 //                   size: 16,
-//                   color: AppTheme.primaryColor,
+//                   color: AppTheme.primary,
 //                 ),
 //                 const SizedBox(width: 8),
 //                 Expanded(
 //                   child: Text(
 //                     result.interpretation,
 //                     style: TextStyle(
-//                       color: AppTheme.primaryColor,
+//                       color: AppTheme.primary,
 //                       fontSize: 13,
 //                     ),
 //                   ),
@@ -305,7 +305,7 @@
 //                   ),
 //                   Text(
 //                     item['location'] ?? '',
-//                     style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+//                     style: TextStyle(fontSize: 11, color: AppTheme.textTertiary),
 //                   ),
 //                   const SizedBox(height: 4),
 //                   Row(
@@ -325,7 +325,7 @@
 //                           style: TextStyle(
 //                             fontSize: 12,
 //                             fontWeight: FontWeight.bold,
-//                             color: AppTheme.primaryColor,
+//                             color: AppTheme.primary,
 //                           ),
 //                         ),
 //                     ],
@@ -387,7 +387,7 @@ class _SmartSearchScreenState extends State<SmartSearchScreen> {
                     onSubmitted: _doSearch,
                     decoration: InputDecoration(
                       hintText: l10n.ait_searchHint,
-                      prefixIcon: const Icon(Icons.auto_awesome, color: AppTheme.primaryColor),
+                      prefixIcon: const Icon(Icons.auto_awesome, color: AppTheme.primary),
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                       suffixIcon: _controller.text.isNotEmpty
                           ? IconButton(
@@ -426,7 +426,7 @@ class _SmartSearchScreenState extends State<SmartSearchScreen> {
                         const CircularProgressIndicator(),
                         const SizedBox(height: 16),
                         Text(l10n.ait_searchAnalyzing(state.query),
-                            style: TextStyle(color: Colors.grey.shade600)),
+                            style: TextStyle(color: AppTheme.textTertiary)),
                       ],
                     ),
                   );
@@ -454,7 +454,7 @@ class _SmartSearchScreenState extends State<SmartSearchScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.lightbulb_outline, color: AppTheme.primaryColor, size: 18),
+              Icon(Icons.lightbulb_outline, color: AppTheme.primary, size: 18),
               const SizedBox(width: 8),
               Text(l10n.ait_searchExamplesTitle, style: const TextStyle(fontWeight: FontWeight.bold)),
             ],
@@ -470,10 +470,10 @@ class _SmartSearchScreenState extends State<SmartSearchScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Row(
                     children: [
-                      Icon(Icons.search, size: 16, color: Colors.grey.shade400),
+                      Icon(Icons.search, size: 16, color: AppTheme.outline),
                       const SizedBox(width: 12),
-                      Expanded(child: Text(e, style: TextStyle(color: Colors.grey.shade700))),
-                      Icon(Icons.arrow_forward_ios, size: 12, color: Colors.grey.shade400),
+                      Expanded(child: Text(e, style: TextStyle(color: AppTheme.textTertiary))),
+                      Icon(Icons.arrow_forward_ios, size: 12, color: AppTheme.outline),
                     ],
                   ),
                 ),
@@ -496,17 +496,17 @@ class _SmartSearchScreenState extends State<SmartSearchScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppTheme.primaryColor.withOpacity(0.06),
+              color: AppTheme.primary.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppTheme.primaryColor.withOpacity(0.2)),
+              border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
             ),
             child: Row(
               children: [
-                Icon(Icons.auto_awesome, size: 16, color: AppTheme.primaryColor),
+                Icon(Icons.auto_awesome, size: 16, color: AppTheme.primary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(result.interpretation,
-                      style: TextStyle(color: AppTheme.primaryColor, fontSize: 13)),
+                      style: TextStyle(color: AppTheme.primary, fontSize: 13)),
                 ),
               ],
             ),
@@ -520,12 +520,12 @@ class _SmartSearchScreenState extends State<SmartSearchScreen> {
             const SizedBox(height: 10),
             Row(
               children: [
-                Icon(Icons.info_outline, size: 14, color: Colors.grey.shade600),
+                Icon(Icons.info_outline, size: 14, color: AppTheme.textTertiary),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     'Coba tambahkan budget, kota, atau fasilitas (mis. "bathtub", "pool") agar hasil lebih tepat.',
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                    style: TextStyle(fontSize: 12, color: AppTheme.textTertiary),
                   ),
                 ),
               ],
@@ -562,7 +562,7 @@ class _SmartSearchScreenState extends State<SmartSearchScreen> {
             border: Border.all(color: Colors.grey.shade300),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 13, color: AppTheme.primaryColor),
+            Icon(icon, size: 13, color: AppTheme.primary),
             const SizedBox(width: 4),
             Text(label, style: const TextStyle(fontSize: 12)),
           ]),
@@ -633,7 +633,7 @@ class _ResultCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8)],
+          boxShadow: AppTheme.elevationSm,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -662,7 +662,7 @@ class _ResultCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                   Text(item['location'] ?? '',
-                      style: TextStyle(fontSize: 11, color: Colors.grey.shade600)),
+                      style: TextStyle(fontSize: 11, color: AppTheme.textTertiary)),
                   if (explanation.isNotEmpty) ...[
                     const SizedBox(height: 2),
                     Text(explanation,
@@ -679,12 +679,12 @@ class _ResultCard extends StatelessWidget {
                           .map((v) => Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.primaryColor.withOpacity(0.08),
+                                  color: AppTheme.primaryTint,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Text(v,
                                     style: const TextStyle(
-                                        fontSize: 9, color: AppTheme.primaryColor)),
+                                        fontSize: 9, color: AppTheme.primary)),
                               ))
                           .toList(),
                     ),
@@ -703,7 +703,7 @@ class _ResultCard extends StatelessWidget {
                       if (price > 0)
                         MoneyText(price,
                             style: const TextStyle(
-                                fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
+                                fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.primary)),
                     ],
                   ),
                 ],

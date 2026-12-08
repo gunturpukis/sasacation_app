@@ -95,18 +95,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(l10n.fun_placesFound(state.items.length),
-                            style: TextStyle(
-                                color: Colors.grey.shade600, fontSize: 13)),
+                            style: const TextStyle(
+                                color: AppTheme.textTertiary, fontSize: 13)),
                         if (state.searchQuery.isNotEmpty)
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: AppTheme.primaryColor.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(20),
+                              color: AppTheme.primaryTint,
+                              borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                             ),
                             child: Text('"${state.searchQuery}"',
                                 style: const TextStyle(
-                                    color: AppTheme.primaryColor,
+                                    color: AppTheme.primary,
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500)),
                           ),

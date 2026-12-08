@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en" class="light" style=""><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fcf9f8",
+                    "surface-container-low": "#f6f3f2",
+                    "tertiary": "#00665a",
+                    "on-primary-fixed": "#002020",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-primary": "#76d6d5",
+                    "primary-container": "#008080",
+                    "on-secondary-container": "#5d1900",
+                    "tertiary-fixed-dim": "#59dbc7",
+                    "surface-variant": "#e5e2e1",
+                    "background": "#fcf9f8",
+                    "on-tertiary-container": "#e4fff8",
+                    "outline-variant": "#bdc9c8",
+                    "secondary-fixed-dim": "#ffb59d",
+                    "primary-fixed-dim": "#76d6d5",
+                    "surface-container-high": "#eae7e7",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#390c00",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "secondary": "#ab3500",
+                    "on-secondary-fixed-variant": "#832600",
+                    "surface-tint": "#006a6a",
+                    "error": "#ba1a1a",
+                    "outline": "#6e7979",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#00201c",
+                    "primary-fixed": "#93f2f2",
+                    "secondary-fixed": "#ffdbd0",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "on-primary-container": "#e3fffe",
+                    "tertiary-container": "#008173",
+                    "inverse-surface": "#303030",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "secondary-container": "#fe6a34",
+                    "on-background": "#1b1c1c",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary": "#006565",
+                    "tertiary-fixed": "#79f7e3",
+                    "on-surface": "#1b1c1c",
+                    "on-surface-variant": "#3e4949"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "section-gap": "28px",
+                    "gutter": "16px",
+                    "baseline": "4px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "title-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    }catch(_e){}</script><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"></head><body class="font-body-md text-body-md antialiased pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full">
+<button class="hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest/50 rounded-full p-2 transition-all duration-300 ease-in-out active:scale-95">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display-lg text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight">Sasacation</h1>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container transition-all duration-300 ease-in-out active:scale-95 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of a smiling young adventurer with a warm, sun-kissed complexion, wearing outdoor gear. The lighting is soft and natural, suggesting a late afternoon golden hour. The background is a blurred lush tropical forest with hints of teal and orange, matching the Sasacation brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4EVcta_qMWwO9heTAmQ6bAxb1-5afdo4kQXhDd9EARWyCNxWaBsPcHKVOkvtCBa0kCY-bikcc3gkUr8tehxpAtXKFwCS0R_H_oTiJ2ceWKSkx0DjelIEWAqu2s3845kkVZELDDaiEtXcNLkU1jRIp0OiXaQePoj2QuRb3F1TM0DAlZlBpwK7Dt9j0bnqR5Kz3iUVsXsI1kz8zIYdBzHWNjI0nF0_kMGmiyNkA418M8kNNPQMOtyUyaWmnvWc3DQnjmiV51HIRjdE">
+</div>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile space-y-section-gap">
+<!-- Hero Search Section -->
+<section class="relative">
+<div class="mb-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Where to next?</h2>
+<p class="text-on-surface-variant">Find your dream vacation with AI assistance</p>
+</div>
+<div class="relative group">
+<div class="flex items-center bg-surface-container-lowest shadow-lg rounded-2xl p-4 gap-3 transition-all duration-300 group-focus-within:ring-2 group-focus-within:ring-primary">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline p-0" placeholder="Search destinations, villas, or activities..." type="text">
+<button class="bg-primary-container text-white p-2 rounded-xl active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Recommended for You (Horizontal Scroll) -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">Recommended for You</h3>
+<button class="text-primary font-label-sm hover:underline">See all</button>
+</div>
+<div class="flex overflow-x-auto gap-4 no-scrollbar -mx-margin-mobile px-margin-mobile pb-4">
+<!-- Rec Card 1 -->
+<div class="flex-shrink-0 w-72 group cursor-pointer">
+<div class="relative h-48 rounded-3xl overflow-hidden shadow-sm mb-3">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="An ultra-modern minimalist luxury villa overlooking a turquoise ocean at sunset. Large floor-to-ceiling glass windows reflect a vibrant orange and teal sky. The architecture is clean with sharp lines, surrounded by lush palm trees and a private infinity pool. High-end, premium vacation vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAcx_Sa0nSBGsw41lngv6XddZwxp03UJbmp_2SNZzeT5TYncxszQFY_Fwve9F3YnVjmyNVJjUXgxFy-We926XNAt4hv9_Em2YE6uzp3zB9WnCa6zMkPhvoe6jC8LL_j5BrGV1cXLb2IB7_Rik1fDniprXX0Ebb7znf0LRx2V_LRAo93_dKsDwHDw-MjNNJK0mydk1ZMQmREnnTzp_qBCJtgvrb5ecXmyppt6BpxEAilbP9pAq_mw63vR6O20O4np6S2d-9Bw1hx7k">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider">Most Popular</span>
+<div class="flex items-center gap-1 bg-white/90 px-2 py-1 rounded-lg text-primary text-xs font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                                4.9
+                            </div>
+</div>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Azure Bay Sanctuary</h4>
+<div class="flex items-center gap-1 text-on-surface-variant text-sm mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                        Bora Bora, French Polynesia
+                    </div>
+<div class="flex items-center gap-1 text-on-surface font-bold">
+<span class="text-secondary">$850</span>
+<span class="text-xs text-on-surface-variant font-normal">/ night</span>
+</div>
+</div>
+<!-- Rec Card 2 -->
+<div class="flex-shrink-0 w-72 group cursor-pointer">
+<div class="relative h-48 rounded-3xl overflow-hidden shadow-sm mb-3">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A cozy, high-design wooden cabin nestled in a snowy mountain landscape at twilight. Warm glowing amber lights spill from the windows, contrasting with the cool blue snow and dark green pine trees. The aesthetic is tactile and professional, highlighting a serene winter escape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnzUAqoAaUcQ52lw4xyxSfgZmHmAH3EfAKk0LdtSnMCSLoK5rG4FDztALXN6nMiF5j1P20w5vcJCYWej10tiWhx9upHjCGHeZJLlqTi0OcjTOBzkv2VcWq_Een8d5DuLzL3aungt1f4s-00lRLPW1wzLd63W80GI1x35bIxCgVvOTDuDM7KgQIvGV3C1B2E3jILfzhqjXxGwXRc8FRMA2mAzI0L1rMI5SP5a3TTa0c6Z7G2ZFbLy0u9Dn9IVHdO3Cv74SuWO-KvlU">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4">
+<button class="bg-white/80 backdrop-blur-md p-2 rounded-full active:scale-90 transition-all">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Zenith Alp Lodge</h4>
+<div class="flex items-center gap-1 text-on-surface-variant text-sm mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                        Zermatt, Switzerland
+                    </div>
+<div class="flex items-center gap-1 text-on-surface font-bold">
+<span class="text-secondary">$420</span>
+<span class="text-xs text-on-surface-variant font-normal">/ night</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Categories -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">Popular Categories</h3>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center gap-2 p-4 bg-surface-container-low rounded-3xl border border-transparent hover:border-primary-container hover:bg-surface-container transition-all active:scale-95">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="beach_access">beach_access</span>
+</div>
+<span class="font-label-sm text-on-surface">Beach</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 bg-surface-container-low rounded-3xl border border-transparent hover:border-primary-container hover:bg-surface-container transition-all active:scale-95">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="terrain">terrain</span>
+</div>
+<span class="font-label-sm text-on-surface">Mountain</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 bg-surface-container-low rounded-3xl border border-transparent hover:border-primary-container hover:bg-surface-container transition-all active:scale-95">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="apartment">apartment</span>
+</div>
+<span class="font-label-sm text-on-surface">City</span>
+</button>
+</div>
+</section>
+<!-- Trending Spots (Vertical List) -->
+<section class="pb-8">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">Trending This Week</h3>
+<span class="text-xs font-medium text-on-surface-variant px-2 py-1 bg-surface-container rounded-full">New Arrivals</span>
+</div>
+<div class="space-y-4">
+<!-- Trending Item 1 -->
+<div class="flex gap-4 bg-surface-container-lowest p-3 rounded-3xl shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.98]">
+<div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A vibrant street scene in a historic Mediterranean city with colorful terracotta buildings and cobblestone paths. Bright pink bougainvillea flowers cascade over balconies. The atmosphere is energetic and professional, with high-quality morning light illuminating the scene. Professional travel photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD294yx9lI-dTzenrkVVtRn2VomZWdAcCMsv1Mw1OmXDxgH02uzlPMl3oDohC_OCVR0WeaOjln2LVPdbMoNDJI-66pnthi8nP7cSdiKV9ynfZEXBbdhADgimfc0-jxySI-JvnhPYiXrNtEQYVzkiPiyBO-ZqRmyT8Eo4G9djHf57jRm-NbStuScDQGytzL4hSEJiqS9PO2Ua6eDTQn6yA632ozl4_4mBB9H9QRXptrM1C3okka7fJBd4PrmyTv__gggZ4Qf8MsdjoA">
+</div>
+<div class="flex flex-col justify-between py-1 flex-grow">
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface leading-tight">Positano Dream Loft</h4>
+<p class="text-xs text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="explore">explore</span>
+                                Amalfi Coast, Italy
+                            </p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="text-primary font-bold">$310</span>
+<span class="text-[10px] text-on-surface-variant">/ night</span>
+</div>
+<div class="flex items-center bg-surface-container px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs text-secondary" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-[10px] font-bold ml-1">4.8</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Trending Item 2 -->
+<div class="flex gap-4 bg-surface-container-lowest p-3 rounded-3xl shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.98]">
+<div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A futuristic skyline of a modern Asian metropolis featuring iconic architecture and glowing neon signs. The scene is shot at night with long exposure, creating beautiful light trails. The color palette emphasizes deep teals and vibrant oranges, echoing the Sasacation brand. Sophisticated city escape vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDro3pmCtlk-3XIK3GRAHDTzC3q4Lt6CW2ctKQs8k-jZP6-B2IobHAT8QAWYhF6wY2HfmkAC9fJRAhjVROF_qLdWORV-8FDlQBqhB_cI_vkWTWAU3ti6OPXbO5W2dAuH_y6fPqIznicdsrOpaUlpLYRIbKjqc64zNWO9K-EJCRnqaUOjJpZMzVk3HOK9Kq4Ney0XV0XSb62K7Ys-G1TKHBa6TaYW71PMyjss5ZmymoF69GEAIXmr3B5Ku88kklh35ic5qEqVyu6J5A">
+</div>
+<div class="flex flex-col justify-between py-1 flex-grow">
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface leading-tight">Skyline Glass Penthouse</h4>
+<p class="text-xs text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="explore">explore</span>
+                                Tokyo, Japan
+                            </p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="text-primary font-bold">$540</span>
+<span class="text-[10px] text-on-surface-variant">/ night</span>
+</div>
+<div class="flex items-center bg-surface-container px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs text-secondary" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-[10px] font-bold ml-1">4.9</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Trending Item 3 -->
+<div class="flex gap-4 bg-surface-container-lowest p-3 rounded-3xl shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.98]">
+<div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A lush tropical resort bungalow with a thatched roof, surrounded by vibrant exotic flowers and palm trees. A small private deck leads directly to white sand and clear blue water. The mood is optimistic and inviting, emphasizing a professional yet serene tropical paradise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx0ENoeg0pogMbbD2-L6Wt-b7oBqNZYr_0pOXDS7PmtmRw8_7dOjiKvG396J20BYXYJt3Kh1INPrOS9V0S0_KveqWodb_umBESfTRua64tyRHvJ8FC9USVnMf5BHDF2tTyY2-i5bhcwAx5kT8T7KQiWh7Bw2pX8czBV-Bk0rY_8tsn6uvSXbkuHmNk-7LsFgy2BeONG5hPSxcBeSDjcxmsqx24jKIHlHJA6X5ebql_CLi0wiiZvAwgq1jxMkVE9VdzO6KACCoCf1I">
+</div>
+<div class="flex flex-col justify-between py-1 flex-grow">
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface leading-tight">Eco-Luxe Jungle Suite</h4>
+<p class="text-xs text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="explore">explore</span>
+                                Ubud, Bali
+                            </p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="text-primary font-bold">$190</span>
+<span class="text-[10px] text-on-surface-variant">/ night</span>
+</div>
+<div class="flex items-center bg-surface-container px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs text-secondary" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-[10px] font-bold ml-1">4.7</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-lowest border-t border-outline-variant/30 z-50 shadow-lg rounded-t-xl h-20"><!-- Discover -->
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant dark:text-surface-variant hover:text-primary transition-transform duration-200 active:scale-90" href="#">
+  <span class="material-symbols-outlined" data-icon="explore">explore</span>
+  <span class="font-label-sm text-label-sm">Discover</span>
+</a>
+<!-- Trips -->
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant dark:text-surface-variant hover:text-primary transition-transform duration-200 active:scale-90" href="#">
+  <span class="material-symbols-outlined" data-icon="luggage">luggage</span>
+  <span class="font-label-sm text-label-sm">Trips</span>
+</a>
+<!-- Sasa AI (Prominent Center Action) -->
+<a class="flex flex-col items-center justify-center gap-1 text-primary dark:text-primary-fixed-dim bg-primary-container/10 dark:bg-primary-container/20 rounded-xl px-4 py-2 transition-transform duration-200 active:scale-90" href="{{DATA:SCREEN:SCREEN_2}}">
+  <span class="material-symbols-outlined text-3xl" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+  <span class="font-label-sm text-label-sm font-bold">Sasa AI</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant dark:text-surface-variant hover:text-primary transition-transform duration-200 active:scale-90" href="#">
+  <span class="material-symbols-outlined" data-icon="person">person</span>
+  <span class="font-label-sm text-label-sm">Profile</span>
+</a></nav>
+<script>
+        // Micro-interactions and scroll effects
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md', 'h-14');
+                header.classList.remove('h-16');
+            } else {
+                header.classList.remove('shadow-md', 'h-14');
+                header.classList.add('h-16');
+            }
+        });
+
+        // Add active states for category buttons
+        const categoryBtns = document.querySelectorAll('button.flex.flex-col');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('ring-2', 'ring-primary-container', 'bg-surface-container'));
+                btn.classList.add('ring-2', 'ring-primary-container', 'bg-surface-container');
+            });
+        });
+    </script>
+</body></html>

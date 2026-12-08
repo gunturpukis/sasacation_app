@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en" class="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fcf9f8",
+                        "surface-container-low": "#f6f3f2",
+                        "tertiary": "#00665a",
+                        "on-primary-fixed": "#002020",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#f0eded",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-primary": "#76d6d5",
+                        "primary-container": "#008080",
+                        "on-secondary-container": "#5d1900",
+                        "tertiary-fixed-dim": "#59dbc7",
+                        "surface-variant": "#e5e2e1",
+                        "background": "#fcf9f8",
+                        "on-tertiary-container": "#e4fff8",
+                        "outline-variant": "#bdc9c8",
+                        "secondary-fixed-dim": "#ffb59d",
+                        "primary-fixed-dim": "#76d6d5",
+                        "surface-container-high": "#eae7e7",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#390c00",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "secondary": "#ab3500",
+                        "on-secondary-fixed-variant": "#832600",
+                        "surface-tint": "#006a6a",
+                        "error": "#ba1a1a",
+                        "outline": "#6e7979",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#00201c",
+                        "primary-fixed": "#93f2f2",
+                        "secondary-fixed": "#ffdbd0",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-primary-container": "#e3fffe",
+                        "tertiary-container": "#008173",
+                        "inverse-surface": "#303030",
+                        "on-primary-fixed-variant": "#004f4f",
+                        "secondary-container": "#fe6a34",
+                        "on-background": "#1b1c1c",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#006565",
+                        "tertiary-fixed": "#79f7e3",
+                        "on-surface": "#1b1c1c",
+                        "on-surface-variant": "#3e4949"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "section-gap": "28px",
+                        "gutter": "16px",
+                        "baseline": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "title-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    }catch(_e){}</script><meta charset="utf-8"></head><body class="bg-surface text-on-surface min-h-screen pb-20">
+<!-- Top Navigation (Shell Suprresion Rule: Hidden for focused checkout journey, showing only Title + Close) -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full">
+<button onclick="window.history.back()" class="p-2 hover:bg-surface-variant/50 rounded-full transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Confirm Booking</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</div>
+</header>
+<main class="pt-20 px-margin-mobile max-w-4xl mx-auto flex flex-col gap-section-gap">
+<!-- Destination Summary Card -->
+<section class="bg-surface-container-lowest rounded-[20px] overflow-hidden shadow-sm flex flex-col md:flex-row">
+<div class="md:w-1/3 h-48 md:h-auto relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A lush tropical resort villa nestled beside a crystal-clear turquoise lagoon. The architecture features modern white minimalist lines and natural wood accents. Soft morning sunlight filters through palm leaves, creating a vibrant and serene atmosphere. The overall style is clean, corporate, and luxurious, emphasizing high-end vacation vibes with a teal and orange color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA66taE4y3VVuADxxJVq82sjB5on8yzZwHVt3YoeehL_3_KOaxuiO-0B-HKRWP8Ii-UxC83hITHOP0L2Rnub-rNA3kElHjHBIiRUw2jjeN4I2s9OYx5pqkqaj2RF7WpHGB42-7hGUQ6oJN7Np_iHEZ_TSdwIYY4Mq4umneM5pXeh0qRizh2FAO6ACFxYLCsHJQhu2CZM5h_P9NTp2OAIE5dEluo1MmLfnUCjGqjR68_Ve3JcB1VeOQyQOBtVtgWbWMh9cn9RImFr1w')"></div>
+</div>
+<div class="p-5 flex flex-col justify-center flex-1">
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4.9 (128 reviews)</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Azure Bay Luxury Villa</h2>
+<div class="flex items-center gap-1 text-on-surface-variant mb-3">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<p class="font-body-md text-body-md">Grand Cayman, Cayman Islands</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-low rounded-full font-label-sm text-label-sm text-primary">Private Pool</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-full font-label-sm text-label-sm text-primary">Beach Access</span>
+</div>
+</div>
+</section>
+<!-- Booking Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Stay Details Form -->
+<div class="flex flex-col gap-4">
+<h3 class="font-title-lg text-title-lg px-1">Stay Details</h3>
+<div class="bg-surface-container-lowest p-5 rounded-[20px] shadow-sm flex flex-col gap-4">
+<!-- Date Pickers -->
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Check-in</label>
+<div class="flex items-center bg-surface px-4 py-3 rounded-[15px] focus-within:ring-2 ring-primary/20 border-transparent transition-all">
+<span class="material-symbols-outlined text-outline mr-2">calendar_today</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 w-full font-body-md text-body-md" readonly="" type="text" value="Oct 12, 2024">
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Check-out</label>
+<div class="flex items-center bg-surface px-4 py-3 rounded-[15px] focus-within:ring-2 ring-primary/20 border-transparent transition-all">
+<span class="material-symbols-outlined text-outline mr-2">event_busy</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 w-full font-body-md text-body-md" readonly="" type="text" value="Oct 19, 2024">
+</div>
+</div>
+</div>
+<!-- Guests Selection -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-1">Guests</label>
+<div class="flex items-center justify-between bg-surface px-4 py-3 rounded-[15px]">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-outline mr-2">group</span>
+<span class="font-body-md text-body-md">2 Adults, 1 Child</span>
+</div>
+<button class="text-primary font-label-sm text-label-sm hover:underline">Edit</button>
+</div>
+</div>
+</div>
+<!-- Payment Method Section -->
+<h3 class="font-title-lg text-title-lg px-1 mt-4">Payment Method</h3>
+<div class="bg-surface-container-lowest p-2 rounded-[20px] shadow-sm flex flex-col gap-1">
+<button class="flex items-center justify-between p-4 bg-primary-container/5 rounded-[15px] border-2 border-primary/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-6 bg-slate-800 rounded flex items-center justify-center text-[8px] text-white font-bold">VISA</div>
+<div class="text-left">
+<p class="font-body-md text-body-md font-semibold">Visa ending in 4242</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Expires 12/26</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="flex items-center justify-between p-4 hover:bg-surface transition-colors rounded-[15px]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-6 bg-blue-600 rounded flex items-center justify-center">
+<span class="text-[10px] text-white font-bold italic">Paypal</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">alex.traveler@email.com</p>
+</div>
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+</button>
+<button class="flex items-center gap-3 p-4 text-primary hover:bg-surface transition-colors rounded-[15px]">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-sm text-label-sm">Add New Payment Method</span>
+</button>
+</div>
+</div>
+<!-- Price Breakdown Column -->
+<div class="flex flex-col gap-4">
+<h3 class="font-title-lg text-title-lg px-1">Price Summary</h3>
+<div class="bg-surface-container-lowest p-6 rounded-[20px] shadow-sm h-full flex flex-col">
+<div class="flex-1 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<p class="font-body-md text-body-md text-on-surface-variant">$450.00 x 7 nights</p>
+<p class="font-body-md text-body-md font-semibold">$3,150.00</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-body-md text-on-surface-variant">Cleaning fee</p>
+<p class="font-body-md text-body-md font-semibold">$120.00</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-body-md text-on-surface-variant">Sasa Service fee</p>
+<p class="font-body-md text-body-md font-semibold">$85.00</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-body-md text-on-surface-variant">Occupancy taxes</p>
+<p class="font-body-md text-body-md font-semibold">$45.00</p>
+</div>
+<div class="h-px bg-outline-variant/30 my-2"></div>
+<div class="flex justify-between items-center">
+<p class="font-title-lg text-title-lg">Total (USD)</p>
+<p class="font-title-lg text-title-lg text-primary">$3,400.00</p>
+</div>
+</div>
+<!-- AI Assistant Context Tip -->
+<a href="{{DATA:SCREEN:SCREEN_2}}" class="block mt-8 p-4 bg-tertiary-container/10 rounded-[15px] border border-tertiary/10 flex gap-3 transition-all active:scale-[0.98] hover:bg-tertiary-container/20"><span class="material-symbols-outlined text-primary">smart_toy</span><div class="text-xs text-on-surface-variant"><span class="font-semibold text-primary">Sasa AI:</span> You're saving $120 by booking during our tropical spring promotion! Enjoy your stay!</div></a>
+</div>
+</div>
+</div>
+<!-- Confirm Action Section -->
+<div class="flex flex-col gap-4 mt-4">
+<div class="bg-surface-container-low p-4 rounded-[15px] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">shield</span>
+<p class="text-[12px] text-on-surface-variant leading-relaxed">
+                    By selecting the button below, I agree to the <a class="text-primary underline" href="#">Host's House Rules</a>, <a class="text-primary underline" href="#">Sasacation’s Rebooking and Refund Policy</a>, and that Sasacation can charge my payment method if I’m responsible for damage.
+                </p>
+</div>
+<button class="w-full bg-secondary-container hover:bg-secondary transition-all duration-300 transform active:scale-[0.98] py-4 rounded-[15px] text-white font-headline-md text-headline-md shadow-lg shadow-secondary/20">
+                Confirm Booking
+            </button>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant">
+                Secure 256-bit SSL Encrypted Payment
+            </p>
+</div>
+</main>
+<!-- Success Feedback Overlay (Hidden by default) -->
+<div class="fixed inset-0 z-[100] bg-surface/90 backdrop-blur-xl flex items-center justify-center p-margin-mobile opacity-0 pointer-events-none transition-opacity duration-500" id="successOverlay">
+<div class="bg-surface-container-lowest p-8 rounded-[32px] shadow-2xl text-center max-w-sm w-full border border-outline-variant/20">
+<div class="w-20 h-20 bg-primary-container/20 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-4xl">check_circle</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Booking Confirmed!</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Your trip to Azure Bay Luxury Villa is locked in. Check your email for details.</p>
+<button class="w-full bg-primary py-4 rounded-[15px] text-white font-title-lg text-title-lg shadow-md" onclick="hideSuccess()">
+                Go to My Trips
+            </button>
+</div>
+</div>
+<script>
+        function showSuccess() {
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function hideSuccess() {
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Attach to main button for demo
+        document.querySelector('button.bg-secondary-container').addEventListener('click', function() {
+            this.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span>';
+            setTimeout(() => {
+                showSuccess();
+                this.innerHTML = 'Confirm Booking';
+            }, 1500);
+        });
+
+        // Simple Payment Selection Toggle Logic
+        const paymentButtons = document.querySelectorAll('.flex.items-center.justify-between.p-4');
+        paymentButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                paymentButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container/5', 'border-2', 'border-primary/20');
+                    b.querySelector('.material-symbols-outlined').innerText = 'radio_button_unchecked';
+                    b.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 0";
+                });
+                this.classList.add('bg-primary-container/5', 'border-2', 'border-primary/20');
+                const icon = this.querySelector('.material-symbols-outlined');
+                icon.innerText = 'check_circle';
+                icon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+    </script>
+
+</body></html>

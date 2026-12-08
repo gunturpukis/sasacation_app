@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en" class="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fcf9f8",
+                    "surface-container-low": "#f6f3f2",
+                    "tertiary": "#00665a",
+                    "on-primary-fixed": "#002020",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-primary": "#76d6d5",
+                    "primary-container": "#008080",
+                    "on-secondary-container": "#5d1900",
+                    "tertiary-fixed-dim": "#59dbc7",
+                    "surface-variant": "#e5e2e1",
+                    "background": "#fcf9f8",
+                    "on-tertiary-container": "#e4fff8",
+                    "outline-variant": "#bdc9c8",
+                    "secondary-fixed-dim": "#ffb59d",
+                    "primary-fixed-dim": "#76d6d5",
+                    "surface-container-high": "#eae7e7",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#390c00",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "secondary": "#ab3500",
+                    "on-secondary-fixed-variant": "#832600",
+                    "surface-tint": "#006a6a",
+                    "error": "#ba1a1a",
+                    "outline": "#6e7979",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#00201c",
+                    "primary-fixed": "#93f2f2",
+                    "secondary-fixed": "#ffdbd0",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "on-primary-container": "#e3fffe",
+                    "tertiary-container": "#008173",
+                    "inverse-surface": "#303030",
+                    "on-primary-fixed-variant": "#004f4f",
+                    "secondary-container": "#fe6a34",
+                    "on-background": "#1b1c1c",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary": "#006565",
+                    "tertiary-fixed": "#79f7e3",
+                    "on-surface": "#1b1c1c",
+                    "on-surface-variant": "#3e4949"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "section-gap": "28px",
+                    "gutter": "16px",
+                    "baseline": "4px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "title-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    }catch(_e){}</script><meta charset="utf-8"></head><body class="bg-surface text-on-background font-body-md overflow-x-hidden">
+<!-- Navigation Drawer (Hidden by default) -->
+<div id="nav-drawer" class="fixed inset-0 z-[100] pointer-events-none transition-all duration-500">
+<div id="drawer-overlay" class="absolute inset-0 bg-on-background/40 opacity-0 transition-opacity duration-500 cursor-pointer"></div>
+<aside id="drawer-content" class="h-full w-80 bg-surface shadow-xl -translate-x-full transition-transform duration-500 ease-in-out flex flex-col p-6 pointer-events-auto">
+<!-- Drawer Header (Profile) -->
+<div class="flex flex-col gap-4 mb-8">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a cheerful traveler named Alex. He is wearing high-quality outdoor gear and a stylish hat, set against a blurred tropical beach background with golden sunset lighting. The overall aesthetic is vibrant, modern, and clean, perfectly matching a premium travel brand palette of teals and warm oranges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_ZZOEmBW18FOSZ6FZeX7KiA9ZQy5G25STzw5QQTfWDq0dyctxNfjGQflywL3qeQlXUomk-r1oSDWaQ4KbST7LZQqgqfhO4AzP2y9OeqdWLDuILYmXbKwHHMfgcDQO9zjOoae-f6jwLghebeGjD5jGOPz2LJdhEGkai3beyI3e7V92rv3awnoA6tPCHJPyMAYN5iVT01Pc_DMLXv3eUsCfmvMCSx6EaS6xqp5ObwMIVcU4bhbcF6xv9DNkxsD7KABg2W8HGZtTOI8">
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Alex Adventurer</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Gold Member</p>
+<span class="text-[10px] uppercase tracking-wider text-primary font-bold">12 Trips Completed</span>
+</div>
+</div>
+<!-- Drawer Links -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 p-3 hover:bg-primary/5 transition-colors text-on-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-body-md text-body-md">My Bookings</span>
+</a>
+<a class="flex items-center gap-4 p-3 hover:bg-primary/5 transition-colors text-on-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-body-md text-body-md">Saved Places</span>
+</a>
+<a class="flex items-center gap-4 p-3 hover:bg-primary/5 transition-colors text-on-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Payment Methods</span>
+</a>
+<a class="flex items-center gap-4 p-3 bg-primary-container text-on-primary-container font-semibold rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-4 p-3 hover:bg-primary/5 transition-colors text-on-surface-variant rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Help Center</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/30">
+<button class="flex items-center gap-4 p-3 w-full text-error font-semibold hover:bg-error/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="">Sign Out</span>
+</button>
+</div>
+</aside>
+</div>
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm h-16 flex items-center justify-between px-margin-mobile">
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-all duration-300 active:scale-95 text-primary" id="menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Sasacation</h1>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A high-resolution circular avatar profile picture of a young adult with an adventurous smile. The lighting is soft and golden, characteristic of a coastal resort at dawn. The image style is polished and modern, utilizing the brand colors of soft teal and warm white for a premium corporate travel feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnttOChnowjwbvGjR0OULjZe9dhyva6WZAvUygCZ3TQ0UyIabQTemaGq6PrWMy3zEX2iVKcDJ_w4RBUbD8cXJyApO1LxfC2g_CjCMQX32Fe1ltA6NoXDhp3QoG02NZOrq8MMF9Rq1_o_vO_QNxZYWFCsWJ3ywHnb9HFoFVUOM1w2amMCzDiEfjm9LJISFiStcbX98jUcaVl8vZs_C9RE3cHLEISmGz5PyIfTYrv4DiD30yUzkpXG4mFyOFZxjggBASSnN66tqHylE">
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-20 pb-24 px-margin-mobile min-h-screen max-w-3xl mx-auto">
+<!-- Hero Profile Section -->
+<section class="mb-section-gap animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="bg-surface-container-lowest rounded-[20px] p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col items-center text-center">
+<div class="relative mb-4 group">
+<div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-primary to-secondary-container">
+<div class="w-full h-full rounded-full overflow-hidden border-4 border-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="A portrait-style close-up of a stylish gold-tier member in a modern travel app. The subject is backlit by a soft tropical sun, emphasizing high-quality textures of linen clothing. The background is a clean, bright, minimalist villa setting with a primary teal color scheme that feels airy and luxurious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASbagWP-HfBcSt7nKwC2dn54_sSsYaVGqMcNET0Yx9oTtNJf9NdrFdI8SOUveNHQxaeNyOthur4x_8PqLWQNswdOCzGEVzBdvhtJCia7I3mHBeyVBZckTicoLUaS0qEoMwLyJx-s206syc7ZsxScxalBmLXhhdgaRFDHvuPHoiGRY1PV9dvfvVi6CCpiZj9tx0-LfdcbpqtWxR7u6hEPZIt5NbsHcmMurR-q77TDmZNi7cNESmI5UWwtVdex8P5HS__yRes_cM8xI">
+</div>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary p-1.5 rounded-full shadow-lg transition-transform hover:scale-110 active:scale-90">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Alex Adventurer</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-secondary-container/10 text-secondary font-bold text-[11px] px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                        GOLD MEMBER
+                    </span>
+<span class="text-on-surface-variant font-body-md text-body-md">• 12 Trips</span>
+</div>
+</div>
+</section>
+<!-- Tabs Section -->
+<section class="mb-6">
+<div class="flex items-center justify-around border-b border-outline-variant/30 relative">
+<button class="flex-1 py-4 font-title-lg text-title-lg text-on-surface-variant transition-all duration-300 active-tab" id="tab-upcoming" onclick="switchTab('upcoming')">
+                    Upcoming Trips
+                </button>
+<button class="flex-1 py-4 font-title-lg text-title-lg text-on-surface-variant transition-all duration-300" id="tab-past" onclick="switchTab('past')">
+                    Past Trips
+                </button>
+</div>
+</section>
+<!-- Trip Cards List -->
+<div class="space-y-gutter transition-opacity duration-300" id="upcoming-trips">
+<!-- Upcoming Card 1 -->
+<div class="group relative bg-surface-container-lowest rounded-[20px] overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="h-40 w-full relative">
+<img class="w-full h-full object-cover" data-alt="A stunning aerial view of an overwater bungalow resort in the Maldives. The crystal clear turquoise water is vibrant and inviting, with white sand paths visible below the surface. The sky is a perfect gradient of soft blues, captured in a bright, modern light-mode photography style that feels like a premium vacation advertisement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjAvmmvtU6V_ciOWH5TDB2K4EF8ilxuqUbXXoi0ZnKkkZdveLAoDm9b1dfIaLhUd_NUeqeR_n6PP31lWpAqVDo_TzTOOnufik7KXEaOMMpWI-fE8WiC-yAP5eMdHHdZcfAH58E6aLP1K8Zyqo4juLujRsszfAxd_cpV4daEgKouY1cljy97tORK8PQCz-wCkwgys5IR3j0ZRamJqlmnkLraame2LAhDD-rkn2mPMK3PrMljdWOj9gsNsSRv8ssqsPxRroabmToGV8">
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm shadow-lg">
+                        In 12 Days
+                    </div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Maldives Luxury Retreat</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                                Oct 24 - Oct 31, 2024
+                            </p>
+</div>
+<div class="text-right">
+<span class="text-primary font-bold text-lg">$2,450</span>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Confirmed</p>
+</div>
+</div>
+<button class="w-full mt-4 py-3 bg-primary text-on-primary rounded-[15px] font-semibold text-body-md transition-transform active:scale-95">
+                        View Itinerary
+                    </button>
+</div>
+</div>
+<!-- Upcoming Card 2 -->
+<div class="group relative bg-surface-container-lowest rounded-[20px] overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="h-40 w-full relative">
+<img class="w-full h-full object-cover" data-alt="A lush, cinematic view of the Amalfi Coast in Italy at sunrise. The colorful houses are stacked on the cliffs, and the deep blue Mediterranean Sea sparkles below. Soft, morning golden light fills the scene, emphasizing a romantic, professional travel aesthetic with clean, airy visual tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP2cvqPdQcvMyJeVh3yklZVrnb6a5O6drwweA7Xf7heiAj3aMTHnoNBn9D7TOQbCKVvEBVF0xhlbJ3xo9E3VzTJCpWuCvcNth0ZnTcBO9zU6Ypl721TGLL8rAUEAV9RMG-_uzavplQcKdBaEuSW7vl_2HN7D_uCA8hwKvhVAX7F9pbctyHWzohRg0c9dmgSx8zABGUeKCV79v8YbXNMkGwBzJe35q8abrgnNaqQ7_7Uprfx2q7917wHh84fCEP3JzFvSfvDKKJ3O8">
+<div class="absolute top-4 right-4 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm shadow-lg">
+                        Pending
+                    </div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Amalfi Coast Explorer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                                Nov 15 - Nov 22, 2024
+                            </p>
+</div>
+<div class="text-right">
+<span class="text-secondary font-bold text-lg">$1,890</span>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Action Required</p>
+</div>
+</div>
+<button class="w-full mt-4 py-3 bg-surface-container-high text-on-surface-variant rounded-[15px] font-semibold text-body-md transition-transform active:scale-95">
+                        Complete Booking
+                    </button>
+</div>
+</div>
+</div>
+<div class="hidden space-y-gutter transition-opacity duration-300" id="past-trips">
+<!-- Past Card 1 -->
+<div class="bg-surface-container-low opacity-80 grayscale-[30%] rounded-[20px] overflow-hidden flex h-32">
+<div class="w-1/3">
+<img class="w-full h-full object-cover" data-alt="A vibrant, close-up shot of a bustling Tokyo street at night, filled with neon signs reflecting off rainy pavement. The scene is full of energy and urban charm, yet maintained in a clean, modern photographic style suitable for a travel app's archive section. Cool blues and vibrant purples dominate the palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3_PI6jAGMv6kfQ8KbOTJi8hGLohrrWsMfLK_pOxQge4NjYVYdyW0iUNgLHU36G7xXWhgqyXeqh9jEBXYDdqr1C7spyOMk9a14X-v12ZfnyW9RLJgkAt8u4qrWimzlwSqjbtXDxRnqUqLA4qw5-c1IKHO0bbpQLPNiwx5n2ntrlD6LM0odpDT81jcGHcLSYaoeQyQRbMHvRiROWGTqSURXTCV4ikVCzAAanV-1P_WhRuG3kNyLtCKYvE17IAAHBRixy98u-ufmiqI">
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-center">
+<h3 class="font-title-lg text-title-lg text-on-surface">Tokyo Urban Escape</h3>
+<p class="text-label-sm text-on-surface-variant">May 2024 • 5 Days</p>
+<div class="mt-2 flex items-center gap-1 text-primary text-xs font-bold uppercase">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        Completed
+                    </div>
+</div>
+</div>
+<!-- Past Card 2 -->
+<div class="bg-surface-container-low opacity-80 grayscale-[30%] rounded-[20px] overflow-hidden flex h-32">
+<div class="w-1/3">
+<img class="w-full h-full object-cover" data-alt="A serene, high-key landscape photo of the Swiss Alps in winter. Sharp, snow-covered peaks pierce a cloudless, pale blue sky. A small wooden chalet sits in the foreground. The lighting is bright and crisp, representing a sophisticated, minimalist luxury travel aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxB6kET5q1X19jAy-095VsySLKpCk15vCqykg2cHAg9E7kbe1bCVIda9VL377qc55oIn-MlrHWgqAL1T1z9HRhS9Aesf0clRHGnckM6r24Z-S_DPAyQKTqF205VaBd6YT-gLEEa2AUWG0O6BTHfebslYW1VyXu7Yjj3U3uW2UsFaT3fIhZ_NVqnIMqqkv1lMkYmWOxh30tMjLlvZVQxJwY2o4zY2p7xbm5bkO9qTnUfpaHQxHNKhytIcvPS5d2hvZjopcT-FVTnlA">
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-center">
+<h3 class="font-title-lg text-title-lg text-on-surface">Swiss Alps Getaway</h3>
+<p class="text-label-sm text-on-surface-variant">Feb 2024 • 7 Days</p>
+<div class="mt-2 flex items-center gap-1 text-primary text-xs font-bold uppercase">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        Completed
+                    </div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-container-lowest border-t border-outline-variant/30 z-50">
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-primary dark:text-primary-fixed-dim bg-primary-container/10 dark:bg-primary-container/20 rounded-xl px-3 py-1 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">luggage</span>
+<span class="font-label-sm text-label-sm">Trips</span>
+</a>
+<!-- Sasa AI FAB -->
+<a href="{{DATA:SCREEN:SCREEN_2}}" class="relative -top-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center transition-all duration-300 active:scale-90 hover:shadow-xl hover:bg-primary-container">
+<span class="material-symbols-outlined text-[28px]">smart_toy</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Tab Switching Logic
+        function switchTab(tab) {
+            const upcomingSection = document.getElementById('upcoming-trips');
+            const pastSection = document.getElementById('past-trips');
+            const upcomingBtn = document.getElementById('tab-upcoming');
+            const pastBtn = document.getElementById('tab-past');
+
+            if (tab === 'upcoming') {
+                upcomingSection.classList.remove('hidden');
+                pastSection.classList.add('hidden');
+                upcomingBtn.classList.add('active-tab');
+                pastBtn.classList.remove('active-tab');
+            } else {
+                upcomingSection.classList.add('hidden');
+                pastSection.classList.remove('hidden');
+                upcomingBtn.classList.remove('active-tab');
+                pastBtn.classList.add('active-tab');
+            }
+        }
+
+        // Drawer Controls
+        const menuBtn = document.getElementById('menu-btn');
+        const drawer = document.getElementById('nav-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const drawerContent = document.getElementById('drawer-content');
+
+        menuBtn.addEventListener('click', () => {
+            drawer.classList.remove('pointer-events-none');
+            overlay.classList.add('opacity-100');
+            drawerContent.classList.remove('-translate-x-full');
+        });
+
+        const closeDrawer = () => {
+            drawer.classList.add('pointer-events-none');
+            overlay.classList.remove('opacity-100');
+            drawerContent.classList.add('-translate-x-full');
+        };
+
+        overlay.addEventListener('click', closeDrawer);
+
+        // Simple scroll reveal
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

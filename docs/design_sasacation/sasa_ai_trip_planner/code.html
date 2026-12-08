@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sasa AI Trip Planner - Sasacation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            view-transition-name: active-tab;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        .itinerary-line::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: repeating-linear-gradient(to bottom, transparent, transparent 4px, #bdc9c8 4px, #bdc9c8 8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#ffdbd0",
+                        "on-tertiary-fixed": "#00201c",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-fixed": "#79f7e3",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed": "#390c00",
+                        "surface-container": "#f0eded",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#e4fff8",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#5d1900",
+                        "surface-container-high": "#eae7e7",
+                        "on-secondary-fixed-variant": "#832600",
+                        "on-primary-fixed": "#002020",
+                        "background": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffb59d",
+                        "surface-dim": "#dcd9d9",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary": "#00665a",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-surface-variant": "#3e4949",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fe6a34",
+                        "surface-tint": "#006a6a",
+                        "on-primary-container": "#e3fffe",
+                        "on-primary-fixed-variant": "#004f4f",
+                        "tertiary-container": "#008173",
+                        "outline": "#6e7979",
+                        "primary": "#006565",
+                        "outline-variant": "#bdc9c8",
+                        "primary-container": "#008080",
+                        "inverse-on-surface": "#f3f0ef",
+                        "inverse-primary": "#76d6d5",
+                        "surface": "#fcf9f8",
+                        "primary-fixed-dim": "#76d6d5",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#59dbc7",
+                        "primary-fixed": "#93f2f2",
+                        "on-background": "#1b1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#ab3500",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#303030"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "28px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "baseline": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md flex items-center justify-between px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a traveler in a sunny outdoor setting, wearing modern adventure gear. The lighting is bright and warm, reflecting a premium coastal lifestyle. The style is clean and high-definition, consistent with a high-end travel application aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATeTsbcH-VTc26he4UvFk4AGaHJG7nyqBo3t6mlDaPno9db_FejMXs3C4DubNUtQzKICVvsh_sGhFZ2Pj_bI4b10y0XE9Vcf57f9SN5up_9WmG4_AdECpQMLM8rkgnTzHhjozgbU76qI8WdVPCHtRmiDYuewHlsU0f919JTYAicWdGmNjwkLb1wCUEe2KHT0e6jlHJVPX3DUylJ0ZU1XD6NyWHqMXcubISqP3k8tralmpXG9p0KN8VBZ19Qh-gjlSIXos6jboUtiY"/>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Sasacation</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile max-w-2xl mx-auto">
+<!-- AI Header Section -->
+<section class="mb-section-gap">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Sasa AI Generator</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">Bali Coastal Escape</h2>
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-sm text-label-sm shadow-md flex-shrink-0">Day 1</button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2 rounded-full font-label-sm text-label-sm flex-shrink-0 hover:bg-surface-variant transition-colors">Day 2</button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2 rounded-full font-label-sm text-label-sm flex-shrink-0 hover:bg-surface-variant transition-colors">Day 3</button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2 rounded-full font-label-sm text-label-sm flex-shrink-0 hover:bg-surface-variant transition-colors">Day 4</button>
+</div>
+</section>
+<!-- Dynamic Timeline -->
+<div class="relative itinerary-line space-y-8">
+<!-- Activity 1 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-1 w-10 h-10 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center z-10 shadow-lg">
+<span class="material-symbols-outlined">wb_twilight</span>
+</div>
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-sm border border-surface-container border-l-4 border-l-primary-container">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-primary font-label-sm text-label-sm bg-primary/10 px-3 py-1 rounded-full">06:00 AM</span>
+<h3 class="font-title-lg text-title-lg mt-1">Sanur Sunrise Walk</h3>
+</div>
+<span class="material-symbols-outlined text-outline">more_vert</span>
+</div>
+<div class="relative h-40 rounded-2xl overflow-hidden mb-3">
+<img class="w-full h-full object-cover" data-alt="A breathtaking sunrise over the calm waters of Sanur Beach in Bali. Soft orange and purple hues fill the sky, reflecting on the gentle tide. Long wooden traditional boats are silhouettes in the distance. The overall mood is serene, peaceful, and premium, captured with a professional wide-angle lens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5HsODfnCX1jWrFfJkAiJLhuLpeaYPnpbtan0YFC4eBgOny2K4KwnnfiJVsL-ogOOoLT0ikzprPN8gfF8C1WfgRRXAQrAI3lP3LBChO1UcDtvx9J3AKfNTuYE-2cKl8umXv5Dg1IiL3afYNcgMzVM9PgoqMX-FGEGqh6OztdGdWXXfidJVRjs5iaPXo6JdyNPP0z0-Ri8fowdGFT5wLsxpXHz3mY9efL23sbsb75JBGSLTENfjW9eKe3EwWHN34yv1orTKN9NX4e0"/>
+<div class="absolute bottom-2 left-2 flex gap-2">
+<div class="glass-card px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">hiking</span>
+<span class="text-[10px] font-bold">Outdoor</span>
+</div>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md">Start your journey with a calming walk along the iconic paved path as the sun rises over the horizon.</p>
+</div>
+</div>
+<!-- Human-Error Buffer 1 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-10 h-10 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center z-10 shadow-lg animate-pulse">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed rounded-2xl p-4 border border-secondary-fixed-dim/30">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-tighter">Human-Error Buffer</span>
+<span class="material-symbols-outlined text-[16px]">info</span>
+</div>
+<p class="font-body-md text-on-secondary-fixed-variant leading-tight">AI predicts moderate fatigue. Suggested 45-min rest at 'Kopi Bali' before next activity.</p>
+<div class="mt-3 flex gap-2">
+<button class="bg-on-secondary-fixed text-secondary-fixed px-4 py-1.5 rounded-xl font-label-sm text-label-sm">Accept Rest</button>
+<button class="border border-on-secondary-fixed text-on-secondary-fixed px-4 py-1.5 rounded-xl font-label-sm text-label-sm">Ignore</button>
+</div>
+</div>
+</div>
+<!-- Activity 2 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-1 w-10 h-10 bg-surface-container-highest text-primary rounded-full flex items-center justify-center z-10 shadow-md">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-sm border border-surface-container">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-primary font-label-sm text-label-sm bg-primary/10 px-3 py-1 rounded-full">12:30 PM</span>
+<h3 class="font-title-lg text-title-lg mt-1">Local Seafood Lunch</h3>
+</div>
+<span class="material-symbols-outlined text-outline">more_vert</span>
+</div>
+<div class="relative h-40 rounded-2xl overflow-hidden mb-3">
+<img class="w-full h-full object-cover" data-alt="A vibrant and appetizing spread of Balinese grilled seafood served on a wooden platter with banana leaves. Includes grilled snapper, spicy sambal, and fresh vegetables. The scene is bright and airy with a coastal restaurant background. High-end food photography with shallow depth of field and warm tropical lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBih9zdmE8pvxf8hXPGkPP4sMf0HRF8A45HnUP7z8HtYzrl7NM8oaY4nli2VZbKfN1Wr_9Rnq7CaGS6tYBrzc3_I4zF2clqrkhyVRqtT7l94KDI0bHnJ4xdlzqfaFjSgDCzkVrWbNV_gAGmV5T3o5OaoCUQJFqfuVCnOl2V4zsNWRNvtKDoKe59HZ53RLWJPOvNjTnnHbEi2eYy5f7wjvTStCuB0FIWzS2NiVIcfDIDwIMm7Z42a5sH2E2I7PNtz4BysbuYlqqlc0"/>
+<div class="absolute top-2 right-2 bg-primary text-on-primary rounded-full px-3 py-1 text-[10px] font-bold shadow-lg">9.4 Rating</div>
+</div>
+<p class="text-on-surface-variant font-body-md">Savor authentic grilled Jimbaran-style snapper at Warung Mak Beng, a local legend since 1941.</p>
+</div>
+</div>
+<!-- Activity 3 (Predictive/Suggested) -->
+<div class="relative pl-12 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+<div class="absolute left-0 top-1 w-10 h-10 bg-surface-variant text-outline rounded-full flex items-center justify-center z-10 border-2 border-dashed border-outline">
+<span class="material-symbols-outlined">add</span>
+</div>
+<div class="bg-surface-container-low rounded-3xl p-4 border border-dashed border-outline-variant">
+<h3 class="font-title-lg text-title-lg text-outline">Suggested: Sunset Yoga</h3>
+<p class="text-on-surface-variant font-body-md italic mt-1">AI suggests an evening stretch based on your Travel Style: 'Wellness Explorer'.</p>
+<button class="mt-3 text-primary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> Add to Itinerary
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface dark:bg-surface-container-lowest shadow-[0_-2px_10px_0_rgba(0,0,0,0.05)] flex justify-around items-center px-4 pb-6 pt-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low transition-colors px-4 py-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low transition-colors px-4 py-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">eco</span>
+<span class="font-label-sm text-label-sm">Impact</span>
+</a>
+<!-- FAB for Sasa AI -->
+<div class="relative -top-8 flex flex-col items-center">
+<button class="w-16 h-16 bg-primary-container text-on-primary-container rounded-full shadow-2xl flex items-center justify-center border-4 border-surface active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+<span class="mt-1 font-label-sm text-label-sm text-primary font-bold">Sasa AI</span>
+</div>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold transition-all duration-200 px-4 py-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-label-sm text-label-sm">Itinerary</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low transition-colors px-4 py-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+</nav>
+<!-- Floating Micro-Interaction Hint -->
+<div class="fixed bottom-28 left-1/2 -translate-x-1/2 bg-on-surface text-surface px-4 py-2 rounded-full text-xs font-medium shadow-2xl opacity-0 translate-y-4 transition-all duration-500 z-[60]" id="ai-toast">
+        AI is optimizing your rest periods...
+    </div>
+<script>
+        // Simple Micro-interaction for UI feel
+        window.addEventListener('DOMContentLoaded', () => {
+            const toast = document.getElementById('ai-toast');
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-4');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 4000);
+            }, 1000);
+
+            // Active State Logic Simulation
+            const dayButtons = document.querySelectorAll('button[class*="Day"]');
+            dayButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    dayButtons.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-on-primary');
+                        b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                    });
+                    btn.classList.add('bg-primary', 'text-on-primary');
+                    btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                });
+            });
+        });
+    </script>
+</body></html>

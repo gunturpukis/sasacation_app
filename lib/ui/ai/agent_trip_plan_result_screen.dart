@@ -28,7 +28,7 @@ class AgentTripPlanResultScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: AppTheme.primaryColor.withOpacity(0.06),
+              color: AppTheme.primary.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Column(
@@ -116,7 +116,7 @@ class _DaySection extends StatelessWidget {
                 child: Text(day.title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
               ),
               MoneyText(day.dailyCost,
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+                  style: TextStyle(fontSize: 12, color: AppTheme.textTertiary)),
             ],
           ),
           const SizedBox(height: 10),
@@ -160,7 +160,7 @@ class _ActivityTile extends StatelessWidget {
                 Row(
                   children: [
                     Text(activity.time,
-                        style: TextStyle(fontSize: 11, color: Colors.grey.shade500)),
+                        style: TextStyle(fontSize: 11, color: AppTheme.textTertiary)),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(activity.name,
@@ -172,7 +172,7 @@ class _ActivityTile extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
                     child: Text(activity.notes,
-                        style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+                        style: TextStyle(fontSize: 12, color: AppTheme.textTertiary)),
                   ),
               ],
             ),

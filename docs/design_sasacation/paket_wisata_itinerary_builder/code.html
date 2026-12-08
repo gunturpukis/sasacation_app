@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#1b1c1c", "cta": "#fe6a34", "surface": "#fcf9f8", "background": "#fbf9f8", "success-text": "#15803d", "on-secondary-fixed-variant": "#832600", "primary-tint": "#e3fffe", "tertiary": "#7c2400", "on-error-container": "#93000a", "on-primary-fixed-variant": "#004f4f", "outline": "#6e7979", "on-surface-variant": "#3f4948", "surface-container": "#efeded", "error": "#ba1a1a", "on-cta-deep": "#5d1900", "on-error": "#ffffff", "text-tertiary": "#5a6565", "tertiary-container": "#a43300", "surface-container-low": "#f5f3f3", "primary-fixed": "#a3f0ef", "on-tertiary-fixed-variant": "#832700", "surface-lowest": "#ffffff", "surface-container-highest": "#e3e2e2", "tertiary-fixed": "#ffdbd0", "primary-fixed-dim": "#87d4d3", "error-container": "#ffdad6", "on-tertiary-fixed": "#390c00", "on-secondary-fixed": "#390c00", "tertiary-fixed-dim": "#ffb59d", "primary-container": "#008080", "surface-high": "#eae7e7", "surface-container-high": "#e9e8e7", "secondary-fixed-dim": "#ffb59d", "on-primary": "#ffffff", "on-surface": "#1b1c1c", "on-tertiary": "#ffffff", "on-primary-fixed": "#002020", "surface-bright": "#fbf9f8", "secondary-container": "#fe6a34", "primary": "#004b4b", "success": "#16a34a", "on-secondary-container": "#5d1900", "surface-container-lowest": "#ffffff", "secondary-fixed": "#ffdbd0", "surface-low": "#f6f3f2", "surface-tint": "#0b6969", "inverse-primary": "#87d4d3", "outline-variant": "#bec9c8", "surface-variant": "#e3e2e2", "on-tertiary-container": "#ffc5b2", "on-secondary": "#ffffff", "secondary": "#ab3500", "inverse-on-surface": "#f2f0f0", "on-primary-container": "#92dfdf", "surface-dim": "#dbdad9", "inverse-surface": "#303030" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "1.25rem", "space-sm": "0.5rem", "scale": "['4px', '8px', '12px', '16px', '20px', '24px', '32px']", "space-lg": "1rem", "space-xl": "1.5rem", "gutter": "20px", "space-xs": "0.25rem", "space-md": "0.75rem" }, "fontFamily": { "headline-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-strong": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"] }, "fontSize": { "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "body-strong": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="p-space-lg"><div class="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container-low"><div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center flex-shrink-0 text-on-primary font-headline-md text-title-md">NB</div><div class="flex-1 min-w-0"><div class="flex items-center gap-space-xs"><span class="font-body-strong text-body-strong text-on-surface truncate">PT Nusa Bahari Tours</span><span class="material-symbols-outlined text-[16px] text-success" title="Verified Partner">verified</span></div><div class="flex items-center gap-space-xs"><span class="font-label-sm text-label-sm text-text-tertiary">#ORG-8821</span><span class="w-1 h-1 rounded-full bg-outline-variant"></span><span class="font-label-sm text-label-sm text-success-text font-semibold">Verified</span></div></div><button class="text-on-surface-variant hover:text-on-surface flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[20px]">unfold_more</span></button></div></div><div class="px-space-lg pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary font-semibold px-space-md">Workspace Menu</span></div><nav class="px-space-md flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-body-strong shadow-[0_1px_2px_rgba(0,0,0,0.05)]"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-body-md text-body-md">Dashboard</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl transition-all bg-primary text-on-primary font-body-strong shadow-[0_1px_2px_rgba(0,0,0,0.05)]" data-path="paket-wisata" href="#"><span class="material-symbols-outlined text-[20px]">luggage</span><span class="font-body-md text-body-md">Paket Wisata</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="keberangkatan" href="#"><span class="material-symbols-outlined text-[20px]">flight_takeoff</span><span class="font-body-md text-body-md">Keberangkatan</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reservasi-manifest" href="#"><span class="material-symbols-outlined text-[20px]">assignment</span><span class="font-body-md text-body-md">Reservasi &amp; Manifest</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="pelanggan-leads" href="#"><span class="material-symbols-outlined text-[20px]">groups</span><span class="font-body-md text-body-md">Pelanggan &amp; Leads</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="laporan-keuangan" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-body-md text-body-md">Laporan Keuangan</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="pengaturan-rbac" href="#"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span class="font-body-md text-body-md">Pengaturan &amp; RBAC</span></a></nav></div><div class="p-space-lg"><div class="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container-low"><div class="relative"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-success ring-2 ring-surface-lowest"></span></div><div class="flex-1 min-w-0"><div class="font-body-strong text-body-strong text-on-surface truncate">Budi Santoso</div><div class="font-label-sm text-label-sm text-text-tertiary flex items-center gap-space-xs"><span>Owner</span><span class="w-1 h-1 rounded-full bg-outline-variant"></span><span class="text-success-text font-semibold">Online</span></div></div><button class="text-on-surface-variant hover:text-on-surface flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[20px]">more_vert</span></button></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="w-full h-16 px-8 flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-sm text-text-tertiary font-label-md text-label-md"><span class="material-symbols-outlined text-[18px] text-text-tertiary">domain</span><span class="text-on-surface-variant">Nusa Bahari</span><span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span><span class="font-body-strong text-body-strong text-on-surface">Back-Office Workspace</span></div><div class="flex items-center gap-space-lg"><div class="relative"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span><input class="w-72 h-10 pl-10 pr-space-md bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-md font-body-md rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.05)] focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Cari tiket, paket, atau tamu..." type="text"/></div><button class="relative w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-all" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-cta"></span></button><button class="h-10 px-space-lg rounded-xl bg-cta text-on-cta-deep font-body-strong text-body-strong flex items-center gap-space-xs shadow-[0_1px_2px_rgba(0,0,0,0.05)] hover:opacity-95 transition-opacity" type="button"><span class="material-symbols-outlined text-[20px]">add</span><span>Buat Paket Baru</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Sub-Header & Breadcrumb Bar -->
+<div class="px-8 pt-6 pb-4 flex flex-col gap-space-sm bg-surface">
+<div class="flex items-center gap-space-xs text-text-tertiary font-label-md text-label-md">
+<span class="hover:text-primary transition-colors cursor-pointer">Operator Workspace</span>
+<span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Paket Wisata</span>
+<span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
+<span class="text-on-surface font-body-strong text-body-strong">Manajemen &amp; Itinerary Builder</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md pt-space-xs">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Katalog Paket Wisata &amp; Itinerary Builder</h1>
+<p class="font-body-md text-body-md text-text-tertiary mt-0.5">Kelola draft &amp; paket terbit, itinerary hari-ke-hari, rincian inklusi/eksklusi, dan kebijakan booking PT Nusa Bahari Tours.</p>
+</div>
+<!-- Top Primary Actions -->
+<div class="flex items-center gap-space-sm self-start md:self-auto flex-wrap">
+<button class="h-10 px-space-md rounded-full bg-primary-tint text-primary font-body-strong text-body-strong flex items-center gap-space-xs shadow-sm hover:bg-primary-fixed transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>Draft dg Sasa Copilot</span>
+</button>
+<button class="h-10 px-space-lg rounded-xl bg-primary text-on-primary font-body-strong text-body-strong flex items-center gap-space-xs shadow-sm hover:opacity-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Tambah Paket Wisata</span>
+</button>
+</div>
+</div>
+<!-- Search, Filters, and Tabs Bar -->
+<div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-space-md mt-space-sm pt-space-sm">
+<!-- Status Filter Tabs -->
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-xl w-fit overflow-x-auto max-w-full">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-lowest text-on-surface font-body-strong text-body-strong shadow-sm whitespace-nowrap" type="button">
+          Semua Paket <span class="ml-1 px-1.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">14</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md hover:bg-surface-container/60 transition-colors whitespace-nowrap" type="button">
+          Diterbitkan <span class="ml-1 px-1.5 py-0.5 rounded-full bg-success/15 font-label-sm text-label-sm text-success-text">9</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md hover:bg-surface-container/60 transition-colors whitespace-nowrap" type="button">
+          Draft <span class="ml-1 px-1.5 py-0.5 rounded-full bg-secondary-fixed font-label-sm text-label-sm text-secondary">4</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md hover:bg-surface-container/60 transition-colors whitespace-nowrap" type="button">
+          Diarsipkan <span class="ml-1 px-1.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">1</span>
+</button>
+</div>
+<!-- Search & Destinasi Selector -->
+<div class="flex items-center gap-space-sm flex-wrap xl:flex-nowrap">
+<div class="relative flex-1 sm:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full h-10 pl-9 pr-space-md bg-surface-lowest text-on-surface placeholder:text-outline text-body-md font-body-md rounded-xl shadow-sm focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Cari nama paket, destinasi, atau kode..." type="text"/>
+</div>
+<div class="relative">
+<button class="h-10 px-space-md bg-surface-lowest text-on-surface font-body-md text-body-md rounded-xl shadow-sm flex items-center gap-space-sm hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-tertiary">explore</span>
+<span>Destinasi: <strong>Semua</strong></span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</button>
+</div>
+<button class="h-10 w-10 bg-surface-lowest text-on-surface-variant rounded-xl shadow-sm flex items-center justify-center hover:bg-surface-container-low transition-colors" title="Urutkan &amp; Filter Lainnya" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content 2-Column Split View -->
+<div class="px-8 pb-12 pt-2">
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT COLUMN: Paket Catalog List (5 Cols on XL) -->
+<div class="xl:col-span-5 flex flex-col gap-space-md">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-text-tertiary font-semibold">Daftar Paket (14 Item)</span>
+<span class="font-label-sm text-label-sm text-text-tertiary">Klik kartu untuk membuka builder</span>
+</div>
+<!-- Card 1: Selected & Active in Builder -->
+<div class="group relative p-space-md bg-surface-lowest rounded-2xl shadow-sm transition-all cursor-pointer ring-2 ring-primary/90 bg-primary-tint/20">
+<div class="flex gap-space-md items-start">
+<div class="relative w-28 h-28 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A luxurious traditional Indonesian phinisi wooden yacht sailing through the crystal turquoise waters of Labuan Bajo with lush volcanic green islands in the sunny background, hyper-realistic travel photography, cinematic warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgbASD168NVqA20M_vBzVxP5jTcakw_P8rtg21htabPcztEuZtwO--r_yF2qn4g0-ZSRtdW9PMXe_Fjqm888aH76XQ-RfffN_H-OI6xWV_ser5UVQuJ2VnFnV6dvjOI4Zz8bLFarHqrn5aGt-m5UqKV10MK08XPbKQeprYyDna93DOibeMm9tjOpKaAdh3Ia-MEaywK2UOo8TmKe8AVMK8C2TusnBUcHPZBJdToT8"/>
+<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-on-background/70 backdrop-blur-md text-on-primary font-label-sm text-label-sm">4D3N</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-28">
+<div>
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm font-semibold text-primary px-2 py-0.5 rounded-md bg-primary-tint">PKG-LBN-01</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-success-text font-semibold bg-success/10 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                    Diterbitkan
+                  </span>
+</div>
+<h3 class="font-body-strong text-body-strong text-on-surface truncate mt-1 group-hover:text-primary transition-colors">Eksplorasi Labuan Bajo &amp; Komodo Dragon 4D3N</h3>
+<p class="font-label-sm text-label-sm text-text-tertiary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                  Labuan Bajo, NTT
+                </p>
+</div>
+<div class="flex items-end justify-between pt-1 border-t-0">
+<div>
+<span class="font-label-sm text-label-sm text-text-tertiary block leading-none">Harga Mulai</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Rp 4.750.000<span class="font-label-sm text-label-sm text-text-tertiary font-normal"> /pax</span></span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-text-tertiary block leading-none">Keberangkatan</span>
+<span class="font-body-strong text-body-strong text-primary">4 Jadwal <span class="font-label-sm text-text-tertiary font-normal">(56 Pax)</span></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tags footer -->
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-label-sm text-text-tertiary">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Bahari</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Snorkeling</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Phinisi Liveaboard</span>
+</div>
+<span class="text-primary font-body-strong text-body-strong flex items-center gap-0.5">
+<span>Aktif di Editor</span>
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</span>
+</div>
+</div>
+<!-- Card 2: Derawan -->
+<div class="group relative p-space-md bg-surface-lowest rounded-2xl shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex gap-space-md items-start">
+<div class="relative w-28 h-28 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Stunning aerial view of Maratua and Derawan atoll with stingless jellyfish lake Kakaban, vibrant turquoise waters with coral reefs and overwater wooden cottages under bright sunshine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH4abbcxyIkSnUfo5g2S004wzbubAehyCxbiezJSN-YtSilzQpfPjxdDp-cLG3DX7dd0KE4wpKBY_uaslNtu7_3_z9mh5lReCr2EJnhDAEt60swB8JDl-w3xJoulPjKpp4bjWibzApnGWoniNtQ2KyZdZGIB48Hr4X99VxyawI3GijNhEfgdZaaf4T_xgF9zfux_uKtMvpGGTPZhW0HPF8OT5-gUoX9XTwmk_nN2M"/>
+<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-on-background/70 backdrop-blur-md text-on-primary font-label-sm text-label-sm">3D2N</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-28">
+<div>
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant px-2 py-0.5 rounded-md bg-surface-container">PKG-DER-03</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-success-text font-semibold bg-success/10 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                    Diterbitkan
+                  </span>
+</div>
+<h3 class="font-body-strong text-body-strong text-on-surface truncate mt-1 group-hover:text-primary transition-colors">Derawan &amp; Maratua Paradise Island 3D2N</h3>
+<p class="font-label-sm text-label-sm text-text-tertiary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                  Berau, Kalimantan Timur
+                </p>
+</div>
+<div class="flex items-end justify-between pt-1">
+<div>
+<span class="font-label-sm text-label-sm text-text-tertiary block leading-none">Harga Mulai</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Rp 3.850.000<span class="font-label-sm text-label-sm text-text-tertiary font-normal"> /pax</span></span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-text-tertiary block leading-none">Keberangkatan</span>
+<span class="font-body-strong text-body-strong text-on-surface">2 Jadwal</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-label-sm text-text-tertiary">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Ubur-Ubur Kakaban</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Resort</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Card 3: Raja Ampat -->
+<div class="group relative p-space-md bg-surface-lowest rounded-2xl shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex gap-space-md items-start">
+<div class="relative w-28 h-28 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Breathtaking panorama of Wayag Raja Ampat karst islands surrounded by vibrant coral reefs and ultra clear emerald sea, dramatic perspective from mountain top view, pristine tropical marine sanctuary." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_SGzOJauRqgVt53o6DKtdEbBcnBOxWXdXWksWZeVCA3l3MNQcyipNxEE1lwuk5O_805SYkg9Ax5MdZh-_43OYiW4LF043Uh2I5sodhd66d3vBQQkPwKEABd-w9TAF4fzbnIUMhU0RXYd6F4a5ZLql_x2ljHgqosCgXCtMqiRpanlY8s__GoxT0NWBUs8sugrvna5QOvR-Zy1ZocbJR8YSolFzZ9PLvYV9N0NfDYA"/>
+<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-on-background/70 backdrop-blur-md text-on-primary font-label-sm text-label-sm">5D4N</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-28">
+<div>
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant px-2 py-0.5 rounded-md bg-surface-container">PKG-RJA-02</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-success-text font-semibold bg-success/10 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                    Diterbitkan
+                  </span>
+</div>
+<h3 class="font-body-strong text-body-strong text-on-surface truncate mt-1 group-hover:text-primary transition-colors">Raja Ampat Wayag &amp; Misool Expedition 5D4N</h3>
+<p class="font-label-sm text-label-sm text-text-tertiary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                  Raja Ampat, Papua Barat Daya
+                </p>
+</div>
+<div class="flex items-end justify-between pt-1">
+<div>
+<span class="font-label-sm text-label-sm text-text-tertiary block leading-none">Harga Mulai</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Rp 9.200.000<span class="font-label-sm text-label-sm text-text-tertiary font-normal"> /pax</span></span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-text-tertiary block leading-none">Keberangkatan</span>
+<span class="font-body-strong text-body-strong text-on-surface">3 Jadwal</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-label-sm text-text-tertiary">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Expedition</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Wayag</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Diving Spot</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Card 4: Nusa Penida (Draft) -->
+<div class="group relative p-space-md bg-surface-lowest rounded-2xl shadow-sm hover:shadow-md transition-all cursor-pointer opacity-90">
+<div class="flex gap-space-md items-start">
+<div class="relative w-28 h-28 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Kelingking T-Rex beach cliff in Nusa Penida Bali with crashing azure ocean waves and pristine white sandy shore, tropical afternoon light, aesthetic landscape shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmuqke6kjT7SC70ozUPhGaGAHLjvIg5a0JjzIUjiD6gDl7YxI_h16f4-7qwPEk3VzEuTYU2a-XmV0GfNDhTemTmCtFMnhw2wsEphcrx-0eVv5Hn5HCzMTRdn6gzeax7Jfe9zd2wPm_U8hXnm-j7QBQDuRywo9QsFRwLbIDHw-5dhDqooVWsqvfdNUQyTiL_PpabsW_LMGQG7vuLhmQ6ETF0eGOowuyuxwkhKWAiMg"/>
+<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-on-background/70 backdrop-blur-md text-on-primary font-label-sm text-label-sm">2D1N</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between h-28">
+<div>
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant px-2 py-0.5 rounded-md bg-surface-container">PKG-BLI-05</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold bg-secondary-fixed px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Draft (Belum Rilis)
+                  </span>
+</div>
+<h3 class="font-body-strong text-body-strong text-on-surface truncate mt-1 group-hover:text-primary transition-colors">Nusa Penida &amp; Lembongan Secret Escape 2D1N</h3>
+<p class="font-label-sm text-label-sm text-text-tertiary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                  Klungkung, Bali
+                </p>
+</div>
+<div class="flex items-end justify-between pt-1">
+<div>
+<span class="font-label-sm text-label-sm text-text-tertiary block leading-none">Harga Perkiraan</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Rp 1.650.000<span class="font-label-sm text-label-sm text-text-tertiary font-normal"> /pax</span></span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-text-tertiary block leading-none">Jadwal</span>
+<span class="font-body-strong text-body-strong text-text-tertiary">0 Terjadwal</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-label-sm text-text-tertiary">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Speedboat</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Cliffside</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Quick Summary Box -->
+<div class="p-space-lg rounded-2xl bg-surface-container-low flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-tint text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-strong text-body-strong text-on-surface">Standar Kurasi Nusa Bahari</h4>
+<p class="font-label-sm text-label-sm text-text-tertiary mt-0.5">Semua paket yang diterbitkan telah diverifikasi sertifikasi pemandu HPI dan asuransi manifest kapal resmi.</p>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Active Detail & Itinerary Builder (7 Cols on XL) -->
+<div class="xl:col-span-7 flex flex-col gap-space-md">
+<!-- Editor Card Container -->
+<div class="bg-surface-lowest rounded-2xl shadow-sm overflow-hidden flex flex-col">
+<!-- Builder Top Meta & Title Bar -->
+<div class="p-space-lg bg-surface-container-low/40">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold">PKG-LBN-01</span>
+<span class="px-2.5 py-1 rounded-full bg-success/15 text-success-text font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                  Status: Diterbitkan
+                </span>
+<span class="font-label-sm text-label-sm text-text-tertiary hidden sm:inline">Versi Aktif: v2.4</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-space-sm rounded-lg bg-surface-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1 hover:bg-surface-container transition-colors shadow-sm" title="Riwayat Versi Paket" type="button">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Versi (12)</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1 hover:bg-surface-container transition-colors shadow-sm" title="Duplikasi Paket Ini" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Duplikat</span>
+</button>
+</div>
+</div>
+<div class="mt-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Eksplorasi Labuan Bajo &amp; Komodo Dragon 4D3N</h2>
+<div class="flex items-center gap-space-md mt-1 font-label-sm text-label-sm text-text-tertiary flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span> 4 Hari 3 Malam</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-primary">group</span> Min. Kuota: 10 Pax</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-primary">event_busy</span> Booking Cutoff: H-3</span>
+<span class="flex items-center gap-1 font-body-strong text-body-strong text-secondary">Rp 4.750.000 /pax</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-label-md text-label-md whitespace-nowrap self-start sm:self-auto" href="#">
+<span>Lihat 4 Jadwal</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Wizard Stage Tabs -->
+<div class="flex items-center bg-surface-container-low px-space-lg pt-space-xs gap-space-xs overflow-x-auto">
+<button class="flex items-center gap-1.5 px-space-md py-2.5 rounded-t-xl text-text-tertiary font-body-md text-body-md hover:text-on-surface whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[18px] text-success">check_circle</span>
+<span>1. Info Dasar &amp; Harga</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-md py-2.5 rounded-t-xl bg-surface-lowest text-primary font-body-strong text-body-strong shadow-sm whitespace-nowrap" type="button">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-[11px] font-bold">2</span>
+<span>2. Itinerary Hari-ke-Hari (4 Hari)</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-md py-2.5 rounded-t-xl text-text-tertiary font-body-md text-body-md hover:text-on-surface whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[18px] text-success">check_circle</span>
+<span>3. Inklusi &amp; Eksklusi</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-md py-2.5 rounded-t-xl text-text-tertiary font-body-md text-body-md hover:text-on-surface whitespace-nowrap" type="button">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center text-[11px] font-bold">4</span>
+<span>4. Kebijakan &amp; Snapshot</span>
+</button>
+</div>
+<!-- Timeline Builder Body (Active Tab: 2. Itinerary Hari-ke-Hari) -->
+<div class="p-space-lg flex flex-col gap-space-xl">
+<!-- Assistant Prompt Pill inside Builder -->
+<div class="p-space-md rounded-xl bg-gradient-to-r from-primary-tint/60 via-surface-container-low to-surface-lowest flex items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">smart_toy</span>
+<div>
+<div class="font-body-strong text-body-strong text-on-surface">Optimasi Rute dengan AI Copilot</div>
+<div class="font-label-sm text-label-sm text-text-tertiary">Sasa Copilot telah menyesuaikan pasang surut air laut untuk rute Padar &amp; Taka Makassar.</div>
+</div>
+</div>
+<button class="h-8 px-space-md bg-surface-lowest text-primary font-label-md text-label-md rounded-lg shadow-sm hover:bg-primary hover:text-on-primary transition-colors whitespace-nowrap" type="button">
+                Review Rute
+              </button>
+</div>
+<!-- DAY 1 SECTION -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between bg-surface-container-low p-space-sm px-space-md rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center font-body-strong text-body-strong">H1</span>
+<div>
+<h3 class="font-body-strong text-body-strong text-on-surface">Hari 1: Kedatangan &amp; Sunset Kelor Island</h3>
+<span class="font-label-sm text-label-sm text-text-tertiary">Liveaboard Phinisi • Makan: Siang, Malam (L, D)</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg text-text-tertiary hover:bg-surface-lowest flex items-center justify-center" title="Geser Hari" type="button"><span class="material-symbols-outlined text-[18px]">drag_indicator</span></button>
+<button class="w-8 h-8 rounded-lg text-text-tertiary hover:bg-surface-lowest flex items-center justify-center" title="Edit Judul Hari" type="button"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</div>
+<!-- Day 1 Activities Flow -->
+<div class="pl-4 sm:pl-6 flex flex-col gap-space-sm relative">
+<!-- Vertical Line connector -->
+<div class="absolute left-7 sm:left-9 top-3 bottom-3 w-0.5 bg-surface-container-high -z-0"></div>
+<!-- Step 1.1 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">
+                    1
+                  </div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">10:00 - 11:30 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Logistik &amp; Penjemputan</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Penjemputan di Bandara Komodo (LBJ) &amp; Welcome Drink di Pelabuhan Marina Labuan Bajo.</p>
+</div>
+</div>
+<!-- Step 1.2 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">
+                    2
+                  </div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">12:30 - 14:30 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Makan Siang &amp; Berlayar</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Makan Siang prasmanan seafood di atas Kapal Phinisi &amp; Berlayar santai menuju Pulau Kelor.</p>
+</div>
+</div>
+<!-- Step 1.3 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">
+                    3
+                  </div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">15:30 - 17:30 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Trekking &amp; Snorkeling</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Trekking Bukit Kelor (view 360 derajat) &amp; Snorkeling di Coral Garden Pantai Manjarite.</p>
+</div>
+</div>
+<!-- Step 1.4 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">
+                    4
+                  </div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">18:00 - 20:30 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Sunset Attraction</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Sunset &amp; Dinner Seafood di Pulau Kalong sambil menyaksikan fenomena ribuan kelelawar terbang menutupi langit senja.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY 2 SECTION -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between bg-surface-container-low p-space-sm px-space-md rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center font-body-strong text-body-strong">H2</span>
+<div>
+<h3 class="font-body-strong text-body-strong text-on-surface">Hari 2: Padar Island, Pink Beach &amp; Komodo National Park</h3>
+<span class="font-label-sm text-label-sm text-text-tertiary">Liveaboard Phinisi • Makan: Pagi, Siang, Malam (B, L, D)</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg text-text-tertiary hover:bg-surface-lowest flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">drag_indicator</span></button>
+<button class="w-8 h-8 rounded-lg text-text-tertiary hover:bg-surface-lowest flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</div>
+<!-- Day 2 Activities Flow -->
+<div class="pl-4 sm:pl-6 flex flex-col gap-space-sm relative">
+<div class="absolute left-7 sm:left-9 top-3 bottom-3 w-0.5 bg-surface-container-high -z-0"></div>
+<!-- 2.1 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">1</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">05:00 - 08:30 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Puncak Padar Trekking</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Sunrise Trekking di Puncak Pulau Padar (spot foto ikonik 3 teluk berwarna pasir berbeda) didampingi tour leader.</p>
+</div>
+</div>
+<!-- 2.2 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">2</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">09:30 - 12:00 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Beach &amp; Snorkel</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Snorkeling &amp; relaksasi di pasir merah muda Pink Beach (Long Beach). Sesi foto aerial drone Nusa Bahari.</p>
+</div>
+</div>
+<!-- 2.3 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">3</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">13:00 - 15:30 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Wildlife Safari</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Trekking Komodo Dragon bersama Ranger Resmi TN Komodo di Loh Buaya / Pulau Rinca.</p>
+</div>
+</div>
+<!-- 2.4 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">4</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">16:30 - 20:00 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Sandbar Stargazing</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Sunset di pulau pasir timbul Taka Makassar dilanjutkan Stargazing malam di dek kapal Phinisi.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY 3 SECTION -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between bg-surface-container-low p-space-sm px-space-md rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center font-body-strong text-body-strong">H3</span>
+<div>
+<h3 class="font-body-strong text-body-strong text-on-surface">Hari 3: Manta Point, Turtle Point &amp; Siaba Island</h3>
+<span class="font-label-sm text-label-sm text-text-tertiary">Hotel Bintang 4 Labuan Bajo • Makan: Pagi, Siang, Malam (B, L, D)</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg text-text-tertiary hover:bg-surface-lowest flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">drag_indicator</span></button>
+<button class="w-8 h-8 rounded-lg text-text-tertiary hover:bg-surface-lowest flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</div>
+<!-- Day 3 Activities Flow -->
+<div class="pl-4 sm:pl-6 flex flex-col gap-space-sm relative">
+<div class="absolute left-7 sm:left-9 top-3 bottom-3 w-0.5 bg-surface-container-high -z-0"></div>
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">1</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">07:00 - 10:00 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Snorkeling Mantas</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Snorkeling bersama Pari Manta raksasa di Manta Point dengan panduan dive master.</p>
+</div>
+</div>
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">2</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">11:00 - 13:30 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Turtle Watching</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Turtle Watching &amp; coral exploration di Pulau Siaba (Rumah Penyu Hijau).</p>
+</div>
+</div>
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">3</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">15:00 - 17:00 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Check-in Hotel Darat</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Berlayar kembali ke pelabuhan Labuan Bajo. Check-in Hotel Bintang 4 darat (Ayana/Meruorah) &amp; Gala Dinner.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- DAY 4 SECTION -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between bg-surface-container-low p-space-sm px-space-md rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center font-body-strong text-body-strong">H4</span>
+<div>
+<h3 class="font-body-strong text-body-strong text-on-surface">Hari 4: Gua Batu Cermin, Pusat Oleh-Oleh &amp; Drop Airport</h3>
+<span class="font-label-sm text-label-sm text-text-tertiary">City Tour Darat • Makan: Pagi (B)</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg text-text-tertiary hover:bg-surface-lowest flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">drag_indicator</span></button>
+<button class="w-8 h-8 rounded-lg text-text-tertiary hover:bg-surface-lowest flex items-center justify-center" type="button"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</div>
+<!-- Day 4 Activities Flow -->
+<div class="pl-4 sm:pl-6 flex flex-col gap-space-sm relative">
+<div class="absolute left-7 sm:left-9 top-3 bottom-3 w-0.5 bg-surface-container-high -z-0"></div>
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">1</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">08:30 - 10:30 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Wisata Geologi</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Kunjungan edukasi geologi dan stalaktit di Gua Batu Cermin.</p>
+</div>
+</div>
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">2</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">11:00 - 12:30 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Belanja Suvenir</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Belanja suvenir lokal kopi Flores &amp; kain tenun Manggarai di Exotic Komodo.</p>
+</div>
+</div>
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-6 h-6 rounded-full bg-primary-tint text-primary flex items-center justify-center text-[12px] font-bold flex-shrink-0 mt-0.5 shadow-sm">3</div>
+<div class="flex-1 p-space-sm px-space-md bg-surface-container-low/60 rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">13:00 WITA</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-tertiary">Tour Selesai</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-0.5">Pengantaran peserta menuju Bandara Komodo (LBJ). Tour Nusa Bahari selesai.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Activity / Day Buttons -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="h-10 px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-body-strong text-body-strong flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">add</span>
+<span>Tambah Aktivitas</span>
+</button>
+<button class="h-10 px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-body-strong text-body-strong flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_add_on</span>
+<span>Tambah Hari ke-5</span>
+</button>
+</div>
+<!-- Inclusions & Exclusions Summary Cards in Builder -->
+<div class="pt-space-md grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Inklusi Card -->
+<div class="p-space-md rounded-2xl bg-surface-container-low/70 flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-success-text font-body-strong text-body-strong">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Inklusi (Sudah Tercover)</span>
+</div>
+<ul class="flex flex-col gap-1.5 font-label-sm text-label-sm text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-success mt-0.5">done</span>
+<span>Sewa Phinisi Cabin AC Premium (3H2M Liveaboard)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-success mt-0.5">done</span>
+<span>1 Malam di Hotel Bintang 4 Labuan Bajo</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-success mt-0.5">done</span>
+<span>Meals lengkap sesuai program (3B, 3L, 3D)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-success mt-0.5">done</span>
+<span>Alat Snorkeling lengkap &amp; Life Jacket standar SOLAS</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-success mt-0.5">done</span>
+<span>Tiket Masuk TN Komodo &amp; Ranger Pulau Rinca</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-success mt-0.5">done</span>
+<span>Dokumentasi Drone &amp; GoPro + Asuransi Jasaraharja</span>
+</li>
+</ul>
+</div>
+<!-- Eksklusi Card -->
+<div class="p-space-md rounded-2xl bg-surface-container-low/70 flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-secondary font-body-strong text-body-strong">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+<span>Eksklusi (Tidak Tercover)</span>
+</div>
+<ul class="flex flex-col gap-1.5 font-label-sm text-label-sm text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-0.5">close</span>
+<span>Tiket Pesawat PP dari/ke Labuan Bajo (LBJ)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-0.5">close</span>
+<span>Pengeluaran pribadi (laundry, minibar hotel, belanja)</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-0.5">close</span>
+<span>Tipping sukarela untuk Tour Leader &amp; Kru Kapal</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-0.5">close</span>
+<span>Surat kesehatan &amp; biaya tes medis jika ada</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar of Builder -->
+<div class="p-space-lg bg-surface-container-low/40 flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs text-text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-success">cloud_done</span>
+<span>Tersimpan otomatis 2 menit lalu • Snapshot Versi v2.4</span>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap w-full sm:w-auto justify-end">
+<button class="h-10 px-space-md rounded-xl bg-surface-lowest text-on-surface-variant hover:text-on-surface font-body-strong text-body-strong flex items-center gap-1.5 shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">smartphone</span>
+<span>Pratinjau Traveler App</span>
+</button>
+<button class="h-10 px-space-md rounded-xl bg-surface-lowest text-on-surface-variant hover:text-on-surface font-body-strong text-body-strong flex items-center gap-1.5 shadow-sm transition-colors" type="button">
+<span>Simpan Draft</span>
+</button>
+<button class="h-10 px-space-lg rounded-xl bg-primary text-on-primary hover:opacity-95 font-body-strong text-body-strong flex items-center gap-1.5 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+<span>Publikasikan Perubahan</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

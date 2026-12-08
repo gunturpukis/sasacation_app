@@ -181,7 +181,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
             width: 80,
             height: 80,
             decoration: BoxDecoration(
-              color: AppTheme.primary.withOpacity(0.1),
+              color: AppTheme.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -245,7 +245,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
       decoration: BoxDecoration(
         color: AppTheme.surfaceContainerLowest,
         border: Border(
-          top: BorderSide(color: AppTheme.outlineVariant.withOpacity(0.3)),
+          top: BorderSide(color: AppTheme.outlineVariant.withValues(alpha: 0.3)),
         ),
       ),
       child: Row(
@@ -283,13 +283,13 @@ class _AiChatScreenState extends State<AiChatScreen> {
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppTheme.onCta,
                         ),
                       )
                     : IconButton(
                         icon: const Icon(
                           Icons.send_rounded,
-                          color: Colors.white,
+                          color: AppTheme.onCta,
                           size: 20,
                         ),
                         onPressed: () => _sendMessage(_controller.text),
@@ -397,7 +397,7 @@ class _TripPlanCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppTheme.surfaceContainerLowest,
             borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-            border: Border.all(color: AppTheme.primary.withOpacity(0.25)),
+            border: Border.all(color: AppTheme.primary.withValues(alpha: 0.25)),
             boxShadow: AppTheme.softCardShadow,
           ),
           child: Row(

@@ -1,0 +1,99 @@
+# 📘 Sasacation Master Technical Specification (MTS)
+## Volume 5: AI Agentic Workflows, Multi-Agent Swarm & Cognitive Architecture
+**Version:** 1.0 (Draft Final)  
+**Status:** Approved for Core Platform & AI Research Teams  
+**Document Owner:** Head of AI & Cognitive Computing Architect  
+**Target Audience:** AI Engineers, Backend Architects, LLM Developers, Data Scientists  
+
+---
+
+### Table of Contents
+1. Cognitive Paradigm & Multi-Agent Swarm Overview
+2. Sasa Swarm Topology (Specialized Agents & Roles)
+3. Deterministic Solvers vs LLM Generative Synthesis
+4. Real-time Multi-Modal Sensor Fusion Engine
+5. Prompt Engineering, Dynamic Few-Shot & Self-Correction Loops
+6. Local On-Device SLM (Small Language Model) & Edge Inference
+7. Continuous Learning & Travel Persona Memory Vectors
+
+---
+
+### Chapter 1 — Cognitive Paradigm & Multi-Agent Swarm Overview
+Berbeda dengan chatbot berbasis prompt tunggal (*single-turn LLM*), Sasacation mengadopsi **Hierarchical Multi-Agent Swarm** yang dikoordinasikan oleh **Sasa Primary Orchestrator**. 
+
+Setiap sub-agent memiliki spesialisasi peran, state machine independen, dan akses ke toolchain serta database khusus.
+
+```
+                         ┌─────────────────────────────┐
+                         │   User Voice / Text Intent  │
+                         └──────────────┬──────────────┘
+                                        │
+                                        ▼
+                         ┌─────────────────────────────┐
+                         │   Sasa Primary Orchestrator │
+                         │   (LangGraph / StateGraph)  │
+                         └──────┬───────┬───────┬──────┘
+                                │       │       │
+            ┌───────────────────┘       │       └───────────────────┐
+            ▼                           ▼                           ▼
+ ┌──────────────────────┐   ┌──────────────────────┐   ┌──────────────────────┐
+ │    Planner Agent     │   │   Companion Agent    │   │     Audit Agent      │
+ │ - TSP Routing Solver │   │ - Sensor & GPS Fusion│   │ - Budget Ceiling     │
+ │ - POI Geo Clustering │   │ - Weather & Crowd API│   │ - Currency Deviation │
+ │ - Human-Error Buffer │   │ - Local Lens Scanner │   │ - UMKM Contribution  │
+ └──────────┬───────────┘   └──────────┬───────────┘   └──────────┬───────────┘
+            │                          │                          │
+            └───────────────────┐      │      ┌───────────────────┘
+                                ▼      ▼      ▼
+                         ┌─────────────────────────────┐
+                         │   Consensus & Safety Guard  │
+                         │   (Hallucination Verifier)  │
+                         └──────────────┬──────────────┘
+                                        ▼
+                         ┌─────────────────────────────┐
+                         │  Dynamic JSON Action Stream │
+                         └─────────────────────────────┘
+```
+
+---
+
+### Chapter 2 — Sasa Swarm Topology (Specialized Agents)
+
+1. **Planner Agent (Constraint Satisfaction & Routing):**
+   - Mengubah preferensi bebas pengguna menjadi jadwal geografis yang optimal.
+   - Mengintegrasikan algoritma Traveling Salesperson Problem (TSP) dengan pertimbangan batasan jam operasional POI dan pola kemacetan lokal.
+   - Menghitung **Human-Error Buffer**: mengukur energi fisik (estimasi jalan kaki, terik matahari) dan secara otomatis menyisipkan jeda istirahat 30–60 menit.
+
+2. **Contextual Companion Agent (Real-Time Sensor Fusion):**
+   - Berjalan pada siklus on-trip (Pilar *EXPERIENCE*).
+   - Memproses stream telemetri perangkat (GPS, akselerometer, heading) bersama data eksternal (radar cuaca real-time, pasang surut air laut, status antrean destinasi).
+   - Bersifat *proactive*: memicu intervensi tanpa diminta jika mendeteksi cuaca buruk atau keterlambatan jadwal.
+
+3. **Audit & Fiscal Agent (Financial Guardian):**
+   - Memantau pengeluaran aktual vs batasan anggaran per kategori (akomodasi, makan, transportasi, cadangan tak terduga).
+   - Menghitung *Local Impact Score* dengan membedakan transaksi UMKM/pedagang mandiri versus waralaba multinasional.
+
+4. **Safety, Culture & Verification Agent:**
+   - Memastikan seluruh rekomendasi kuliner mematuhi batasan diet pengguna (Halal, alergi kacang, gluten-free, vegan).
+   - Memberikan peringatan etika lokal (aturan berpakaian pura suci, tata krama adat, jam malam, regulasi tipping).
+
+---
+
+### Chapter 3 — Deterministic Solvers vs LLM Generative Synthesis
+Sasacation tidak pernah membiarkan LLM mengarang angka anggaran atau jarak tempuh secara generatif (*zero-hallucination policy*).
+
+* **Deterministic Solvers:**
+  - Jarak tempuh, rute navigasi, dan matriks waktu dihitung oleh OSRM / Google Maps Distance Matrix.
+  - Perhitungan konversi kurs mata uang dan sisa saldo anggaran dijalankan oleh engine matematika terverifikasi.
+  - Verifikasi kehalalan dan kepatuhan visa dieksekusi melalui query database relasional.
+* **LLM Generative Role:**
+  - Menghasilkan narasi cerita (*storytelling*), personal tone suara Sasa, rekomendasi kontekstual, dan penjelasan rasional (*AI Rationale*) untuk setiap keputusan jadwal.
+
+---
+
+### Chapter 4 — Edge Inference & Hybrid Local SLM
+Untuk memastikan ketersediaan saat koneksi terputus di pesawat atau pelosok:
+1. **On-Device SLM (Gemma 2B / ONNX Runtime):**
+   - Menangani tugas pemrosesan bahasa lokal: terjemahan dua arah dasar frasa lokal, ekstraksi tiket dari SMS/email offline, dan tanya-jawab darurat luring.
+2. **Cloud Sovereign LLM Gateway:**
+   - Menangani orkestrasi kompleks perencanaan penuh, penalaran multi-hari, dan analisis mendalam jurnal memori post-trip saat konektivitas online pulih.

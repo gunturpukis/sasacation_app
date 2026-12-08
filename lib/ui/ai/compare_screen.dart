@@ -3,10 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/repo/compare_repository.dart';
 import 'package:sasacation/route/approuter.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
 
 /// F.3 AI Hotel Compare — layar hasil perbandingan 2–3 hotel.
-/// Dibuka dengan `extra`: List<String> hotelIds (dari wishlist/search).
+/// Dibuka dengan `extra`: daftar ID hotel (dari wishlist/search).
 /// Fail-soft: error BE → pesan + tombol kembali (no-fake-data).
 class CompareScreen extends StatefulWidget {
   final List<String> hotelIds;
@@ -33,29 +35,17 @@ class _CompareScreenState extends State<CompareScreen> {
         future: _future,
         builder: (context, snap) {
           if (snap.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                CircularProgressIndicator(),
-                SizedBox(height: 16),
-                Text('🤖 AI membandingkan hotel...', style: TextStyle(color: Colors.grey)),
-              ]),
+            return const Padding(
+              padding: EdgeInsets.all(AppTheme.spacingGutter),
+              child: SasaShimmerList(itemCount: 4),
             );
           }
           if (snap.hasError || !snap.hasData) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  const Icon(Icons.error_outline, size: 48, color: Colors.grey),
-                  const SizedBox(height: 12),
-                  Text('${snap.error ?? 'Gagal membandingkan'}', textAlign: TextAlign.center),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () => context.pop(),
-                    child: const Text('Kembali'),
-                  ),
-                ]),
-              ),
+            return SasaErrorStateView(
+              title: 'Gagal membandingkan hotel',
+              message: '${snap.error ?? 'Coba lagi dalam beberapa saat.'}',
+              retryLabel: 'Kembali',
+              onRetry: () => context.pop(),
             );
           }
           final data = snap.data!;
@@ -63,29 +53,37 @@ class _CompareScreenState extends State<CompareScreen> {
             (data['matrix'] as List? ?? []).map((e) => Map<String, dynamic>.from(e as Map)),
           );
           final tradeoffs = List<String>.from(data['tradeoffs'] ?? []);
+          if (matrix.isEmpty) {
+            return const SasaEmptyStateView(
+              title: 'Belum ada data perbandingan',
+              message: 'Pilih minimal dua hotel untuk dibandingkan.',
+            );
+          }
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppTheme.spacingGutter),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              // Verdict AI
               Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(AppTheme.spacingLg),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryColor.withOpacity(0.06),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppTheme.primaryColor.withOpacity(0.2)),
+                  color: AppTheme.primaryTint,
+                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+                  border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
                 ),
                 child: Row(children: [
-                  const Icon(Icons.auto_awesome, size: 16, color: AppTheme.primaryColor),
-                  const SizedBox(width: 8),
+                  const Icon(Icons.auto_awesome, size: 20, color: AppTheme.primary),
+                  const SizedBox(width: AppTheme.spacingMd),
                   Expanded(
                     child: Text('${data['verdict'] ?? ''}',
-                        style: const TextStyle(fontSize: 13, color: AppTheme.primaryColor)),
+                        style: const TextStyle(
+                            fontSize: 14,
+                            color: AppTheme.primary,
+                            fontWeight: FontWeight.w600)),
                   ),
                 ]),
               ),
-              const SizedBox(height: 16),
-              const Text('Perbandingan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppTheme.spacingLg),
+              Text('Perbandingan', style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: AppTheme.spacingSm),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: DataTable(
@@ -97,27 +95,28 @@ class _CompareScreenState extends State<CompareScreen> {
                     _row('Harga', matrix, (m) => MoneyText((m['price'] as num?)?.toDouble() ?? 0)),
                     _row('Lokasi', matrix, (m) => _stars(m['locationScore'])),
                     _row('Kamar', matrix, (m) => _stars(m['roomScore'])),
-                    _row('Breakfast', matrix, (m) => Text(m['breakfast'] == true ? '✅' : '❌')),
-                    _row('Pool', matrix, (m) => Text(m['pool'] == true ? '✅' : '❌')),
+                    _row('Sarapan', matrix, (m) => _yesNo(m['breakfast'] == true)),
+                    _row('Kolam', matrix, (m) => _yesNo(m['pool'] == true)),
                     _row('Couple', matrix, (m) => _stars(m['coupleFit'])),
-                    _row('Value', matrix, (m) => Text('${m['value'] ?? '-'}', style: const TextStyle(fontWeight: FontWeight.bold))),
+                    _row('Nilai', matrix, (m) => Text('${m['value'] ?? '-'}', style: const TextStyle(fontWeight: FontWeight.bold))),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              const Text('Trade-offs', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppTheme.spacingLg),
+              Text('Trade-offs', style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: AppTheme.spacingSm),
               ...tradeoffs.map((t) => Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
+                    padding: const EdgeInsets.only(bottom: AppTheme.spacingSm),
                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Text('•  '),
-                      Expanded(child: Text(t, style: const TextStyle(fontSize: 13))),
+                      const Icon(Icons.remove, size: 16, color: AppTheme.textTertiary),
+                      const SizedBox(width: AppTheme.spacingSm),
+                      Expanded(child: Text(t, style: Theme.of(context).textTheme.bodyMedium)),
                     ]),
                   )),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppTheme.spacingLg),
               Row(children: [
                 for (int i = 0; i < matrix.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 8),
+                  if (i > 0) const SizedBox(width: AppTheme.spacingMd),
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => context.push(AppRouter.hotelDetailPath('${matrix[i]['hotelId']}')),
@@ -139,6 +138,18 @@ class _CompareScreenState extends State<CompareScreen> {
 
   Widget _stars(dynamic v) {
     final n = (v is num) ? v.toInt() : 3;
-    return Text('⭐' * n.clamp(1, 5));
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(
+        n.clamp(1, 5),
+        (_) => const Icon(Icons.star_rounded, size: 14, color: AppTheme.ratingColor),
+      ),
+    );
   }
+
+  Widget _yesNo(bool value) => Icon(
+        value ? Icons.check_circle_rounded : Icons.cancel_outlined,
+        size: 18,
+        color: value ? AppTheme.successText : AppTheme.textTertiary,
+      );
 }

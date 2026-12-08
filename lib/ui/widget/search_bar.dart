@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sasacation/core/apptheme.dart';
+import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/viewmodel/explore/explore_bloc.dart';
 
 /// View: CustomSearchBar
@@ -23,19 +24,15 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: AppTheme.spacingGutter),
       child: Container(
+        height: 48,
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(15),
-          boxShadow: [
-            BoxShadow(
-              color: const Color.fromRGBO(0, 0, 0, 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 2),
-            ),
-          ],
+          color: AppTheme.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+          boxShadow: AppTheme.elevationSm,
         ),
         child: TextField(
           controller: _controller,
@@ -46,11 +43,13 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
                 .add(ExploreSearchChanged(query: query));
           },
           decoration: InputDecoration(
-            hintText: 'Search hotels, destinations...',
-            prefixIcon: const Icon(Icons.search, color: Colors.grey),
+            hintText: l10n.fun_searchHotelHint,
+            prefixIcon:
+                const Icon(Icons.search, color: AppTheme.textTertiary, size: 20),
             suffixIcon: _controller.text.isNotEmpty
                 ? IconButton(
-                    icon: const Icon(Icons.clear, color: Colors.grey),
+                    icon:
+                        const Icon(Icons.clear, color: AppTheme.textTertiary),
                     onPressed: () {
                       _controller.clear();
                       context
@@ -60,15 +59,16 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
                   )
                 : Container(
                     margin: const EdgeInsets.all(8),
+                    width: 32,
                     decoration: BoxDecoration(
-                      color: AppTheme.primaryColor,
-                      borderRadius: BorderRadius.circular(12),
+                      color: AppTheme.primary,
+                      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                     ),
                     child:
-                        const Icon(Icons.tune, color: Colors.white, size: 20),
+                        const Icon(Icons.tune, color: AppTheme.onPrimary, size: 20),
                   ),
             border: InputBorder.none,
-            contentPadding: const EdgeInsets.all(16),
+            contentPadding: const EdgeInsets.symmetric(vertical: 14),
           ),
         ),
       ),

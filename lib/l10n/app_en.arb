@@ -430,6 +430,7 @@
   "ait_planTotalLabel": "Estimated total: ",
   "ait_plannerCreateFailed": "Failed to create plan: {error}",
   "ait_plannerEmpty": "Describe your dream vacation and let Sasa craft the best plan!",
+  "ait_plannerErrorTitle": "Could not create the itinerary",
   "ait_plannerExamplesTitle": "Example requests:",
   "ait_plannerGenerating": "Crafting your itinerary...",
   "ait_plannerHint": "Describe your dream vacation plan...",

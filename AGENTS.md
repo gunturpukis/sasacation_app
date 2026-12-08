@@ -50,8 +50,20 @@ availability, booking, payment, auth, and permissions.
 - CI sequence: `flutter pub get` → `flutter analyze --no-fatal-infos` → `flutter test` → `flutter build apk --debug`.
 - Evolve existing code; do not rewrite. Small additive, reversible changes; preserve API contracts.
 
+## Design system rules (WAJIB)
+
+- Source of truth desain: `docs/design_sasacation/sasacation_design_system_v1.1_production_spec.md` + `docs/design_sasacation/sasacation_design_system_v1.1/DESIGN.md` (Production Spec menang jika konflik).
+- Ikuti aturan wajib di `docs/design_sasacation/DESIGN_SYSTEM_RULES.md` untuk setiap pengembangan UI.
+- DILARANG hardcode warna/spacing/radius/shadow/font; pakai token di `lib/core/apptheme.dart`.
+- CTA orange (`#FE6A34`) wajib teks gelap `#1B1C1C` (bukan putih). Gutter halaman 20px. Touch target min 44px.
+- Wajib universal states: loading (shimmer), empty, error+retry, offline (bila relevan), guest gate (fitur personal), payment pending.
+- Copywriting: Bahasa Indonesia primer, format `Rp 1.250.000` (tanpa desimal), maksimal 1 CTA primer per layar, no fake data.
+
 ## Reference docs
 
 - `docs/SASACATION_MASTER_SPEC.md`, `docs/TRAVELER_PACKAGE_API_CONTRACT.md`,
   `docs/AI_FEATURES_BE_PLAN.md`, `docs/ORGANIZATION_FOUNDATION.md`,
   `docs/SASACATION_PRODUCT_STRATEGY.md`.
+- `docs/design_sasacation/sasacation_design_system_v1.1_production_spec.md` (design source of truth)
+- `docs/design_sasacation/DESIGN_SYSTEM_RULES.md` (aturan wajib UI)
+- `docs/design_sasacation/REDESIGN_SCREEN_MAP.md` (peta mockup Stitch → layar Flutter)
