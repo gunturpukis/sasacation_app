@@ -103,6 +103,9 @@ Setiap widget dan layar wajib mengimplementasikan 4 state:
 
 # 🏗️ BAGIAN 3: Blueprint Implementasi Flutter Clean Architecture
 
+> **Catatan (ADR 001, 8 Des 2026):** Struktur folder di bagian ini **bukan aturan** untuk repo `sasacation_app`. Keputusannya: tetap MVVM + BLoC sesuai `AGENTS.md` (`lib/data`, `lib/viewmodel`, `lib/ui`). Pola Clean Architecture di sini dianggap referensi konsep. Lihat `ADR_001_arsitektur_client.md`.
+
+
 Struktur direktori produksi untuk repositori Flutter (`sasacation_app`), mengadopsi prinsip **Feature-First + Clean Architecture**:
 
 ```

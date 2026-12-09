@@ -48,6 +48,9 @@ Sasacation beroperasi di atas arsitektur hybrid multi-cloud dengan fokus pada lo
 ---
 
 ### Chapter 2 — Client Architecture (Flutter Clean Architecture)
+
+> **Catatan (ADR 001, 8 Des 2026):** Struktur folder di bagian ini **bukan aturan** untuk repo `sasacation_app`. Keputusannya: tetap MVVM + BLoC sesuai `AGENTS.md` (`lib/data`, `lib/viewmodel`, `lib/ui`). Pola Clean Architecture di sini dianggap referensi konsep. Lihat `ADR_001_arsitektur_client.md`.
+
 Aplikasi mobile Sasacation dibangun dengan Flutter memanfaatkan **Clean Architecture & Feature-First Modular Pattern**:
 
 1. **Presentation Layer:**
