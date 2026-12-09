@@ -92,7 +92,14 @@ class _CompareScreenState extends State<CompareScreen> {
                     for (final m in matrix) DataColumn(label: Text('${m['name'] ?? ''}', style: const TextStyle(fontWeight: FontWeight.bold))),
                   ],
                   rows: [
-                    _row('Harga', matrix, (m) => MoneyText((m['price'] as num?)?.toDouble() ?? 0)),
+                    _row('Harga', matrix, (m) {
+                      final p = (m['price'] as num?)?.toDouble();
+                      if (p == null || p <= 0) {
+                        return const Text('Belum tersedia',
+                            style: TextStyle(fontSize: 11, color: AppTheme.textTertiary));
+                      }
+                      return MoneyText(p);
+                    }),
                     _row('Lokasi', matrix, (m) => _stars(m['locationScore'])),
                     _row('Kamar', matrix, (m) => _stars(m['roomScore'])),
                     _row('Sarapan', matrix, (m) => _yesNo(m['breakfast'] == true)),
@@ -137,7 +144,13 @@ class _CompareScreenState extends State<CompareScreen> {
   }
 
   Widget _stars(dynamic v) {
-    final n = (v is num) ? v.toInt() : 3;
+    final n = (v is num) ? v.toInt() : null;
+    if (n == null || n <= 0) {
+      return const Text(
+        'Belum tersedia',
+        style: TextStyle(fontSize: 11, color: AppTheme.textTertiary),
+      );
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(

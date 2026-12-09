@@ -7,6 +7,28 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../api/api_client.dart';
 import '../model/user_model.dart';
 
+class AuthProfileResult {
+  final UserModel? user;
+  final String? message;
+  final bool unauthenticated;
+  final bool isNetworkError;
+
+  const AuthProfileResult.authenticated(UserModel this.user)
+      : message = null,
+        unauthenticated = false,
+        isNetworkError = false;
+  const AuthProfileResult.unauthenticated()
+      : user = null,
+        message = null,
+        unauthenticated = true,
+        isNetworkError = false;
+  const AuthProfileResult.failure(this.message, {this.isNetworkError = false})
+      : user = null,
+        unauthenticated = false;
+
+  bool get ok => user != null;
+}
+
 class AuthRepository {
   static final _googleSignIn = GoogleSignIn(scopes: ['email', 'profile']);
   static final _firebaseAuth = fb.FirebaseAuth.instance;
@@ -110,11 +132,31 @@ class AuthRepository {
     }
   }
 
-  Future<UserModel?> getProfile() async {
+  Future<AuthProfileResult> getProfile() async {
     try {
       final res = await ApiClient.get('/auth/me');
-      return UserModel.fromJson(res.data['data']['user']);
-    } catch (_) { return null; }
+      return AuthProfileResult.authenticated(
+          UserModel.fromJson(res.data['data']['user']));
+    } on DioException catch (e) {
+      final code = e.response?.statusCode;
+      if (code == 401) {
+        await SessionStore.clear();
+        return const AuthProfileResult.unauthenticated();
+      }
+      final isNetwork = e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.sendTimeout ||
+          e.type == DioExceptionType.receiveTimeout;
+      final data = e.response?.data;
+      final msg = data is Map && data['message'] is String
+          ? data['message'] as String
+          : isNetwork
+              ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+              : 'Gagal memuat profil. Coba lagi.';
+      return AuthProfileResult.failure(msg, isNetworkError: isNetwork);
+    } catch (_) {
+      return const AuthProfileResult.failure('Gagal memuat profil. Coba lagi.');
+    }
   }
 
   Future<Map<String, dynamic>> updateProfile({String? name, String? avatar}) async {

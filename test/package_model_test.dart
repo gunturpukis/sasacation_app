@@ -124,6 +124,137 @@ void main() {
     });
   });
 
+  group('Backend traveler contract fixture', () {
+    test('departure list row shape parses', () {
+      final row = {
+        'id': '55555555-5555-4555-8555-555555555555',
+        'package_id': '11111111-1111-4111-8111-111111111111',
+        'departure_at': '2030-10-18T08:00:00.000Z',
+        'return_at': '2030-10-21T14:00:00.000Z',
+        'capacity': 12,
+        'seats_taken': 2,
+        'seats_available': 10,
+        'unit_price': '4500000.00',
+        'currency': 'IDR',
+        'booking_open_at': null,
+        'booking_close_at': null,
+        'status': 'open',
+      };
+      final d = Departure.fromJson(row);
+      expect(d.capacity, 12);
+      expect(d.seatsTaken, 2);
+      expect(d.seatsAvailable, 10);
+      expect(d.unitPrice, 4500000.0);
+      expect(d.isBookable, isTrue);
+    });
+
+    test('booking detail envelope parses booking + participants + payments', () {
+      final data = {
+        'booking': {
+          'id': 'b1',
+          'organization_id': 'org-1',
+          'departure_id': 'dep-1',
+          'traveler_user_id': 'u1',
+          'booking_code': 'PKG-ABC-1',
+          'status': 'confirmed',
+          'participant_count': 2,
+          'subtotal': '9000000.00',
+          'discount': '0',
+          'tax': '0',
+          'total': '9000000.00',
+          'currency': 'IDR',
+          'departure_at': '2030-10-18T08:00:00.000Z',
+          'return_at': '2030-10-21T14:00:00.000Z',
+          'package_id': 'pkg-1',
+          'package_title': 'Komodo Sailing 4D3N',
+          'destination': 'Labuan Bajo',
+        },
+        'participants': [
+          {'id': 'p1', 'full_name': 'Andi', 'identity_number': '3171040001'}
+        ],
+        'history': [],
+        'payments': [
+          {
+            'id': 'pay-1',
+            'provider': 'midtrans',
+            'status': 'settlement',
+            'amount': '9000000.00',
+            'currency': 'IDR',
+            'paid_at': '2030-10-01T09:00:00.000Z',
+          }
+        ],
+      };
+      final detail = PackageBookingDetail.fromJson(Map<String, dynamic>.from(data));
+      expect(detail.booking.bookingCode, 'PKG-ABC-1');
+      expect(detail.booking.status, 'confirmed');
+      expect(detail.participants.single.fullName, 'Andi');
+      expect(detail.payments.single.status, 'settlement');
+    });
+
+    test('detail envelope itinerary + flat organization parses', () {
+      // Shape confirmed against sasacation_backend@main travelerPackagesController.
+      final envelope = {
+        'success': true,
+        'data': {
+          'package': {
+            'id': '11111111-1111-4111-8111-111111111111',
+            'organization_id': '22222222-2222-4222-8222-222222222222',
+            'organization_name': 'Nusa Bahari Tours',
+            'organization_slug': 'nusa-bahari-tours',
+            'organization_status': 'active',
+            'title': 'Komodo Sailing 4D3N',
+            'status': 'published',
+            'base_price': '4500000.00',
+            'currency': 'IDR',
+          },
+          'media': [],
+          'inclusions': [],
+          'exclusions': [],
+          'itinerary': [
+            {
+              'id': '33333333-3333-4333-8333-333333333333',
+              'package_id': '11111111-1111-4111-8111-111111111111',
+              'day_number': 1,
+              'title': 'Tiba di Labuan Bajo',
+              'description': 'Check-in dan briefing',
+              'activities': [
+                {
+                  'id': '44444444-4444-4444-8444-444444444444',
+                  'package_day_id': '33333333-3333-4333-8333-333333333333',
+                  'time': '09:00',
+                  'title': 'Jemput bandara',
+                  'sort_order': 0,
+                }
+              ],
+            }
+          ],
+          'departures': [
+            {
+              'id': '55555555-5555-4555-8555-555555555555',
+              'package_id': '11111111-1111-4111-8111-111111111111',
+              'departure_at': '2030-10-18T08:00:00.000Z',
+              'return_at': '2030-10-21T14:00:00.000Z',
+              'capacity': 12,
+              'seats_taken': 2,
+              'seats_available': 10,
+              'unit_price': '4500000.00',
+              'currency': 'IDR',
+              'status': 'open',
+            }
+          ],
+        },
+      };
+
+      final raw = envelope['data'] as Map<String, dynamic>;
+      final detail = PackageDetail.fromJson(raw);
+      expect(detail.package.organizationName, 'Nusa Bahari Tours');
+      expect(detail.package.organizationSlug, 'nusa-bahari-tours');
+      expect(detail.itinerary.single.activities.single.title, 'Jemput bandara');
+      expect(detail.departures.single.seatsAvailable, 10);
+      expect(detail.departures.single.unitPrice, 4500000.0);
+    });
+  });
+
   group('PackageBooking / ParticipantInput', () {
     test('parses booking money fields', () {
       final b = PackageBooking.fromJson({

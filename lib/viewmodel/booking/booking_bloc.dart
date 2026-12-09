@@ -18,8 +18,12 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
 
   Future<void> _onListRequested(BookingListRequested event, Emitter<BookingState> emit) async {
     emit(BookingLoading());
-    final bookings = await _bookingRepository.getMyBookings();
-    emit(BookingListLoaded(bookings: bookings));
+    final result = await _bookingRepository.getMyBookings();
+    if (result.ok) {
+      emit(BookingListLoaded(bookings: result.data ?? const []));
+    } else {
+      emit(BookingListError(message: result.message ?? 'Gagal memuat booking.'));
+    }
   }
 
   Future<void> _onResumeRequested(BookingPaymentResumeRequested event, Emitter<BookingState> emit) async {

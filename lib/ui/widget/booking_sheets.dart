@@ -251,7 +251,9 @@ class _BookingSheetState extends State<BookingSheet> {
     // Login gate kontekstual: browsing & isi form booking bebas tanpa akun,
     // tapi begitu mau lanjut ke checkout, baru diminta login. Setelah
     // berhasil login, user diarahkan langsung kembali ke checkout ini.
-    final isLoggedIn = context.read<AuthBloc>().state is AuthAuthenticated;
+    final authState = context.read<AuthBloc>().state;
+    final isLoggedIn = authState is AuthAuthenticated ||
+        authState is AuthSessionRestoreError;
     if (!isLoggedIn) {
       context.push(AppRouter.login, extra: {
         'redirectRoute': AppRouter.checkout,

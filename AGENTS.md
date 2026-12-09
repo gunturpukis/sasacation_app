@@ -45,8 +45,8 @@ availability, booking, payment, auth, and permissions.
 
 ## Conventions and gotchas
 
-- Current branch is `v2`; CI (`.github/workflows/flutter-ci.yml`) triggers on
-  main/master/develop/v2.
+- Current branch is `v3`; CI (`.github/workflows/flutter-ci.yml`) triggers on
+  main/master/develop/v2/v3.
 - CI sequence: `flutter pub get` → `flutter analyze --no-fatal-infos` → `flutter test` → `flutter build apk --debug`.
 - Evolve existing code; do not rewrite. Small additive, reversible changes; preserve API contracts.
 

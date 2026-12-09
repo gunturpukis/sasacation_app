@@ -27,12 +27,17 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
   ) async {
     emit(ExploreLoading());
     final category = event.category == 'All' ? null : event.category?.toLowerCase();
-    final items = await _exploreRepository.getExplore(
+    final result = await _exploreRepository.getExplore(
       category: category,
       search: event.search?.isNotEmpty == true ? event.search : null,
     );
+    if (!result.ok) {
+      emit(ExploreError(
+          message: result.message ?? 'Gagal memuat destinasi. Coba lagi.'));
+      return;
+    }
     emit(ExploreLoaded(
-      items: items,
+      items: result.data ?? const [],
       selectedCategory: event.category ?? 'All',
       searchQuery: event.search ?? '',
     ));
@@ -45,12 +50,17 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
     _selectedCategory = event.category;
     emit(ExploreLoading());
     final category = _selectedCategory == 'All' ? null : _selectedCategory.toLowerCase();
-    final items = await _exploreRepository.getExplore(
+    final result = await _exploreRepository.getExplore(
       category: category,
       search: _searchQuery.isNotEmpty ? _searchQuery : null,
     );
+    if (!result.ok) {
+      emit(ExploreError(
+          message: result.message ?? 'Gagal memuat destinasi. Coba lagi.'));
+      return;
+    }
     emit(ExploreLoaded(
-      items: items,
+      items: result.data ?? const [],
       selectedCategory: _selectedCategory,
       searchQuery: _searchQuery,
     ));
@@ -63,12 +73,17 @@ class ExploreBloc extends Bloc<ExploreEvent, ExploreState> {
     _searchQuery = event.query;
     emit(ExploreLoading());
     final category = _selectedCategory == 'All' ? null : _selectedCategory.toLowerCase();
-    final items = await _exploreRepository.getExplore(
+    final result = await _exploreRepository.getExplore(
       category: category,
       search: _searchQuery.isNotEmpty ? _searchQuery : null,
     );
+    if (!result.ok) {
+      emit(ExploreError(
+          message: result.message ?? 'Gagal memuat destinasi. Coba lagi.'));
+      return;
+    }
     emit(ExploreLoaded(
-      items: items,
+      items: result.data ?? const [],
       selectedCategory: _selectedCategory,
       searchQuery: _searchQuery,
     ));

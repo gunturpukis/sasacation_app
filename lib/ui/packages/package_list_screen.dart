@@ -6,6 +6,8 @@ import 'package:sasacation/data/repo/package_repository.dart';
 import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/ui/packages/package_widgets.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 
 /// Discovery paket travel dari operator (endpoint publik `/api/traveler/*`).
 /// Guest boleh menjelajah; booking tetap butuh akun.
@@ -23,6 +25,7 @@ class _PackageListScreenState extends State<PackageListScreen> {
   bool _loading = true;
   List<TravelPackage> _packages = const [];
   String _query = '';
+  String? _error;
 
   @override
   void initState() {
@@ -38,11 +41,15 @@ class _PackageListScreenState extends State<PackageListScreen> {
 
   Future<void> _load({String? query}) async {
     final q = query ?? _query;
-    setState(() => _loading = true);
-    final items = await _repo.getPackages(q: q.isEmpty ? null : q);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    final result = await _repo.getPackages(q: q.isEmpty ? null : q);
     if (!mounted) return;
     setState(() {
-      _packages = items;
+      _packages = result.data ?? const [];
+      _error = result.message;
       _query = q;
       _loading = false;
     });
@@ -93,38 +100,25 @@ class _PackageListScreenState extends State<PackageListScreen> {
 
   Widget _buildBody(AppLocalizations l10n) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Padding(
+        padding: EdgeInsets.all(AppTheme.spacingGutter),
+        child: SasaShimmerList(),
+      );
+    }
+    if (_error != null) {
+      return SasaErrorStateView(
+        title: 'Gagal memuat paket',
+        message: _error,
+        onRetry: () => _load(),
+      );
     }
     if (_packages.isEmpty) {
-      return RefreshIndicator(
-        onRefresh: () => _load(),
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          children: [
-            SizedBox(
-              height: MediaQuery.of(context).size.height * 0.5,
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.luggage_outlined,
-                        size: 72, color: Colors.grey.shade300),
-                    const SizedBox(height: 12),
-                    Text(l10n.pkg_emptyTitle,
-                        style: const TextStyle(
-                            fontSize: 17, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n.pkg_emptySubtitle,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.grey.shade600),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
+      return SasaEmptyStateView(
+        icon: Icons.luggage_outlined,
+        title: l10n.pkg_emptyTitle,
+        message: l10n.pkg_emptySubtitle,
+        actionLabel: l10n.common_retry,
+        onAction: () => _load(),
       );
     }
     return RefreshIndicator(

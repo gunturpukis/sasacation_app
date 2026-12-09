@@ -37,11 +37,13 @@ class _MainNavigationState extends State<MainNavigation> {
   /// ini, gate di level route bisa dilewati lewat tab karena tab-tab ini
   /// hidup di dalam `/home` yang guest-accessible.
   void _onTabTapped(int index) {
-    final isLoggedIn =
-        context.read<AuthBloc>().state is AuthAuthenticated;
-    if (!isLoggedIn && (index == 2 || index == 3)) {
-      _showLoginGate(context);
-      return;
+    if (index == 2 || index == 3) {
+      final state = context.read<AuthBloc>().state;
+      final hasSession = state is AuthAuthenticated || state is AuthSessionRestoreError;
+      if (!hasSession) {
+        _showLoginGate(context);
+        return;
+      }
     }
     setState(() => _currentIndex = index);
   }

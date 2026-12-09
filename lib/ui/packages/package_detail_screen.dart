@@ -23,6 +23,7 @@ class _PackageDetailScreenState extends State<PackageDetailScreen> {
   final PackageRepository _repo = PackageRepository();
   bool _loading = true;
   PackageDetail? _detail;
+  String? _error;
 
   @override
   void initState() {
@@ -31,11 +32,15 @@ class _PackageDetailScreenState extends State<PackageDetailScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final detail = await _repo.getPackage(widget.packageId);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    final result = await _repo.getPackage(widget.packageId);
     if (!mounted) return;
     setState(() {
-      _detail = detail;
+      _detail = result.data;
+      _error = result.message;
       _loading = false;
     });
   }
@@ -45,7 +50,9 @@ class _PackageDetailScreenState extends State<PackageDetailScreen> {
       'package': package,
       'departure': departure,
     };
-    final loggedIn = context.read<AuthBloc>().state is AuthAuthenticated;
+    final authState = context.read<AuthBloc>().state;
+    final loggedIn = authState is AuthAuthenticated ||
+        authState is AuthSessionRestoreError;
     if (loggedIn) {
       context.push(AppRouter.packageBookPath(package.id), extra: extra);
       return;
@@ -94,7 +101,10 @@ class _PackageDetailScreenState extends State<PackageDetailScreen> {
             )
           : detail == null
               ? SasaErrorStateView(
-                  title: l10n.pkg_notFound,
+                  title: _error ?? l10n.pkg_notFound,
+                  message: _error != null
+                      ? null
+                      : 'Paket tidak ditemukan atau sudah tidak tersedia.',
                   onRetry: () => _load(),
                 )
               : RefreshIndicator(

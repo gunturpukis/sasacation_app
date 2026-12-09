@@ -53,20 +53,43 @@ class _TravelProfileScreenState extends State<TravelProfileScreen> {
     return [];
   }
 
+  String? _error;
+
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final p = await _repo.getProfile();
-    if (!mounted) return;
     setState(() {
-      _profile = p;
-      _budgetTier = p?['budgetTier']?.toString() ?? p?['budget_tier']?.toString();
-      _tripTypes.addAll(_strList(p, 'tripTypes', 'trip_types'));
-      _amenityPrefs.addAll(_strList(p, 'amenityPrefs', 'amenity_prefs'));
-      _locationPrefs.addAll(_strList(p, 'locationPrefs', 'location_prefs'));
-      _styles.addAll(_strList(p, 'travelStyles', 'styles'));
-      _interests.addAll(_strList(p, 'interests', 'interests'));
-      _loading = false;
+      _loading = true;
+      _error = null;
     });
+    try {
+      final p = await _repo.getProfile();
+      if (!mounted) return;
+      setState(() {
+        _profile = p;
+        _budgetTier = p?['budgetTier']?.toString() ?? p?['budget_tier']?.toString();
+        _tripTypes
+          ..clear()
+          ..addAll(_strList(p, 'tripTypes', 'trip_types'));
+        _amenityPrefs
+          ..clear()
+          ..addAll(_strList(p, 'amenityPrefs', 'amenity_prefs'));
+        _locationPrefs
+          ..clear()
+          ..addAll(_strList(p, 'locationPrefs', 'location_prefs'));
+        _styles
+          ..clear()
+          ..addAll(_strList(p, 'travelStyles', 'styles'));
+        _interests
+          ..clear()
+          ..addAll(_strList(p, 'interests', 'interests'));
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Gagal memuat profil travel. Periksa koneksi lalu coba lagi.';
+        _loading = false;
+      });
+    }
   }
 
   bool get _isEmpty =>
@@ -112,7 +135,26 @@ class _TravelProfileScreenState extends State<TravelProfileScreen> {
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : SingleChildScrollView(
+          : _error != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppTheme.spacingGutter),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(_error!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: AppTheme.textTertiary)),
+                        const SizedBox(height: AppTheme.spacingMd),
+                        ElevatedButton(
+                          onPressed: _load,
+                          child: Text(isEn ? 'Retry' : 'Coba lagi'),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -226,9 +268,9 @@ class _HeaderCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppTheme.primaryColor.withOpacity(0.06),
+        color: AppTheme.primaryColor.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-        border: Border.all(color: AppTheme.primaryColor.withOpacity(0.2)),
+        border: Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.2)),
       ),
       child: Row(children: [
         const Icon(Icons.person_pin_outlined, size: 28, color: AppTheme.primaryColor),

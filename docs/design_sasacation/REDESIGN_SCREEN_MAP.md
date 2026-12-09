@@ -23,7 +23,7 @@ ke layar Flutter yang ada. Source of truth: **Design System v1.1 + Production Sp
 | `notifications_alerts` | `lib/ui/notification/notification_screen.dart` | ✅ | Chip pill, tile 40px radius 12, shimmer, empty state |
 | `settings_preferences` | `lib/ui/settings/setting_screen.dart` | ✅ | ListRow + toggle primary, shimmer, gutter 20 |
 | `welcome_onboard_klm_sasacation_phinisi` | — | 🆕 | Ini fitur **boarding kapal** (manifest tamu, briefing, cabin), bukan onboarding login. App onboarding (`onboarding_page.dart`) sudah di-token-kan terpisah. |
-| `book_your_trip` | `lib/ui/packages/package_booking_screen.dart`, `lib/ui/checkout/checkout_screen.dart` | ✅/🔄 | CTA & price summary sudah token; form perlu alignment |
+| `book_your_trip` | `lib/ui/packages/package_booking_screen.dart`, `lib/ui/checkout/checkout_screen.dart` | ✅ | CTA hero orange (teks gelap), price summary token, form peserta rapi |
 | `sasa_ai_chatbot` | `lib/ui/ai/ai_chat_screen.dart` | ✅ | Bubble teal/mist, input bar, onCta |
 | `sasa_ai_trip_planner` | `lib/ui/ai/trip_planner_screen.dart`, `agent_trip_plan_result_screen.dart` | ✅ | Chip, state error+retry, timeline |
 | `local_impact_ethics` | `lib/ui/sustainibility/sustainibility_screen.dart` | ✅ | Hero token, shimmer + error+retry, kartu radius 24. Angka impact/sertifikat sengaja TIDAK dibuat (no fake data). |
@@ -41,7 +41,7 @@ ke layar Flutter yang ada. Source of truth: **Design System v1.1 + Production Sp
 | `lembar_cerita_sasa_ai_titik_03_kubangan_satwa_loh_liang` | — | 🆕 | Cerita AI per titik |
 | `peta_gps_audio_guide_rute_loh_liang` (+ titik 04, 05, 06) | — | 🆕 | Peta GPS + audio guide (5 mockup) |
 | `sasa_ai_swarm_studio` | — | 🆕 | Dev/inspeksi kognitif AI |
-| `e_voucher_tiket_resmi` | — | 🆕 | Voucher setelah booking |
+| `e_voucher_tiket_resmi` | `lib/ui/booking/e_voucher_screen.dart` | 🔄 | E-voucher dari `PackageBookingDetail` (status lunas/pending) |
 | `paket_wisata_itinerary_builder` | `lib/ui/packages/package_detail_screen.dart` | 🔄/🆕 | Builder itinerary operator |
 | `konfirmasi_naik_sekoci_menuju_klm_sasacation_phinisi` | — | 🆕 | Konfirmasi boarding |
 | `reservasi_manifest_peserta` | `lib/ui/packages/package_booking_detail_screen.dart` | ✅/🔄 | Manifest peserta sudah ada |

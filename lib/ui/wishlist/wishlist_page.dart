@@ -45,6 +45,8 @@ class _WishlistScreenState extends State<WishlistScreen> {
   final _exploreRepo = ExploreRepository();
   List<HotelModel> _hotels = [];
   List<ExploreItemModel> _explore = [];
+  String? _hotelError;
+  String? _exploreError;
   bool _loading = true;
   // F.3: mode pilih-banding. Aktif lewat tombol di header; pilih 2–3 hotel
   // lalu dorong ke /compare. Sengaja tanpa state management baru — lokal saja.
@@ -63,17 +65,37 @@ class _WishlistScreenState extends State<WishlistScreen> {
     setState(() => _loading = true);
     final hotelResults =
         await Future.wait(hotelIds.map((id) => _repo.getHotelById(id)));
+    final hotels = <HotelModel>[];
+    String? hotelError;
+    for (final hotelResult in hotelResults) {
+      if (hotelResult.ok && hotelResult.data != null) {
+        hotels.add(hotelResult.data!);
+      } else {
+        hotelError = hotelResult.message;
+        break;
+      }
+    }
     // Backend `/explore` belum punya fetch-by-id → ambil daftar lalu saring
     // di klien (daftar explore jauh lebih kecil daripada katalog hotel).
-    final exploreResults = exploreIds.isEmpty
-        ? <ExploreItemModel>[]
-        : (await _exploreRepo.getExplore())
+    var exploreResults = <ExploreItemModel>[];
+    String? exploreError;
+    if (exploreIds.isNotEmpty) {
+      final result = await _exploreRepo.getExplore();
+      if (result.ok) {
+        exploreResults = (result.data ?? const <ExploreItemModel>[])
             .where((e) => exploreIds.contains(e.id))
             .toList();
+      } else {
+        exploreError =
+            result.message ?? 'Gagal memuat destinasi tersimpan. Coba lagi.';
+      }
+    }
     if (!mounted) return;
     setState(() {
-      _hotels = hotelResults.whereType<HotelModel>().toList();
+      _hotels = hotels;
       _explore = exploreResults;
+      _hotelError = hotelError;
+      _exploreError = exploreError;
       _loading = false;
       _selected.removeWhere((id) => !_hotels.any((h) => h.id == id));
       if (_hotels.length < 2) _comparing = false;
@@ -153,7 +175,16 @@ class _WishlistScreenState extends State<WishlistScreen> {
                         ),
                       ),
                     ),
-                    if (empty)
+                    if (empty && (_hotelError ?? _exploreError) != null)
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: SasaErrorStateView(
+                          title: 'Gagal memuat wishlist',
+                          message: _hotelError ?? _exploreError,
+                          onRetry: _loadSaved,
+                        ),
+                      )
+                    else if (empty)
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: SasaEmptyStateView(

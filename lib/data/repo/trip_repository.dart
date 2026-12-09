@@ -73,32 +73,28 @@ class TripRepository {
 
   // ── CRUD backend ─────────────────────────────────────────────────────
   Future<List<TripModel>> getTrips() async {
-    try {
-      final res = await ApiClient.get('/itineraries/my');
-      final raw = res.data['data'];
-      final list = raw is List ? raw : const [];
-      final extras = await _readExtras();
-      final trips = list
-          .whereType<Map>()
-          .map((e) => TripModel.fromItineraryJson(
-              Map<String, dynamic>.from(e)))
-          .where((t) => t.id.isNotEmpty)
-          .map((t) {
-            final extra = extras[t.id];
-            return _withExtras(
-                t, extra is Map ? Map<String, dynamic>.from(extra) : null);
-          })
-          .toList()
-        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      // Tandai trip terakhir untuk Deep-link "lanjutkan terakhir".
-      if (trips.isNotEmpty) {
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString(_lastTripIdKey, trips.first.id);
-      }
-      return trips;
-    } catch (_) {
-      return [];
+    final res = await ApiClient.get('/itineraries/my');
+    final raw = res.data['data'];
+    final list = raw is List ? raw : const [];
+    final extras = await _readExtras();
+    final trips = list
+        .whereType<Map>()
+        .map((e) => TripModel.fromItineraryJson(
+            Map<String, dynamic>.from(e)))
+        .where((t) => t.id.isNotEmpty)
+        .map((t) {
+          final extra = extras[t.id];
+          return _withExtras(
+              t, extra is Map ? Map<String, dynamic>.from(extra) : null);
+        })
+        .toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    // Tandai trip terakhir untuk Deep-link "lanjutkan terakhir".
+    if (trips.isNotEmpty) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_lastTripIdKey, trips.first.id);
     }
+    return trips;
   }
 
   Future<TripModel> saveTrip(TripModel trip) async {
@@ -133,7 +129,10 @@ class TripRepository {
       if (e.response?.statusCode == 404) {
         throw Exception('Trip tidak ditemukan');
       }
-      return null;
+      throw Exception(
+          e.response?.data is Map && e.response?.data['message'] is String
+              ? e.response?.data['message'] as String
+              : 'Gagal memuat trip');
     }
   }
 

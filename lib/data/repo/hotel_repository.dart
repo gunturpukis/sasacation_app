@@ -2,12 +2,42 @@ import 'package:dio/dio.dart';
 import '../api/api_client.dart';
 import '../model/hotel_model.dart';
 
+class HotelRepoResult<T> {
+  final T? data;
+  final String? message;
+  final bool isNetworkError;
+
+  const HotelRepoResult.success(this.data)
+      : message = null,
+        isNetworkError = false;
+  const HotelRepoResult.failure(this.message, {this.isNetworkError = false})
+      : data = null;
+
+  bool get ok => message == null;
+}
+
+bool _isNetwork(DioException e) =>
+    e.type == DioExceptionType.connectionError ||
+    e.type == DioExceptionType.connectionTimeout ||
+    e.type == DioExceptionType.sendTimeout ||
+    e.type == DioExceptionType.receiveTimeout;
+
+String _hotelErrorMessage(DioException e, String fallback) {
+  final data = e.response?.data;
+  if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+    return data['message'] as String;
+  }
+  return _isNetwork(e)
+      ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+      : fallback;
+}
+
 class HotelRepository {
   // Ambil semua hotel (dengan filter opsional)
   //
   // F3: `amenities` (AND, dipisah koma) dan `sort`
   // (rating|price_asc|price_desc|newest, salah → 400) difilter di server.
-  Future<List<HotelModel>> getHotels({
+  Future<HotelRepoResult<List<HotelModel>>> getHotels({
     bool? featured,
     String? search,
     double? minPrice,
@@ -29,29 +59,51 @@ class HotelRepository {
         'page': page,
         'limit': limit,
       });
-      final List data = res.data['data'];
-      return data.map((e) => HotelModel.fromJson(e)).toList();
-    } on DioException {
-      return [];
+      final data = res.data['data'];
+      if (data is! List) {
+        return const HotelRepoResult<List<HotelModel>>.success(<HotelModel>[]);
+      }
+      return HotelRepoResult<List<HotelModel>>.success(
+          data.map((e) => HotelModel.fromJson(e)).toList());
+    } on DioException catch (e) {
+      return HotelRepoResult<List<HotelModel>>.failure(
+        _hotelErrorMessage(e, 'Gagal memuat hotel. Coba lagi.'),
+        isNetworkError: _isNetwork(e),
+      );
+    } catch (_) {
+      return const HotelRepoResult<List<HotelModel>>.failure(
+          'Gagal memuat hotel. Coba lagi.');
     }
   }
 
   // Ambil hotel featured untuk home page
-  Future<List<HotelModel>> getFeaturedHotels() => getHotels(featured: true, limit: 5);
+  Future<HotelRepoResult<List<HotelModel>>> getFeaturedHotels() =>
+      getHotels(featured: true, limit: 5);
 
   // Detail hotel
-  Future<HotelModel?> getHotelById(String id) async {
+  Future<HotelRepoResult<HotelModel?>> getHotelById(String id) async {
     try {
       final res = await ApiClient.get('/hotels/$id');
-      return HotelModel.fromJson(res.data['data']);
+      final data = res.data['data'];
+      return HotelRepoResult<HotelModel?>.success(
+          data is Map ? HotelModel.fromJson(Map<String, dynamic>.from(data)) : null);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) {
+        return const HotelRepoResult<HotelModel?>.success(null);
+      }
+      return HotelRepoResult<HotelModel?>.failure(
+        _hotelErrorMessage(e, 'Gagal memuat hotel. Coba lagi.'),
+        isNetworkError: _isNetwork(e),
+      );
     } catch (_) {
-      return null;
+      return const HotelRepoResult<HotelModel?>.failure(
+          'Gagal memuat hotel. Coba lagi.');
     }
   }
 
   /// Hotel terdekat dari koordinat [lat]/[lng] (biasanya lokasi GPS user),
   /// diurutkan dari yang paling dekat. [radiusKm] default 25 km.
-  Future<List<HotelModel>> getNearbyHotels({
+  Future<HotelRepoResult<List<HotelModel>>> getNearbyHotels({
     required double lat,
     required double lng,
     double radiusKm = 25,
@@ -64,10 +116,20 @@ class HotelRepository {
         'radius': radiusKm,
         'limit': limit,
       });
-      final List data = res.data['data'];
-      return data.map((e) => HotelModel.fromJson(e)).toList();
-    } on DioException {
-      return [];
+      final data = res.data['data'];
+      if (data is! List) {
+        return const HotelRepoResult<List<HotelModel>>.success(<HotelModel>[]);
+      }
+      return HotelRepoResult<List<HotelModel>>.success(
+          data.map((e) => HotelModel.fromJson(e)).toList());
+    } on DioException catch (e) {
+      return HotelRepoResult<List<HotelModel>>.failure(
+        _hotelErrorMessage(e, 'Gagal memuat hotel terdekat. Coba lagi.'),
+        isNetworkError: _isNetwork(e),
+      );
+    } catch (_) {
+      return const HotelRepoResult<List<HotelModel>>.failure(
+          'Gagal memuat hotel terdekat. Coba lagi.');
     }
   }
 }

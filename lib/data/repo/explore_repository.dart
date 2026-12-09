@@ -2,19 +2,62 @@ import 'package:dio/dio.dart';
 import '../api/api_client.dart';
 import '../model/explore_model.dart';
 
+class ExploreRepoResult<T> {
+  final T? data;
+  final String? message;
+  final bool isNetworkError;
+
+  const ExploreRepoResult.success(this.data)
+      : message = null,
+        isNetworkError = false;
+  const ExploreRepoResult.failure(this.message, {this.isNetworkError = false})
+      : data = null;
+
+  bool get ok => message == null;
+}
+
+bool _isNetwork(DioException e) =>
+    e.type == DioExceptionType.connectionError ||
+    e.type == DioExceptionType.connectionTimeout ||
+    e.type == DioExceptionType.sendTimeout ||
+    e.type == DioExceptionType.receiveTimeout;
+
+String _message(DioException e, String fallback) {
+  final data = e.response?.data;
+  if (data is Map &&
+      data['message'] is String &&
+      (data['message'] as String).trim().isNotEmpty) {
+    return data['message'] as String;
+  }
+  return _isNetwork(e)
+      ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+      : fallback;
+}
+
 class ExploreRepository {
   // Ambil semua item wisata, bisa difilter per kategori
   // category: hotels | beaches | islands | adventure | culture | culinary
-  Future<List<ExploreItemModel>> getExplore({String? category, String? search}) async {
+  Future<ExploreRepoResult<List<ExploreItemModel>>> getExplore(
+      {String? category, String? search}) async {
     try {
       final res = await ApiClient.get('/explore', params: {
         'category': ?category,
         'search': ?search,
       });
-      final List data = res.data['data'];
-      return data.map((e) => ExploreItemModel.fromJson(e)).toList();
-    } on DioException {
-      return [];
+      final data = res.data['data'];
+      if (data is! List) {
+        return const ExploreRepoResult.success(<ExploreItemModel>[]);
+      }
+      return ExploreRepoResult.success(
+          data.map((e) => ExploreItemModel.fromJson(e)).toList());
+    } on DioException catch (e) {
+      return ExploreRepoResult.failure(
+        _message(e, 'Gagal memuat destinasi. Coba lagi.'),
+        isNetworkError: _isNetwork(e),
+      );
+    } catch (_) {
+      return const ExploreRepoResult.failure(
+          'Gagal memuat destinasi. Coba lagi.');
     }
   }
 

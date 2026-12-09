@@ -50,6 +50,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   // F4: kartu tersimpan dimuat sekali (read-only di layar ini; rename
   // me-refresh list). Null = belum dimuat; [] = tidak punya kartu.
   List<SavedPaymentMethod>? _savedMethods;
+  String? _savedMethodsError;
 
   @override
   void initState() {
@@ -66,9 +67,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Future<void> _loadSavedMethods() async {
-    final methods = await CheckoutRepository().getSavedMethods();
+    final result = await CheckoutRepository().getSavedMethods();
     if (!mounted) return;
-    setState(() => _savedMethods = methods);
+    setState(() {
+      _savedMethods = result.ok ? result.data : null;
+      _savedMethodsError = result.ok ? null : result.message;
+    });
   }
  
   @override
@@ -215,7 +219,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           children: [
             _HotelSummaryCard(session: state.session),
             const SizedBox(height: 16),
-            if (_savedMethods != null && _savedMethods!.isNotEmpty) ...[
+            if (_savedMethodsError != null) ...[
+              SasaErrorStateView(
+                title: 'Gagal memuat kartu tersimpan',
+                message: _savedMethodsError!,
+                onRetry: _loadSavedMethods,
+              ),
+              const SizedBox(height: 16),
+            ]
+            else if (_savedMethods != null && _savedMethods!.isNotEmpty) ...[
               _SavedMethodsCard(
                 methods: _savedMethods!,
                 onRenamed: _loadSavedMethods,

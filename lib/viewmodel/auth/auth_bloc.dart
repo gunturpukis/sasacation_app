@@ -27,12 +27,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> _onCheckStatus(AuthCheckStatusRequested event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
     final isLoggedIn = await _authRepository.isLoggedIn();
-    if (isLoggedIn) {
-      final user = await _authRepository.getProfile();
-      emit(user != null ? AuthAuthenticated(user: user) : AuthUnauthenticated());
-    } else {
+    if (!isLoggedIn) {
       emit(AuthUnauthenticated());
+      return;
     }
+    final result = await _authRepository.getProfile();
+    if (result.ok) {
+      emit(AuthAuthenticated(user: result.user!));
+      return;
+    }
+    if (result.unauthenticated) {
+      emit(AuthUnauthenticated());
+      return;
+    }
+    // Sesi lokal masih ada; kegagalan jaringan/server tidak boleh logout paksa.
+    emit(AuthSessionRestoreError(
+        message: result.message ?? 'Gagal memuat profil. Coba lagi.'));
   }
 
   Future<void> _onLogin(AuthLoginRequested event, Emitter<AuthState> emit) async {
@@ -100,12 +110,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _onGetProfile(AuthProfileRequested event, Emitter<AuthState> emit) async {
-    final user = await _authRepository.getProfile();
-    if (user != null) {
-      emit(AuthAuthenticated(user: user));
+    final result = await _authRepository.getProfile();
+    if (result.ok) {
+      emit(AuthAuthenticated(user: result.user!));
       NotificationService.instance.initialize(registerTokenToBackend: true);
-    } else {
-      emit(AuthUnauthenticated());
+      return;
     }
+    if (result.unauthenticated) {
+      emit(AuthUnauthenticated());
+      return;
+    }
+    emit(AuthSessionRestoreError(
+        message: result.message ?? 'Gagal memuat profil. Coba lagi.'));
   }
 }

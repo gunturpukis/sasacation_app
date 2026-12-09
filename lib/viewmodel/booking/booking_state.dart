@@ -21,6 +21,11 @@ class BookingError extends BookingState {
   BookingError({required this.message});
 }
 
+class BookingListError extends BookingState {
+  final String message;
+  BookingListError({required this.message});
+}
+
 /// F1: redirectUrl Snap aktif siap dibuka (layar memanggil url_launcher).
 class BookingResumeReady extends BookingState {
   final String bookingId;

@@ -6,6 +6,8 @@ import 'package:sasacation/data/repo/package_repository.dart';
 import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/ui/packages/package_widgets.dart';
+import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 
 class PackageBookingsScreen extends StatefulWidget {
   const PackageBookingsScreen({super.key});
@@ -18,6 +20,7 @@ class _PackageBookingsScreenState extends State<PackageBookingsScreen> {
   final PackageRepository _repo = PackageRepository();
   bool _loading = true;
   List<PackageBooking> _bookings = const [];
+  String? _error;
 
   @override
   void initState() {
@@ -26,11 +29,15 @@ class _PackageBookingsScreenState extends State<PackageBookingsScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final items = await _repo.getMyBookings();
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    final result = await _repo.getMyBookings();
     if (!mounted) return;
     setState(() {
-      _bookings = items;
+      _bookings = result.data ?? const [];
+      _error = result.message;
       _loading = false;
     });
   }
@@ -83,8 +90,17 @@ class _PackageBookingsScreenState extends State<PackageBookingsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.pkg_myTitle)),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _bookings.isEmpty
+          ? const Padding(
+              padding: EdgeInsets.all(AppTheme.spacingGutter),
+              child: SasaShimmerList(),
+            )
+          : _error != null
+              ? SasaErrorStateView(
+                  title: 'Gagal memuat booking',
+                  message: _error,
+                  onRetry: _load,
+                )
+              : _bookings.isEmpty
               ? _buildEmpty(l10n)
               : RefreshIndicator(
                   onRefresh: _load,
@@ -110,22 +126,11 @@ class _PackageBookingsScreenState extends State<PackageBookingsScreen> {
   }
 
   Widget _buildEmpty(AppLocalizations l10n) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.luggage_outlined, size: 72, color: Colors.grey.shade300),
-          const SizedBox(height: 12),
-          Text(l10n.pkg_noBookings,
-              style:
-                  const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () => context.push(AppRouter.packages),
-            child: Text(l10n.pkg_title),
-          ),
-        ],
-      ),
+    return SasaEmptyStateView(
+      icon: Icons.luggage_outlined,
+      title: l10n.pkg_noBookings,
+      actionLabel: l10n.pkg_title,
+      onAction: () => context.push(AppRouter.packages),
     );
   }
 }

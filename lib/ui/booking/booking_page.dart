@@ -89,11 +89,11 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
               );
             } else if (state is BookingResumeReady) {
               setState(() => _resumingId = null);
+              final bloc = context.read<BookingBloc>();
               await _launchResume(state.redirectUrl);
               // Muat ulang — webhook bisa mengubah pending → confirmed.
-              if (mounted) {
-                context.read<BookingBloc>().add(BookingListRequested());
-              }
+              if (!mounted) return;
+              bloc.add(BookingListRequested());
             } else if (state is BookingError) {
               setState(() => _resumingId = null);
               ScaffoldMessenger.of(context).showSnackBar(
@@ -111,6 +111,14 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
               return const Padding(
                 padding: EdgeInsets.all(AppTheme.spacingGutter),
                 child: SasaShimmerList(itemCount: 4),
+              );
+            }
+            if (state is BookingListError) {
+              return SasaErrorStateView(
+                title: 'Gagal memuat booking',
+                message: state.message,
+                onRetry: () =>
+                    context.read<BookingBloc>().add(BookingListRequested()),
               );
             }
             if (state is BookingListLoaded) {
@@ -532,6 +540,7 @@ class _PendingCountdown extends StatefulWidget {
 class _PendingCountdownState extends State<_PendingCountdown> {
   Timer? _timer;
   DateTime? _expiresAt;
+  String? _error;
   bool _loaded = false;
 
   @override
@@ -541,14 +550,24 @@ class _PendingCountdownState extends State<_PendingCountdown> {
   }
 
   Future<void> _fetch() async {
-    final info =
+    _timer?.cancel();
+    final result =
         await BookingRepository().getResumeInfo(widget.bookingId);
     if (!mounted) return;
+    if (!result.ok) {
+      setState(() {
+        _expiresAt = null;
+        _error = result.message;
+        _loaded = true;
+      });
+      return;
+    }
     DateTime? expires;
-    final raw = info?['expiresAt'];
+    final raw = result.data?['expiresAt'];
     if (raw is String) expires = DateTime.tryParse(raw)?.toLocal();
     setState(() {
       _expiresAt = expires;
+      _error = null;
       _loaded = true;
     });
     if (expires != null) {
@@ -574,6 +593,20 @@ class _PendingCountdownState extends State<_PendingCountdown> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     if (!_loaded) return const SizedBox.shrink();
+    if (_error != null) {
+      return Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(_error!,
+              style: const TextStyle(fontSize: 12, color: AppTheme.error)),
+          TextButton(
+            onPressed: _fetch,
+            child: Text(l10n.common_retry,
+                style: const TextStyle(fontSize: 12)),
+          ),
+        ],
+      );
+    }
     if (_expiresAt == null) {
       return Text(l10n.fun_noActivePayment,
           style: const TextStyle(fontSize: 12, color: AppTheme.outline));

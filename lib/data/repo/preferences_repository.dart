@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:sasacation/data/api/api_client.dart';
 
 /// F.4: repository profil travel.
@@ -5,6 +6,8 @@ import 'package:sasacation/data/api/api_client.dart';
 /// - GET /preferences/profile (auth) → agregat + alias camelCase + stats
 /// - PUT /preferences (auth) → body camelCase (budgetTier, tripTypes, ...)
 class PreferencesRepository {
+  /// `null` = profil belum ada (tampilkan quiz). Error jaringan/server dilempar
+  /// agar UI bisa bedakan "belum isi" vs "gagal memuat".
   Future<Map<String, dynamic>?> getProfile() async {
     try {
       final res = await ApiClient.get('/preferences/profile');
@@ -12,8 +15,9 @@ class PreferencesRepository {
       if (data is Map<String, dynamic>) return data;
       if (data is Map) return Map<String, dynamic>.from(data);
       return null;
-    } catch (_) {
-      return null; // fail-soft: profil kosong = tampilkan quiz
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) return null;
+      rethrow;
     }
   }
 

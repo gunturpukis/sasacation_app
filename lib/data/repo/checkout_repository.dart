@@ -2,6 +2,20 @@ import 'package:dio/dio.dart';
 import '../api/api_client.dart';
 import '../model/checkout_model.dart';
 
+class CheckoutRepoResult<T> {
+  final T? data;
+  final String? message;
+  final bool isNetworkError;
+
+  const CheckoutRepoResult.success(this.data)
+      : message = null,
+        isNetworkError = false;
+  const CheckoutRepoResult.failure(this.message, {this.isNetworkError = false})
+      : data = null;
+
+  bool get ok => message == null;
+}
+
 class CheckoutRepository {
   // Initiate checkout session
   Future<Map<String, dynamic>> initiateCheckout({
@@ -92,29 +106,56 @@ class CheckoutRepository {
   }
 
   // Get available payment methods
-  Future<List<PaymentMethod>> getPaymentMethods() async {
+  Future<CheckoutRepoResult<List<PaymentMethod>>> getPaymentMethods() async {
     try {
       final res = await ApiClient.get('/checkout/methods');
-      return (res.data['data'] as List)
-          .map((m) => PaymentMethod.fromJson(m))
-          .toList();
+      final data = res.data['data'];
+      if (data is! List) {
+        return const CheckoutRepoResult<List<PaymentMethod>>.success(<PaymentMethod>[]);
+      }
+      return CheckoutRepoResult<List<PaymentMethod>>.success(
+          data.map((m) => PaymentMethod.fromJson(m)).toList());
+    } on DioException catch (e) {
+      return CheckoutRepoResult<List<PaymentMethod>>.failure(
+        e.response?.data is Map && e.response?.data['message'] is String
+            ? e.response?.data['message'] as String
+            : 'Gagal memuat metode pembayaran. Coba lagi.',
+        isNetworkError: e.type == DioExceptionType.connectionError ||
+            e.type == DioExceptionType.connectionTimeout ||
+            e.type == DioExceptionType.sendTimeout ||
+            e.type == DioExceptionType.receiveTimeout,
+      );
     } catch (_) {
-      return [];
+      return const CheckoutRepoResult<List<PaymentMethod>>.failure(
+          'Gagal memuat metode pembayaran. Coba lagi.');
     }
   }
 
   /// F4: kartu tersimpan milik user (bisa kosong — belum pernah save).
-  Future<List<SavedPaymentMethod>> getSavedMethods() async {
+  Future<CheckoutRepoResult<List<SavedPaymentMethod>>> getSavedMethods() async {
     try {
       final res = await ApiClient.get('/payment-methods');
       final raw = res.data['data'];
-      if (raw is! List) return [];
-      return raw
-          .whereType<Map<String, dynamic>>()
-          .map(SavedPaymentMethod.fromJson)
-          .toList();
+      if (raw is! List) {
+        return const CheckoutRepoResult<List<SavedPaymentMethod>>.success(
+            <SavedPaymentMethod>[]);
+      }
+      return CheckoutRepoResult<List<SavedPaymentMethod>>.success(
+        raw.whereType<Map<String, dynamic>>().map(SavedPaymentMethod.fromJson).toList(),
+      );
+    } on DioException catch (e) {
+      return CheckoutRepoResult<List<SavedPaymentMethod>>.failure(
+        e.response?.data is Map && e.response?.data['message'] is String
+            ? e.response?.data['message'] as String
+            : 'Gagal memuat kartu tersimpan. Coba lagi.',
+        isNetworkError: e.type == DioExceptionType.connectionError ||
+            e.type == DioExceptionType.connectionTimeout ||
+            e.type == DioExceptionType.sendTimeout ||
+            e.type == DioExceptionType.receiveTimeout,
+      );
     } catch (_) {
-      return [];
+      return const CheckoutRepoResult<List<SavedPaymentMethod>>.failure(
+          'Gagal memuat kartu tersimpan. Coba lagi.');
     }
   }
 

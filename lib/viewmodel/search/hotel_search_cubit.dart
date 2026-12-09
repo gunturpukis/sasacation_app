@@ -112,7 +112,7 @@ class HotelSearchCubit extends Cubit<HotelSearchState> {
       amenities: amenities,
       clearError: true,
     ));
-    final hotels = await _repo.getHotels(
+    final result = await _repo.getHotels(
       search: query,
       minPrice: minPrice,
       maxPrice: maxPrice,
@@ -122,9 +122,11 @@ class HotelSearchCubit extends Cubit<HotelSearchState> {
     );
     emit(state._copy(
       isLoading: false,
-      allResults: hotels,
-      error: hotels.isEmpty ? 'Tidak ada hotel ditemukan untuk pencarian ini' : null,
-      clearError: hotels.isNotEmpty,
+      allResults: result.ok ? result.data ?? <HotelModel>[] : state.allResults,
+      error: !result.ok
+          ? (result.message ?? 'Gagal memuat hotel. Coba lagi.')
+          : (result.data?.isEmpty ?? true ? 'Tidak ada hotel ditemukan untuk pencarian ini' : null),
+      clearError: !result.ok ? false : (result.data?.isNotEmpty ?? false),
     ));
   }
 

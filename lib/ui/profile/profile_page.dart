@@ -240,6 +240,7 @@ import 'package:sasacation/data/model/explore_model.dart';
 import 'package:sasacation/data/repo/notification_repository.dart';
 import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/ui/widget/sasa_shimmer.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
 import 'package:sasacation/viewmodel/auth/auth_bloc.dart';
 import 'package:sasacation/viewmodel/booking/booking_bloc.dart';
@@ -287,7 +288,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           }
         },
         builder: (context, state) {
-          if (state is AuthLoading) {
+          if (state is AuthLoading || state is AuthInitial) {
             return const Padding(
               padding: EdgeInsets.all(AppTheme.spacingGutter),
               child: Column(
@@ -297,6 +298,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   SasaShimmerBox(height: 120),
                 ],
               ),
+            );
+          }
+          if (state is AuthSessionRestoreError) {
+            return SasaErrorStateView(
+              title: 'Gagal memuat profil',
+              message: state.message,
+              onRetry: () =>
+                  context.read<AuthBloc>().add(AuthProfileRequested()),
             );
           }
  

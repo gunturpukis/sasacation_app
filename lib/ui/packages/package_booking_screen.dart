@@ -248,15 +248,16 @@ class _PackageBookingScreenState extends State<PackageBookingScreen> {
             ),
             const SizedBox(height: 20),
             SizedBox(
-              height: 50,
+              height: 56,
               child: ElevatedButton(
                 onPressed: _submitting ? null : _submit,
+                style: AppTheme.heroButtonStyle,
                 child: _submitting
                     ? const SizedBox(
                         height: 20,
                         width: 20,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: AppTheme.onPrimary),
+                            strokeWidth: 2, color: AppTheme.onCta),
                       )
                     : Text(l10n.pkg_submitBooking),
               ),

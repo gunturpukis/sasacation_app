@@ -12,14 +12,37 @@ import '../model/payment_model.dart';
 /// di mockup yang datanya fiktif (lihat catatan di payment_history_screen.dart).
 class PaymentRepository {
   Future<Map<String, dynamic>> getPaymentHistory() async {
-    final res = await ApiClient.get('/payments');
-    final list = (res.data['data'] as List)
-        .map((p) => PaymentModel.fromJson(p as Map<String, dynamic>))
-        .toList();
-    return {
-      'payments': list,
-      'totalSpent': double.parse((res.data['totalSpent'] ?? 0).toString()),
-    };
+    try {
+      final res = await ApiClient.get('/payments');
+      final list = (res.data['data'] as List)
+          .map((p) => PaymentModel.fromJson(p as Map<String, dynamic>))
+          .toList();
+      return {
+        'payments': list,
+        'totalSpent': double.parse((res.data['totalSpent'] ?? 0).toString()),
+      };
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      final msg = data is Map && data['message'] is String
+          ? data['message'] as String
+          : (e.type == DioExceptionType.connectionError ||
+                  e.type == DioExceptionType.connectionTimeout ||
+                  e.type == DioExceptionType.sendTimeout ||
+                  e.type == DioExceptionType.receiveTimeout)
+              ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+              : 'Gagal memuat riwayat pembayaran.';
+      return {
+        'payments': <PaymentModel>[],
+        'totalSpent': 0.0,
+        'error': msg,
+      };
+    } catch (_) {
+      return {
+        'payments': <PaymentModel>[],
+        'totalSpent': 0.0,
+        'error': 'Gagal memuat riwayat pembayaran.',
+      };
+    }
   }
 
   /// F12: unduh invoice PDF (hanya status success, pemilik/admin — aturan
@@ -86,15 +109,45 @@ class LoyaltyInfo {
   }
 }
 
+class LoyaltyRepoResult {
+  final LoyaltyInfo? info;
+  final String? message;
+  final bool isNetworkError;
+
+  const LoyaltyRepoResult.success(this.info)
+      : message = null,
+        isNetworkError = false;
+  const LoyaltyRepoResult.failure(this.message, {this.isNetworkError = false})
+      : info = null;
+
+  bool get ok => message == null;
+}
+
 class WalletRepository {
-  Future<LoyaltyInfo?> getLoyalty() async {
+  Future<LoyaltyRepoResult> getLoyalty() async {
     try {
       final res = await ApiClient.get('/loyalty');
       final raw = res.data['data'];
-      if (raw is! Map) return null;
-      return LoyaltyInfo.fromJson(Map<String, dynamic>.from(raw));
+      if (raw is! Map) {
+        return const LoyaltyRepoResult.failure('Data loyalitas tidak tersedia');
+      }
+      return LoyaltyRepoResult.success(
+          LoyaltyInfo.fromJson(Map<String, dynamic>.from(raw)));
+    } on DioException catch (e) {
+      final isNetwork = e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.sendTimeout ||
+          e.type == DioExceptionType.receiveTimeout;
+      return LoyaltyRepoResult.failure(
+        e.response?.data is Map && e.response?.data['message'] is String
+            ? e.response?.data['message'] as String
+            : isNetwork
+                ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+                : 'Gagal memuat loyalitas. Coba lagi.',
+        isNetworkError: isNetwork,
+      );
     } catch (_) {
-      return null;
+      return const LoyaltyRepoResult.failure('Gagal memuat loyalitas. Coba lagi.');
     }
   }
 

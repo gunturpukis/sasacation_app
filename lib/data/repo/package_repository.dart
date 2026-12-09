@@ -2,12 +2,49 @@ import 'package:dio/dio.dart';
 import '../api/api_client.dart';
 import '../model/package_model.dart';
 
+/// Hasil operasi repository paket yang membedakan sukses/kosong vs kegagalan.
+///
+/// Audit P0: error jaringan/server tidak boleh disamarkan sebagai data kosong.
+class PackageRepoResult<T> {
+  final T? data;
+  final String? message;
+  final bool isNetworkError;
+
+  const PackageRepoResult.success(this.data)
+      : message = null,
+        isNetworkError = false;
+
+  const PackageRepoResult.failure(this.message, {this.isNetworkError = false})
+      : data = null;
+
+  bool get ok => message == null;
+}
+
+bool _isNetworkDioError(DioException e) {
+  return e.type == DioExceptionType.connectionError ||
+      e.type == DioExceptionType.connectionTimeout ||
+      e.type == DioExceptionType.sendTimeout ||
+      e.type == DioExceptionType.receiveTimeout ||
+      e.type == DioExceptionType.unknown;
+}
+
+String _dioMessage(DioException e, String fallback) {
+  final data = e.response?.data;
+  if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+    return data['message'] as String;
+  }
+  if (_isNetworkDioError(e)) {
+    return 'Koneksi bermasalah. Periksa jaringan Anda lalu coba lagi.';
+  }
+  return fallback;
+}
+
 /// Repository traveler-facing untuk paket travel (`/api/traveler/*`).
 ///
 /// Pemisahan dari alur hotel: endpoint, model, dan status booking berbeda.
 /// Harga/total selalu berasal dari server; client tidak menghitung tagihan.
 class PackageRepository {
-  Future<List<TravelPackage>> getPackages({
+  Future<PackageRepoResult<List<TravelPackage>>> getPackages({
     String? q,
     String? destination,
     int limit = 20,
@@ -22,28 +59,41 @@ class PackageRepository {
         'offset': offset,
       });
       final raw = res.data['data'];
-      if (raw is! List) return [];
-      return raw
+      if (raw is! List) {
+        return const PackageRepoResult.success(<TravelPackage>[]);
+      }
+      return PackageRepoResult.success(raw
           .whereType<Map>()
           .map((e) => TravelPackage.fromJson(Map<String, dynamic>.from(e)))
-          .toList();
+          .toList());
+    } on DioException catch (e) {
+      return PackageRepoResult.failure(
+        _dioMessage(e, 'Gagal memuat paket. Coba lagi.'),
+        isNetworkError: _isNetworkDioError(e),
+      );
     } catch (_) {
-      return [];
+      return const PackageRepoResult.failure('Gagal memuat paket. Coba lagi.');
     }
   }
 
-  Future<PackageDetail?> getPackage(String packageId) async {
+  Future<PackageRepoResult<PackageDetail?>> getPackage(String packageId) async {
     try {
       final res = await ApiClient.get('/traveler/packages/$packageId');
       final raw = res.data['data'];
-      if (raw is! Map) return null;
-      return PackageDetail.fromJson(Map<String, dynamic>.from(raw));
+      if (raw is! Map) return const PackageRepoResult.success(null);
+      return PackageRepoResult.success(
+          PackageDetail.fromJson(Map<String, dynamic>.from(raw)));
+    } on DioException catch (e) {
+      return PackageRepoResult.failure(
+        _dioMessage(e, 'Gagal memuat detail paket. Coba lagi.'),
+        isNetworkError: _isNetworkDioError(e),
+      );
     } catch (_) {
-      return null;
+      return const PackageRepoResult.failure('Gagal memuat detail paket. Coba lagi.');
     }
   }
 
-  Future<List<Departure>> getDepartures(
+  Future<PackageRepoResult<List<Departure>>> getDepartures(
     String packageId, {
     DateTime? from,
     DateTime? to,
@@ -57,13 +107,20 @@ class PackageRepository {
         },
       );
       final raw = res.data['data'];
-      if (raw is! List) return [];
-      return raw
+      if (raw is! List) {
+        return const PackageRepoResult.success(<Departure>[]);
+      }
+      return PackageRepoResult.success(raw
           .whereType<Map>()
           .map((e) => Departure.fromJson(Map<String, dynamic>.from(e)))
-          .toList();
+          .toList());
+    } on DioException catch (e) {
+      return PackageRepoResult.failure(
+        _dioMessage(e, 'Gagal memuat jadwal keberangkatan.'),
+        isNetworkError: _isNetworkDioError(e),
+      );
     } catch (_) {
-      return [];
+      return const PackageRepoResult.failure('Gagal memuat jadwal keberangkatan.');
     }
   }
 
@@ -106,7 +163,7 @@ class PackageRepository {
     }
   }
 
-  Future<List<PackageBooking>> getMyBookings({
+  Future<PackageRepoResult<List<PackageBooking>>> getMyBookings({
     int limit = 20,
     int offset = 0,
   }) async {
@@ -116,24 +173,38 @@ class PackageRepository {
         'offset': offset,
       });
       final raw = res.data['data'];
-      if (raw is! List) return [];
-      return raw
+      if (raw is! List) {
+        return const PackageRepoResult.success(<PackageBooking>[]);
+      }
+      return PackageRepoResult.success(raw
           .whereType<Map>()
           .map((e) => PackageBooking.fromJson(Map<String, dynamic>.from(e)))
-          .toList();
+          .toList());
+    } on DioException catch (e) {
+      return PackageRepoResult.failure(
+        _dioMessage(e, 'Gagal memuat booking. Coba lagi.'),
+        isNetworkError: _isNetworkDioError(e),
+      );
     } catch (_) {
-      return [];
+      return const PackageRepoResult.failure('Gagal memuat booking. Coba lagi.');
     }
   }
 
-  Future<PackageBookingDetail?> getMyBooking(String bookingId) async {
+  Future<PackageRepoResult<PackageBookingDetail?>> getMyBooking(
+      String bookingId) async {
     try {
       final res = await ApiClient.get('/traveler/package-bookings/$bookingId');
       final raw = res.data['data'];
-      if (raw is! Map) return null;
-      return PackageBookingDetail.fromJson(Map<String, dynamic>.from(raw));
+      if (raw is! Map) return const PackageRepoResult.success(null);
+      return PackageRepoResult.success(
+          PackageBookingDetail.fromJson(Map<String, dynamic>.from(raw)));
+    } on DioException catch (e) {
+      return PackageRepoResult.failure(
+        _dioMessage(e, 'Gagal memuat detail booking. Coba lagi.'),
+        isNetworkError: _isNetworkDioError(e),
+      );
     } catch (_) {
-      return null;
+      return const PackageRepoResult.failure('Gagal memuat detail booking. Coba lagi.');
     }
   }
 
@@ -182,36 +253,51 @@ class PackageRepository {
     }
   }
 
-  Future<List<PackagePaymentAttempt>> getPayments(String bookingId) async {
+  Future<PackageRepoResult<List<PackagePaymentAttempt>>> getPayments(
+      String bookingId) async {
     try {
       final res = await ApiClient.get(
         '/traveler/package-bookings/$bookingId/payments',
       );
       final raw = res.data['data'];
       final attempts = raw is Map ? raw['attempts'] : null;
-      if (attempts is! List) return [];
-      return attempts
+      if (attempts is! List) {
+        return const PackageRepoResult.success(<PackagePaymentAttempt>[]);
+      }
+      return PackageRepoResult.success(attempts
           .whereType<Map>()
           .map((e) =>
               PackagePaymentAttempt.fromJson(Map<String, dynamic>.from(e)))
-          .toList();
+          .toList());
+    } on DioException catch (e) {
+      return PackageRepoResult.failure(
+        _dioMessage(e, 'Gagal memuat status pembayaran.'),
+        isNetworkError: _isNetworkDioError(e),
+      );
     } catch (_) {
-      return [];
+      return const PackageRepoResult.failure('Gagal memuat status pembayaran.');
     }
   }
 
-  /// Status perjalanan (trip operations) untuk booking ini. Mengembalikan null
-  /// bila gagal; `trip` di dalamnya bisa null bila operator belum membuat trip.
-  Future<PackageBookingTrip?> getBookingTrip(String bookingId) async {
+  /// Status perjalanan (trip operations) untuk booking ini.
+  /// `data` null = tidak ada/404; kegagalan jaringan/server dibedakan lewat message.
+  Future<PackageRepoResult<PackageBookingTrip?>> getBookingTrip(
+      String bookingId) async {
     try {
       final res = await ApiClient.get(
         '/traveler/package-bookings/$bookingId/trip',
       );
       final raw = res.data['data'];
-      if (raw is! Map) return null;
-      return PackageBookingTrip.fromJson(Map<String, dynamic>.from(raw));
+      if (raw is! Map) return const PackageRepoResult.success(null);
+      return PackageRepoResult.success(
+          PackageBookingTrip.fromJson(Map<String, dynamic>.from(raw)));
+    } on DioException catch (e) {
+      return PackageRepoResult.failure(
+        _dioMessage(e, 'Gagal memuat status perjalanan.'),
+        isNetworkError: _isNetworkDioError(e),
+      );
     } catch (_) {
-      return null;
+      return const PackageRepoResult.failure('Gagal memuat status perjalanan.');
     }
   }
 }

@@ -341,25 +341,25 @@ abstract class AppLocalizations {
   /// No description provided for @auth_navBookings.
   ///
   /// In id, this message translates to:
-  /// **'Bookings'**
+  /// **'Perjalanan'**
   String get auth_navBookings;
 
   /// No description provided for @auth_navExplore.
   ///
   /// In id, this message translates to:
-  /// **'Explore'**
+  /// **'Jelajah'**
   String get auth_navExplore;
 
   /// No description provided for @auth_navHome.
   ///
   /// In id, this message translates to:
-  /// **'Home'**
+  /// **'Beranda'**
   String get auth_navHome;
 
   /// No description provided for @auth_navProfile.
   ///
   /// In id, this message translates to:
-  /// **'Profile'**
+  /// **'Profil'**
   String get auth_navProfile;
 
   /// No description provided for @auth_onboardingDescBooking.
@@ -437,7 +437,7 @@ abstract class AppLocalizations {
   /// No description provided for @common_bookNow.
   ///
   /// In id, this message translates to:
-  /// **'Book Now'**
+  /// **'Pesan sekarang'**
   String get common_bookNow;
 
   /// No description provided for @common_ok.

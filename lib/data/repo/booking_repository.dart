@@ -2,6 +2,37 @@ import 'package:dio/dio.dart';
 import '../api/api_client.dart';
 import '../model/explore_model.dart';
 
+/// Hasil repository booking hotel yang membedakan sukses-kosong vs kegagalan.
+class BookingRepoResult<T> {
+  final T? data;
+  final String? message;
+  final bool isNetworkError;
+
+  const BookingRepoResult.success(this.data)
+      : message = null,
+        isNetworkError = false;
+  const BookingRepoResult.failure(this.message, {this.isNetworkError = false})
+      : data = null;
+
+  bool get ok => message == null;
+}
+
+bool _isNetwork(DioException e) =>
+    e.type == DioExceptionType.connectionError ||
+    e.type == DioExceptionType.connectionTimeout ||
+    e.type == DioExceptionType.sendTimeout ||
+    e.type == DioExceptionType.receiveTimeout;
+
+String _message(DioException e, String fallback) {
+  final data = e.response?.data;
+  if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+    return data['message'] as String;
+  }
+  return _isNetwork(e)
+      ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+      : fallback;
+}
+
 /// Repository booking hotel (funnel OTA lama).
 ///
 /// Dipisah dari [ExploreRepository] agar tanggung jawab domain tidak
@@ -37,13 +68,22 @@ class BookingRepository {
   }
 
   // Ambil booking milik user yang sedang login
-  Future<List<BookingModel>> getMyBookings() async {
+  Future<BookingRepoResult<List<BookingModel>>> getMyBookings() async {
     try {
       final res = await ApiClient.get('/bookings/my');
-      final List data = res.data['data'];
-      return data.map((e) => BookingModel.fromJson(e)).toList();
+      final data = res.data['data'];
+      if (data is! List) {
+        return const BookingRepoResult.success(<BookingModel>[]);
+      }
+      return BookingRepoResult.success(
+          data.map((e) => BookingModel.fromJson(e)).toList());
+    } on DioException catch (e) {
+      return BookingRepoResult.failure(
+        _message(e, 'Gagal memuat booking. Coba lagi.'),
+        isNetworkError: _isNetwork(e),
+      );
     } catch (_) {
-      return [];
+      return const BookingRepoResult.failure('Gagal memuat booking. Coba lagi.');
     }
   }
 
@@ -105,13 +145,25 @@ class BookingRepository {
   }
 
   /// S1.3: info resume penuh (termasuk `expiresAt` untuk countdown).
-  /// 404 = tidak ada pembayaran aktif (null, bukan error).
-  Future<Map<String, dynamic>?> getResumeInfo(String bookingId) async {
+  /// 404 = tidak ada pembayaran aktif (success null, bukan error).
+  Future<BookingRepoResult<Map<String, dynamic>?>> getResumeInfo(
+      String bookingId) async {
     try {
       final res = await ApiClient.get('/checkout/resume/$bookingId');
-      return Map<String, dynamic>.from(res.data['data'] as Map);
+      final data = res.data['data'];
+      return BookingRepoResult.success(
+          data is Map ? Map<String, dynamic>.from(data) : null);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) {
+        return const BookingRepoResult.success(null);
+      }
+      return BookingRepoResult.failure(
+        _message(e, 'Gagal memuat info pembayaran. Coba lagi.'),
+        isNetworkError: _isNetwork(e),
+      );
     } catch (_) {
-      return null;
+      return const BookingRepoResult.failure(
+          'Gagal memuat info pembayaran. Coba lagi.');
     }
   }
 

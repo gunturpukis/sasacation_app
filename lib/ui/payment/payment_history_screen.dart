@@ -43,7 +43,9 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
   List<PaymentModel> _payments = [];
   double _totalSpent = 0;
   LoyaltyInfo? _loyalty;
+  String? _loyaltyError;
   bool _loading = true;
+  String? _error;
 
   @override
   void initState() {
@@ -52,14 +54,22 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     final result = await _repo.getPaymentHistory();
-    final loyalty = await _walletRepo.getLoyalty();
+    final error = result['error'] as String?;
+    final loyaltyResult = error == null
+        ? await _walletRepo.getLoyalty()
+        : const LoyaltyRepoResult.failure('Gagal memuat riwayat pembayaran');
     if (!mounted) return;
     setState(() {
       _payments = result['payments'] as List<PaymentModel>;
       _totalSpent = result['totalSpent'] as double;
-      _loyalty = loyalty;
+      _loyalty = loyaltyResult.ok ? loyaltyResult.info : null;
+      _loyaltyError = loyaltyResult.ok ? null : loyaltyResult.message;
+      _error = error;
       _loading = false;
     });
   }
@@ -264,6 +274,12 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
               padding: EdgeInsets.all(AppTheme.spacingGutter),
               child: SasaShimmerList(itemCount: 4),
             )
+          : _error != null
+          ? SasaErrorStateView(
+              title: 'Gagal memuat riwayat pembayaran',
+              message: _error,
+              onRetry: _load,
+            )
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView(
@@ -271,7 +287,15 @@ class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
                 children: [
                   // F9: Travel Pass loyalitas — ID member + tier + poin,
                   // semuanya dari GET /loyalty. Tanpa nomor kartu palsu.
-                  if (_loyalty != null) ...[
+                  if (_loyaltyError != null) ...[
+                    SasaErrorStateView(
+                      title: 'Gagal memuat loyalitas',
+                      message: _loyaltyError!,
+                      onRetry: _load,
+                    ),
+                    const SizedBox(height: 16),
+                  ]
+                  else if (_loyalty != null) ...[
                     _loyaltyCard(context, _loyalty!),
                     const SizedBox(height: 14),
                     SizedBox(

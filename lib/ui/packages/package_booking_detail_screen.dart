@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:sasacation/route/approuter.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/package_model.dart';
 import 'package:sasacation/data/repo/package_repository.dart';
@@ -27,6 +29,7 @@ class _PackageBookingDetailScreenState
   bool _paying = false;
   PackageBookingDetail? _detail;
   PackageBookingTrip? _tripInfo;
+  String? _error;
 
   @override
   void initState() {
@@ -53,13 +56,17 @@ class _PackageBookingDetailScreenState
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final detail = await _repo.getMyBooking(widget.bookingId);
-    final tripInfo = await _repo.getBookingTrip(widget.bookingId);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    final result = await _repo.getMyBooking(widget.bookingId);
+    final tripResult = await _repo.getBookingTrip(widget.bookingId);
     if (!mounted) return;
     setState(() {
-      _detail = detail;
-      _tripInfo = tripInfo;
+      _detail = result.data;
+      _tripInfo = tripResult.data;
+      _error = result.message;
       _loading = false;
     });
   }
@@ -171,7 +178,10 @@ class _PackageBookingDetailScreenState
             )
           : detail == null
               ? SasaErrorStateView(
-                  title: l10n.pkg_notFound,
+                  title: _error ?? l10n.pkg_notFound,
+                  message: _error != null
+                      ? null
+                      : 'Booking tidak ditemukan atau tidak dapat diakses.',
                   onRetry: _load,
                 )
               : RefreshIndicator(
@@ -193,6 +203,18 @@ class _PackageBookingDetailScreenState
                       ],
                       const SizedBox(height: 20),
                       _buildMoney(context, l10n, detail.booking),
+                      if (detail.booking.status == 'confirmed') ...[
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          height: 52,
+                          child: ElevatedButton.icon(
+                            onPressed: () =>
+                                context.push(AppRouter.eVoucher, extra: detail),
+                            icon: const Icon(Icons.qr_code_2_rounded),
+                            label: const Text('Lihat E-Voucher & Tiket'),
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 20),
                       _SectionTitle(l10n.pkg_participantsTitle),
                       const SizedBox(height: 8),

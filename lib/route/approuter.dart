@@ -29,6 +29,7 @@ import 'package:sasacation/ui/packages/package_booking_detail_screen.dart';
 import 'package:sasacation/ui/packages/package_booking_screen.dart';
 import 'package:sasacation/ui/packages/package_bookings_screen.dart';
 import 'package:sasacation/ui/packages/package_detail_screen.dart';
+import 'package:sasacation/ui/booking/e_voucher_screen.dart';
 import 'package:sasacation/ui/packages/package_list_screen.dart';
 import 'package:sasacation/ui/search/search_results_page.dart';
 import 'package:sasacation/ui/sustainibility/sustainibility_screen.dart';
@@ -69,6 +70,7 @@ class AppRouter {
   // Checkout flow
   static const String checkout = '/checkout';
   static const String bookingConfirm = '/booking-confirm';
+  static const String eVoucher = '/booking/e-voucher';
   // AI
   static const String aiChat = '/ai-chat';
   static const String smartSearch = '/smart-search';
@@ -230,6 +232,16 @@ class Routes {
         builder: (_, state) => PackageBookingDetailScreen(
           bookingId: state.pathParameters['id']!,
         ),
+      ),
+      GoRoute(
+        path: AppRouter.eVoucher,
+        builder: (_, state) {
+          final detail = state.extra as PackageBookingDetail?;
+          if (detail == null) {
+            return const _MissingExtraScreen(message: 'Data booking tidak ditemukan.');
+          }
+          return EVoucherScreen(detail: detail);
+        },
       ),
       GoRoute(
         path: AppRouter.tripPlanResult,

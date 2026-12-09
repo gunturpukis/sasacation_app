@@ -23,6 +23,13 @@ class AuthError extends AuthState {
   AuthError({required this.message});
 }
 
+// Session exists locally but profile restore failed (network/server), so the
+// user must NOT be treated as logged-out. Router still sees SessionStore login.
+class AuthSessionRestoreError extends AuthState {
+  final String message;
+  AuthSessionRestoreError({required this.message});
+}
+
 // Profile updated
 class AuthProfileUpdated extends AuthState {
   final UserModel user;
