@@ -1,6 +1,27 @@
 import 'package:dio/dio.dart';
 import '../api/api_client.dart';
 import '../model/ai_model.dart';
+
+bool _isNetwork(DioException e) =>
+    e.type == DioExceptionType.connectionError ||
+    e.type == DioExceptionType.connectionTimeout ||
+    e.type == DioExceptionType.sendTimeout ||
+    e.type == DioExceptionType.receiveTimeout;
+
+bool _isTimeout(DioException e) =>
+    e.type == DioExceptionType.receiveTimeout ||
+    e.type == DioExceptionType.sendTimeout;
+
+String _msg(DioException e, String fallback) {
+  final data = e.response?.data;
+  if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+    return data['message'] as String;
+  }
+  if (_isNetwork(e)) {
+    return 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.';
+  }
+  return fallback;
+}
  
 class AiRepository {
   // ─── 1. Chat ─────────────────────────────────────────────────────────────
@@ -27,25 +48,34 @@ class AiRepository {
           // timeout di 220s, itu sinyal composer perlu dioptimalkan
           // (num_predict/topK diperkecil), bukan sekadar naikkan timeout lagi.
           timeout: const Duration(seconds: 220));
+      final data = res.data['data'];
+      if (data is! Map) {
+        return {'success': false, 'message': 'Respons AI tidak valid. Coba lagi.'};
+      }
+      final reply = data['reply'];
+      if (reply is! String || reply.trim().isEmpty) {
+        return {'success': false, 'message': 'Respons AI tidak valid. Coba lagi.'};
+      }
       return {
         'success': true,
-        'reply': res.data['data']['reply'] as String,
+        'reply': reply,
         // null kalau guest (backend tidak buat sesi untuk user belum login)
-        'sessionId': res.data['data']['sessionId'] as String?,
+        'sessionId': data['sessionId'] as String?,
         // Terisi kalau backend mendeteksi intent trip-planning dari pesan ini
         // dan langsung menjalankan Agent Workflow (lihat aiController.js #4)
-        'tripPlan': res.data['data']['tripPlan'] != null
-            ? TripPlan.fromJson(res.data['data']['tripPlan'] as Map<String, dynamic>)
+        'tripPlan': data['tripPlan'] is Map
+            ? TripPlan.fromJson(Map<String, dynamic>.from(data['tripPlan'] as Map))
             : null,
       };
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.type == DioExceptionType.receiveTimeout ||
-                e.type == DioExceptionType.sendTimeout
+        'message': _isTimeout(e)
             ? 'AI sedang lama merespons (timeout). Coba lagi sebentar lagi.'
-            : (e.response?.data?['message'] ?? 'AI tidak tersedia saat ini'),
+            : _msg(e, 'AI tidak tersedia saat ini'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'AI tidak tersedia saat ini'};
     }
   }
  
@@ -60,17 +90,27 @@ class AiRepository {
       if (data == null) {
         return {'success': true, 'sessionId': null, 'messages': <ChatMessage>[]};
       }
-      final messages = (data['messages'] as List)
-          .map((m) => ChatMessage.fromJson(m as Map<String, dynamic>))
+      if (data is! Map) {
+        return {'success': false, 'sessionId': null, 'messages': <ChatMessage>[]};
+      }
+      final rawMessages = data['messages'];
+      if (rawMessages is! List) {
+        return {'success': false, 'sessionId': null, 'messages': <ChatMessage>[]};
+      }
+      final messages = rawMessages
+          .whereType<Map>()
+          .map((m) => ChatMessage.fromJson(Map<String, dynamic>.from(m)))
           .toList();
       return {
         'success': true,
-        'sessionId': data['sessionId'] as String,
+        'sessionId': data['sessionId'] as String?,
         'messages': messages,
       };
-    } on DioException catch (_) {
+    } on DioException {
       // Gagal restore (offline, belum login, dll) → bukan fatal, AiBloc
       // cukup mulai dari AiInitial seperti biasa
+      return {'success': false, 'sessionId': null, 'messages': <ChatMessage>[]};
+    } catch (_) {
       return {'success': false, 'sessionId': null, 'messages': <ChatMessage>[]};
     }
   }
@@ -80,18 +120,23 @@ class AiRepository {
     try {
       final res = await ApiClient.post('/ai/search',
           data: {'query': query}, timeout: const Duration(seconds: 60));
+      final data = res.data['data'];
+      if (data is! Map) {
+        return {'success': false, 'message': 'Respons pencarian AI tidak valid.'};
+      }
       return {
         'success': true,
-        'result': SmartSearchResult.fromJson(res.data['data']),
+        'result': SmartSearchResult.fromJson(Map<String, dynamic>.from(data)),
       };
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.type == DioExceptionType.receiveTimeout ||
-                e.type == DioExceptionType.sendTimeout
+        'message': _isTimeout(e)
             ? 'AI sedang lama merespons (timeout). Coba lagi sebentar lagi.'
-            : (e.response?.data?['message'] ?? 'Search gagal'),
+            : _msg(e, 'Search gagal. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Search gagal. Coba lagi.'};
     }
   }
  
@@ -113,15 +158,22 @@ class AiRepository {
         'price': ?price,
         'rating': ?rating,
       });
+      final data = res.data['data'];
+      final description = data is Map ? data['description'] : null;
+      if (description is! String || description.trim().isEmpty) {
+        return {'success': false, 'message': 'Respons deskripsi AI tidak valid.'};
+      }
       return {
         'success': true,
-        'description': res.data['data']['description'] as String,
+        'description': description,
       };
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.response?.data?['message'] ?? 'Gagal generate deskripsi',
+        'message': _msg(e, 'Gagal generate deskripsi. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal generate deskripsi. Coba lagi.'};
     }
   }
  
@@ -146,19 +198,23 @@ class AiRepository {
           // Terukur bisa 120-150 detik+ pada Ollama lokal (CPU/GPU consumer),
           // kasih ruang timeout paling lega.
           timeout: const Duration(seconds: 180));
+      final data = res.data['data'];
+      if (data is! Map) {
+        return {'success': false, 'message': 'Respons trip plan tidak valid.'};
+      }
       return {
         'success': true,
-        'plan': TripPlan.fromJson(res.data['data']),
+        'plan': TripPlan.fromJson(Map<String, dynamic>.from(data)),
       };
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.type == DioExceptionType.receiveTimeout ||
-                e.type == DioExceptionType.sendTimeout
+        'message': _isTimeout(e)
             ? 'AI sedang lama merespons (timeout). Coba kurangi durasi trip atau coba lagi.'
-            : (e.response?.data?['message'] ?? 'Gagal membuat trip plan'),
+            : _msg(e, 'Gagal membuat trip plan. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal membuat trip plan. Coba lagi.'};
     }
   }
 }
- 

@@ -145,9 +145,24 @@ class NotificationRepository {
         'title': title ?? 'Test Notifikasi Sasacation',
         'body': body ?? 'Ini pesan test push notification 🌴',
       });
-      return {'success': true, 'message': res.data['message']};
+      final data = res.data;
+      final message = data is Map && data['message'] is String
+          ? data['message'] as String
+          : 'Notifikasi test dikirim.';
+      return {'success': true, 'message': message};
     } on DioException catch (e) {
-      return {'success': false, 'message': e.response?.data?['message'] ?? 'Gagal mengirim test notification'};
+      final data = e.response?.data;
+      final msg = (data is Map && data['message'] is String)
+          ? data['message'] as String
+          : (e.type == DioExceptionType.connectionError ||
+                  e.type == DioExceptionType.connectionTimeout ||
+                  e.type == DioExceptionType.sendTimeout ||
+                  e.type == DioExceptionType.receiveTimeout)
+              ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+              : 'Gagal mengirim test notification. Coba lagi.';
+      return {'success': false, 'message': msg};
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal mengirim test notification. Coba lagi.'};
     }
   }
 }
