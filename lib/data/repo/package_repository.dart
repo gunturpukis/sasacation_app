@@ -80,10 +80,16 @@ class PackageRepository {
     try {
       final res = await ApiClient.get('/traveler/packages/$packageId');
       final raw = res.data['data'];
-      if (raw is! Map) return const PackageRepoResult.success(null);
+      if (raw == null) return const PackageRepoResult.success(null);
+      if (raw is! Map) {
+        return const PackageRepoResult.failure('Format data paket tidak valid.');
+      }
       return PackageRepoResult.success(
           PackageDetail.fromJson(Map<String, dynamic>.from(raw)));
     } on DioException catch (e) {
+      if (e.response?.statusCode == 404) {
+        return const PackageRepoResult.success(null);
+      }
       return PackageRepoResult.failure(
         _dioMessage(e, 'Gagal memuat detail paket. Coba lagi.'),
         isNetworkError: _isNetworkDioError(e),
@@ -158,8 +164,10 @@ class PackageRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.response?.data?['message'] ?? 'Gagal membuat booking paket',
+        'message': _dioMessage(e, 'Gagal membuat booking paket. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal membuat booking paket. Coba lagi.'};
     }
   }
 
@@ -174,7 +182,7 @@ class PackageRepository {
       });
       final raw = res.data['data'];
       if (raw is! List) {
-        return const PackageRepoResult.success(<PackageBooking>[]);
+        return const PackageRepoResult.failure('Format data booking paket tidak valid.');
       }
       return PackageRepoResult.success(raw
           .whereType<Map>()
@@ -195,10 +203,16 @@ class PackageRepository {
     try {
       final res = await ApiClient.get('/traveler/package-bookings/$bookingId');
       final raw = res.data['data'];
-      if (raw is! Map) return const PackageRepoResult.success(null);
+      if (raw == null) return const PackageRepoResult.success(null);
+      if (raw is! Map) {
+        return const PackageRepoResult.failure('Format data booking paket tidak valid.');
+      }
       return PackageRepoResult.success(
           PackageBookingDetail.fromJson(Map<String, dynamic>.from(raw)));
     } on DioException catch (e) {
+      if (e.response?.statusCode == 404) {
+        return const PackageRepoResult.success(null);
+      }
       return PackageRepoResult.failure(
         _dioMessage(e, 'Gagal memuat detail booking. Coba lagi.'),
         isNetworkError: _isNetworkDioError(e),
@@ -221,9 +235,10 @@ class PackageRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message':
-            e.response?.data?['message'] ?? 'Gagal membatalkan booking paket',
+        'message': _dioMessage(e, 'Gagal membatalkan booking paket. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal membatalkan booking paket. Coba lagi.'};
     }
   }
 
@@ -235,21 +250,21 @@ class PackageRepository {
         '/traveler/package-bookings/$bookingId/payment-intents',
       );
       final raw = res.data['data'];
+      if (raw is! Map) {
+        return {'success': false, 'message': 'Respons pembayaran paket tidak valid.'};
+      }
       return {
         'success': true,
-        'attempt': raw is Map
-            ? PackagePaymentAttempt.fromJson(
-                Map<String, dynamic>.from(raw),
-              )
-            : null,
+        'attempt': PackagePaymentAttempt.fromJson(Map<String, dynamic>.from(raw)),
         'message': res.data['message'],
       };
     } on DioException catch (e) {
       return {
         'success': false,
-        'message':
-            e.response?.data?['message'] ?? 'Gagal membuat pembayaran paket',
+        'message': _dioMessage(e, 'Gagal membuat pembayaran paket. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal membuat pembayaran paket. Coba lagi.'};
     }
   }
 
@@ -262,7 +277,7 @@ class PackageRepository {
       final raw = res.data['data'];
       final attempts = raw is Map ? raw['attempts'] : null;
       if (attempts is! List) {
-        return const PackageRepoResult.success(<PackagePaymentAttempt>[]);
+        return const PackageRepoResult.failure('Format data pembayaran paket tidak valid.');
       }
       return PackageRepoResult.success(attempts
           .whereType<Map>()
@@ -288,10 +303,16 @@ class PackageRepository {
         '/traveler/package-bookings/$bookingId/trip',
       );
       final raw = res.data['data'];
-      if (raw is! Map) return const PackageRepoResult.success(null);
+      if (raw == null) return const PackageRepoResult.success(null);
+      if (raw is! Map) {
+        return const PackageRepoResult.failure('Format data perjalanan tidak valid.');
+      }
       return PackageRepoResult.success(
           PackageBookingTrip.fromJson(Map<String, dynamic>.from(raw)));
     } on DioException catch (e) {
+      if (e.response?.statusCode == 404) {
+        return const PackageRepoResult.success(null);
+      }
       return PackageRepoResult.failure(
         _dioMessage(e, 'Gagal memuat status perjalanan.'),
         isNetworkError: _isNetworkDioError(e),
