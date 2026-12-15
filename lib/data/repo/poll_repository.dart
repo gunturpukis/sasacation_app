@@ -42,6 +42,18 @@ class PollRepository {
     }
   }
 
+  String _msg(DioException e, String fallback) {
+    final data = e.response?.data;
+    if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+      return data['message'] as String;
+    }
+    final isNetwork = e.type == DioExceptionType.connectionError ||
+        e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout;
+    return isNetwork ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.' : fallback;
+  }
+
   /// Vote (pindah pilihan = ganti). Kembalikan poll terbaru untuk render
   /// ulang, atau pesan error.
   Future<Map<String, dynamic>> vote({
@@ -52,13 +64,12 @@ class PollRepository {
       final res = await ApiClient.post('/polls/$pollId/vote',
           data: {'optionId': optionId});
       final poll = _parse(res.data['data']);
-      if (poll == null) return {'success': false, 'message': 'Respons tak dikenal'};
+      if (poll == null) return {'success': false, 'message': 'Respons polling tidak valid.'};
       return {'success': true, 'poll': poll};
     } on DioException catch (e) {
-      return {
-        'success': false,
-        'message': e.response?.data?['message'] ?? 'Gagal memberikan suara',
-      };
+      return {'success': false, 'message': _msg(e, 'Gagal memberikan suara. Coba lagi.')};
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal memberikan suara. Coba lagi.'};
     }
   }
 }

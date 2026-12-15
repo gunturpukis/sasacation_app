@@ -42,6 +42,18 @@ class GroupRepository {
     }
   }
 
+  String _msg(DioException e, String fallback) {
+    final data = e.response?.data;
+    if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+      return data['message'] as String;
+    }
+    final isNetwork = e.type == DioExceptionType.connectionError ||
+        e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout;
+    return isNetwork ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.' : fallback;
+  }
+
   Future<Map<String, dynamic>> createGroup({
     required String name,
     String? destination,
@@ -56,14 +68,13 @@ class GroupRepository {
       });
       final group = _parse(res.data['data']);
       if (group == null) {
-        return {'success': false, 'message': 'Respons tak dikenal'};
+        return {'success': false, 'message': 'Respons grup tidak valid.'};
       }
       return {'success': true, 'group': group};
     } on DioException catch (e) {
-      return {
-        'success': false,
-        'message': e.response?.data?['message'] ?? 'Gagal membuat grup',
-      };
+      return {'success': false, 'message': _msg(e, 'Gagal membuat grup. Coba lagi.')};
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal membuat grup. Coba lagi.'};
     }
   }
 
@@ -82,11 +93,9 @@ class GroupRepository {
       });
       return {'success': true};
     } on DioException catch (e) {
-      return {
-        'success': false,
-        'message':
-            e.response?.data?['message'] ?? 'Gagal menambah pengeluaran',
-      };
+      return {'success': false, 'message': _msg(e, 'Gagal menambah pengeluaran. Coba lagi.')};
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal menambah pengeluaran. Coba lagi.'};
     }
   }
 
@@ -98,11 +107,9 @@ class GroupRepository {
       await ApiClient.delete('/groups/$groupId/expenses/$expenseId');
       return {'success': true};
     } on DioException catch (e) {
-      return {
-        'success': false,
-        'message':
-            e.response?.data?['message'] ?? 'Gagal menghapus pengeluaran',
-      };
+      return {'success': false, 'message': _msg(e, 'Gagal menghapus pengeluaran. Coba lagi.')};
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal menghapus pengeluaran. Coba lagi.'};
     }
   }
 }

@@ -67,6 +67,16 @@ class SettingsRepository {
     }
   }
 
+  String _msg(DioException e, String fallback) {
+    final data = e.response?.data;
+    if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+      return data['message'] as String;
+    }
+    return _isNetwork(e)
+        ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+        : fallback;
+  }
+
   /// Update parsial — hanya field non-null yang dikirim.
   Future<Map<String, dynamic>> updateSettings({
     bool? pushEnabled,
@@ -80,8 +90,8 @@ class SettingsRepository {
           'ai_personalization': aiPersonalization,
         if (language != null) 'language': language,
       });
-      final data =
-          Map<String, dynamic>.from(res.data['data'] as Map? ?? {});
+      final raw = res.data['data'];
+      final data = raw is Map ? Map<String, dynamic>.from(raw) : <String, dynamic>{};
       if (aiPersonalization != null) {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setBool(localAiKey, aiPersonalization);
@@ -94,9 +104,10 @@ class SettingsRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message':
-            e.response?.data?['message'] ?? 'Gagal menyimpan pengaturan',
+        'message': _msg(e, 'Gagal menyimpan pengaturan. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal menyimpan pengaturan. Coba lagi.'};
     }
   }
 
@@ -115,9 +126,10 @@ class SettingsRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message':
-            e.response?.data?['message'] ?? 'Gagal mengubah password',
+        'message': _msg(e, 'Gagal mengubah password. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal mengubah password. Coba lagi.'};
     }
   }
 }

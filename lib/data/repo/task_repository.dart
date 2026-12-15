@@ -25,6 +25,18 @@ class TaskRepository {
         .toList();
   }
 
+  String _msg(DioException e, String fallback) {
+    final data = e.response?.data;
+    if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+      return data['message'] as String;
+    }
+    final isNetwork = e.type == DioExceptionType.connectionError ||
+        e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout;
+    return isNetwork ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.' : fallback;
+  }
+
   Future<Map<String, dynamic>> createTask({
     required String title,
     required String kind,
@@ -40,8 +52,10 @@ class TaskRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.response?.data?['message'] ?? 'Gagal membuat task',
+        'message': _msg(e, 'Gagal membuat task. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal membuat task. Coba lagi.'};
     }
   }
 
@@ -49,6 +63,8 @@ class TaskRepository {
     try {
       await ApiClient.patch('/tasks/$id/done', data: {'done': done});
       return true;
+    } on DioException {
+      return false;
     } catch (_) {
       return false;
     }
@@ -58,6 +74,8 @@ class TaskRepository {
     try {
       await ApiClient.delete('/tasks/$id');
       return true;
+    } on DioException {
+      return false;
     } catch (_) {
       return false;
     }
