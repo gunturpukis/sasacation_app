@@ -163,17 +163,21 @@ class DestinationDetailScreen extends StatelessWidget {
                               l10n.fun_ratingReviews(
                                   item.rating.toStringAsFixed(1),
                                   item.reviewCount),
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 12),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelSmall
+                                  ?.copyWith(color: Colors.white),
                             ),
                           ],
                         ),
                         const SizedBox(height: 6),
                         Text(item.name,
-                            style: const TextStyle(
-                                fontSize: 26,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white)),
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineMedium
+                                ?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white)),
                         const SizedBox(height: 2),
                         Row(
                           children: [
@@ -182,8 +186,10 @@ class DestinationDetailScreen extends StatelessWidget {
                             const SizedBox(width: 2),
                             Expanded(
                               child: Text(item.location,
-                                  style: const TextStyle(
-                                      color: Colors.white70, fontSize: 13)),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(color: Colors.white70)),
                             ),
                           ],
                         ),
@@ -192,7 +198,7 @@ class DestinationDetailScreen extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
+              ),
             leading: Padding(
               padding: const EdgeInsets.only(left: 12),
               child: GlassIconButton(
@@ -415,7 +421,6 @@ class DestinationDetailScreen extends StatelessWidget {
           ),
         ],
       ),
-
       // ── Fixed booking bar (Stitch) ───────────────────────────────
       bottomNavigationBar: Container(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
@@ -441,20 +446,18 @@ class DestinationDetailScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     item.price > 0
-                        ? MoneyText(item.price,
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w700,
-                              color: AppTheme.primary,
-                            ))
-                        : Text(
-                            l10n.fun_freeLabel,
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w700,
-                              color: AppTheme.primary,
-                            ),
-                          ),
+                    ? MoneyText(item.price,
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.primary,
+                        ))
+                    : Text(
+                        l10n.fun_freeLabel,
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.primary,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -467,8 +470,7 @@ class DestinationDetailScreen extends StatelessWidget {
                     _isRestaurant
                         ? l10n.fun_reserveAction
                         : l10n.fun_directionsAction,
-                    style: const TextStyle(
-                        fontSize: 16,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.w600,
                         color: AppTheme.onCta),
                   ),
@@ -541,8 +543,7 @@ class _ExperienceIndicator extends StatelessWidget {
               Text(title,
                   style: Theme.of(context).textTheme.labelSmall),
               Text(subtitle,
-                  style: const TextStyle(
-                      fontSize: 13, fontWeight: FontWeight.w700)),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
             ],
           ),
         ],
@@ -658,18 +659,17 @@ class _InfoMoneyRow extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             '$label:  ',
-            style: const TextStyle(
-                color: AppTheme.onSurfaceVariant, fontSize: 14),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.onSurfaceVariant),
           ),
           Expanded(
             child: usd > 0
                 ? MoneyText(usd,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w500, fontSize: 14))
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500))
                 : Text(
                     emptyText,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w500, fontSize: 14),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500),
                   ),
           ),
         ],
@@ -699,14 +699,12 @@ class _InfoRow extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             '$label:  ',
-            style: const TextStyle(
-                color: AppTheme.onSurfaceVariant, fontSize: 14),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.onSurfaceVariant),
           ),
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(
-                  fontWeight: FontWeight.w500, fontSize: 14),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
             ),
           ),
         ],

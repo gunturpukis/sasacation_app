@@ -53,14 +53,15 @@ class BookingConfirmScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     Text(
                       l10n.fun_paymentSuccessTitle,
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       l10n.fun_paymentSuccessSub,
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white.withOpacity(0.85), fontSize: 14),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Colors.white.withOpacity(0.85)),
                     ),
                   ],
                 ),
@@ -82,15 +83,15 @@ class BookingConfirmScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(l10n.fun_bookingCodeLabel,
-                              style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                  color: Colors.grey.shade600)),
                           const SizedBox(height: 6),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
                                 result.bookingCode,
-                                style: const TextStyle(
-                                    fontSize: 26,
+                                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                                     fontWeight: FontWeight.bold,
                                     letterSpacing: 3,
                                     color: AppTheme.primaryColor),
@@ -108,7 +109,8 @@ class BookingConfirmScreen extends StatelessWidget {
                             ],
                           ),
                           Text(l10n.fun_saveCodeHint,
-                              style: TextStyle(color: Colors.grey.shade500, fontSize: 11)),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                  color: Colors.grey.shade500)),
                         ],
                       ),
                     ),
@@ -148,7 +150,7 @@ class BookingConfirmScreen extends StatelessWidget {
                         onPressed: () => context.go(AppRouter.home),
                         icon: const Icon(Icons.home_outlined),
                         label: Text(l10n.fun_backToHome,
-                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 15),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -162,7 +164,7 @@ class BookingConfirmScreen extends StatelessWidget {
                         onPressed: () => context.push(AppRouter.myBookings),
                         icon: const Icon(Icons.bookmark_outlined),
                         label: Text(l10n.fun_viewAllBookings,
-                            style: const TextStyle(fontSize: 15)),
+                            style: Theme.of(context).textTheme.bodySmall),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 15),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),

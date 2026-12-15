@@ -60,7 +60,7 @@ class PackageRepository {
       });
       final raw = res.data['data'];
       if (raw is! List) {
-        return const PackageRepoResult.success(<TravelPackage>[]);
+        return const PackageRepoResult.failure('Format data paket tidak valid.');
       }
       return PackageRepoResult.success(raw
           .whereType<Map>()
@@ -108,7 +108,7 @@ class PackageRepository {
       );
       final raw = res.data['data'];
       if (raw is! List) {
-        return const PackageRepoResult.success(<Departure>[]);
+        return const PackageRepoResult.failure('Format data jadwal tidak valid.');
       }
       return PackageRepoResult.success(raw
           .whereType<Map>()

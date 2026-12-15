@@ -140,10 +140,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 onSelected: (_) => setState(() => _filter = cat),
                 selectedColor: AppTheme.primary,
                 backgroundColor: AppTheme.surfaceContainer,
-                labelStyle: TextStyle(
+                labelStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: selected ? AppTheme.onPrimary : AppTheme.onSurfaceVariant,
                   fontWeight: FontWeight.w600,
-                  fontSize: 12,
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppTheme.radiusPill),
@@ -182,12 +181,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Widget _groupHeader(String label) {
     return Padding(
       padding: const EdgeInsets.only(top: 12, bottom: 8),
-      child: Text(label.toUpperCase(),
-          style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.6,
-              color: AppTheme.outline)),
+          child: Text(label.toUpperCase(),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.6,
+                  color: AppTheme.outline)),
     );
   }
 
@@ -296,14 +294,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       children: [
                         Expanded(
                           child: Text(n.title,
-                              style: TextStyle(
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                   fontWeight: n.isRead ? FontWeight.w600 : FontWeight.w700,
-                                  fontSize: 14)),
+                                  color: AppTheme.onSurface)),
                         ),
                         const SizedBox(width: 8),
                         Text(_categoryFor(context, n.type),
-                            style: const TextStyle(
-                                fontSize: 11,
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(
                                 fontWeight: FontWeight.w700,
                                 color: AppTheme.primary)),
                       ],
@@ -312,7 +309,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     Text(n.body, style: Theme.of(context).textTheme.bodyMedium),
                     const SizedBox(height: 6),
                     Text(_timeAgo(context, n.createdAt),
-                        style: const TextStyle(fontSize: 11, color: AppTheme.outline)),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.outline)),
                     // Tombol aksi backend (F7+): hanya bila route terpetakan.
                     if (_actionFor(context, n) case (label: final label, path: final path))
                       Padding(

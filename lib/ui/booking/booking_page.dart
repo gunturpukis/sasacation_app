@@ -223,9 +223,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                   children: [
                     Expanded(
                       child: Text(booking.hotelName,
-                          style: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold),
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                           overflow: TextOverflow.ellipsis),
                     ),
                     Container(
@@ -237,19 +235,17 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                             BorderRadius.circular(20),
                       ),
                       child: Text(statusLabel,
-                          style: TextStyle(
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
                               color: statusColor,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 12)),
+                              fontWeight: FontWeight.w600)),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(l10n.fun_bookingCodeWith(booking.bookingCode),
-                    style: TextStyle(
-                        fontSize: 12,
-                        color: AppTheme.textTertiary,
-                        letterSpacing: 1)),
+                    Text(l10n.fun_bookingCodeWith(booking.bookingCode),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: AppTheme.textTertiary,
+                            letterSpacing: 1)),
                 // S1.3: countdown kedaluwarsa pembayaran (dari expiresAt
                 // resume aktif). Tanpa info = tidak tampil (jujur).
                 if (booking.isPending) ...[
@@ -261,23 +257,22 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                   const Icon(Icons.calendar_today,
                       size: 14, color: AppTheme.outline),
                   const SizedBox(width: 8),
-                  Text(
-                    '${fmt.format(booking.checkIn)} → ${fmt.format(booking.checkOut)}',
-                    style: TextStyle(
-                        color: AppTheme.onSurfaceVariant,
-                        fontSize: 13),
-                  ),
+                    Text(
+                      '${fmt.format(booking.checkIn)} → ${fmt.format(booking.checkOut)}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppTheme.onSurfaceVariant),
+                    ),
                 ]),
                 const SizedBox(height: 6),
                 Row(children: [
                   const Icon(Icons.nights_stay_outlined,
                       size: 14, color: AppTheme.outline),
                   const SizedBox(width: 8),
-                  Text(
-                      l10n.fun_staySummary(booking.nights, booking.guestCount),
-                      style: TextStyle(
-                          color: AppTheme.onSurfaceVariant,
-                          fontSize: 13)),
+                    Text(
+                        l10n.fun_staySummary(booking.nights, booking.guestCount),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: AppTheme.onSurfaceVariant),
+                    ),
                 ]),
                 const SizedBox(height: 10),
                 Row(
@@ -289,14 +284,12 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                       children: [
                         Text(
                           '${l10n.fun_totalLabel} ',
-                          style: const TextStyle(
-                              fontSize: 16,
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.bold,
                               color: AppTheme.primaryColor),
                         ),
                         MoneyText(booking.totalPrice,
-                            style: const TextStyle(
-                                fontSize: 16,
+                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: AppTheme.primaryColor)),
                       ],
@@ -318,9 +311,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                                 horizontal: 18, vertical: 10),
                           ),
                           textStyle: WidgetStateProperty.all(
-                            const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700),
+                            Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),
                           ),
                         ),
                         child: _resumingId == booking.id
@@ -598,25 +589,24 @@ class _PendingCountdownState extends State<_PendingCountdown> {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(_error!,
-              style: const TextStyle(fontSize: 12, color: AppTheme.error)),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.error)),
           TextButton(
             onPressed: _fetch,
             child: Text(l10n.common_retry,
-                style: const TextStyle(fontSize: 12)),
+                style: Theme.of(context).textTheme.labelSmall),
           ),
         ],
       );
     }
     if (_expiresAt == null) {
       return Text(l10n.fun_noActivePayment,
-          style: const TextStyle(fontSize: 12, color: AppTheme.outline));
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.outline));
     }
     final remaining = _expiresAt!.difference(DateTime.now());
     if (remaining.isNegative) {
       return Text(
           l10n.fun_paymentExpired,
-          style: const TextStyle(
-              fontSize: 12,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppTheme.error,
               fontWeight: FontWeight.w600));
     }
@@ -633,8 +623,7 @@ class _PendingCountdownState extends State<_PendingCountdown> {
               size: 14, color: AppTheme.secondary),
           const SizedBox(width: 6),
           Text(l10n.fun_payWithin(_format(remaining)),
-              style: const TextStyle(
-                  fontSize: 12,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: AppTheme.secondary)),
         ],

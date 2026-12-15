@@ -352,7 +352,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 size: 15, color: AppTheme.accentColor),
                             const SizedBox(width: 6),
                             Text(l10n.me_tripsCompleted(completedCount),
-                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
                           ],
                         ),
                       ),
@@ -369,7 +369,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       borderRadius: BorderRadius.circular(AppTheme.radiusFull),
                     ),
                     child: Text(l10n.me_adminBadge,
-                        style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: Colors.white, fontWeight: FontWeight.bold)),
                   ),
                 ],
                 const SizedBox(height: 24),
@@ -406,7 +407,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               onPressed: () =>
                                   context.push(AppRouter.myBookings),
                               child: Text(l10n.me_seeAll,
-                                  style: const TextStyle(fontSize: 13)),
+                                  style: Theme.of(context).textTheme.labelSmall),
                             ),
                           ],
                         ),
@@ -517,7 +518,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                Text('Version 1.0.0', style: TextStyle(fontSize: 12, color: AppTheme.outline)),
+                Text('Version 1.0.0', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.outline)),
               ],
             ),
           );
@@ -654,9 +655,8 @@ class _UpcomingTripCard extends StatelessWidget {
                         BorderRadius.circular(AppTheme.radiusFull),
                   ),
                   child: Text(badgeLabel,
-                      style: TextStyle(
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
                           color: isPending ? AppTheme.onCta : AppTheme.onPrimary,
-                          fontSize: 12,
                           fontWeight: FontWeight.w700)),
                 ),
               ),
@@ -686,8 +686,7 @@ class _UpcomingTripCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     MoneyText(booking.totalPrice,
-                        style: const TextStyle(
-                            fontSize: 16,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                             color: AppTheme.primary)),
                   ],

@@ -126,7 +126,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
               child: TextField(
                 controller: _searchCtrl,
                 textInputAction: TextInputAction.search,
-                style: const TextStyle(fontSize: 14),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.textTertiary),
                 decoration: InputDecoration(
                   border: InputBorder.none,
                   hintText: l10n.fun_searchHotelHint,
@@ -255,9 +255,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
             if (showRecents) _buildRecents(),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-              child: Text(l10n.fun_propertiesFound(results.length),
-                  style: const TextStyle(
-                      color: AppTheme.textTertiary, fontSize: 12)),
+child: Text(l10n.fun_propertiesFound(results.length),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.textTertiary)),
             ),
             Expanded(
               child: ListView.builder(
@@ -306,10 +305,10 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(l10n.fun_recentSearches,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 16)),
+                  style: Theme.of(context).textTheme.bodyLarge),
               TextButton(
                 onPressed: _clearRecents,
-                child: Text(l10n.fun_clearAll, style: const TextStyle(fontSize: 13)),
+                child: Text(l10n.fun_clearAll, style: Theme.of(context).textTheme.labelSmall),
               ),
             ],
           ),
@@ -344,8 +343,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(q,
-                              style: const TextStyle(
-                                  fontSize: 14, fontWeight: FontWeight.w600)),
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
                         ),
                         const Icon(Icons.chevron_right,
                             size: 18, color: AppTheme.outline),
@@ -381,9 +379,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
               borderRadius: BorderRadius.circular(AppTheme.radiusFull),
             ),
             child: Text(l10n.fun_aiPickTitle,
-                style: const TextStyle(
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppTheme.onCta,
-                    fontSize: 11,
                     fontWeight: FontWeight.w700)),
           ),
           const SizedBox(height: 10),
@@ -443,7 +440,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l10n.fun_filterTitle, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              Text(l10n.fun_filterTitle, style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 20),
               Text(l10n.fun_priceRangeLabel, style: const TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: 10),
@@ -555,7 +552,8 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Text(l10n.fun_sortByTitle, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              child: Text(l10n.fun_sortByTitle,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
             ),
             _SortTile(l10n.fun_sortRecommended, HotelSortOption.recommended, cubit, sheetContext),
             _SortTile(l10n.fun_sortPriceLow, HotelSortOption.priceLowHigh, cubit, sheetContext),
@@ -581,7 +579,7 @@ class _SortTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = cubit.state.sort == option;
     return ListTile(
-      title: Text(label, style: TextStyle(fontWeight: selected ? FontWeight.bold : FontWeight.normal)),
+      title: Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: selected ? FontWeight.bold : FontWeight.normal)),
       trailing: selected ? const Icon(Icons.check, color: AppTheme.primaryColor) : null,
       onTap: () {
         cubit.setSort(option);
@@ -623,8 +621,7 @@ class _FilterChip extends StatelessWidget {
               const SizedBox(width: 6),
             ],
             Text(label,
-                style: TextStyle(
-                    fontSize: 12,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: filled ? AppTheme.onPrimary : AppTheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600)),
           ],
@@ -724,10 +721,9 @@ class _HotelResultCard extends StatelessWidget {
                             style: Theme.of(context).textTheme.titleLarge),
                       ),
                       MoneyText(price,
-                          style: const TextStyle(
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: AppTheme.accentColor,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 15)),
+                              fontWeight: FontWeight.w600)),
                     ],
                   ),
                   const SizedBox(height: 4),
@@ -755,8 +751,7 @@ class _HotelResultCard extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                               ),
                               child: Text(a,
-                                  style: const TextStyle(
-                                      fontSize: 12,
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
                                       color: AppTheme.textTertiary,
                                       fontWeight: FontWeight.w500)),
                           )).toList(),

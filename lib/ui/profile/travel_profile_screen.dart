@@ -285,7 +285,7 @@ class _HeaderCard extends StatelessWidget {
                   : (isEn
                       ? 'Recommendations are personalized for you.'
                       : 'Rekomendasi dipersonalisasi untuk kamu.'),
-              style: const TextStyle(fontSize: 13, color: AppTheme.primaryColor),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.primaryColor),
             ),
             if (!isEmpty && (wishlistCount != null || bookingCount != null)) ...[
               const SizedBox(height: 4),
@@ -293,7 +293,7 @@ class _HeaderCard extends StatelessWidget {
                 isEn
                     ? '$wishlistCount wishlist · $bookingCount bookings learned'
                     : '$wishlistCount wishlist · $bookingCount booking dipelajari',
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.grey.shade600),
               ),
             ],
           ]),
@@ -313,7 +313,7 @@ class _Section extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+        Text(title, style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
         child,
       ]),

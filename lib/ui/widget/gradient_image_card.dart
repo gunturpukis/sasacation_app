@@ -126,15 +126,13 @@ class GradientImageCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             MoneyText(price,
-              style: const TextStyle(
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppTheme.accentColor,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 15),
+                  fontWeight: FontWeight.w600),
               suffix: l10n.common_perNight,
-              suffixStyle: const TextStyle(
+              suffixStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppTheme.textTertiary,
-                  fontWeight: FontWeight.w400,
-                  fontSize: 12),
+                  fontWeight: FontWeight.w400),
             ),
           ],
         ),

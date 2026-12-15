@@ -278,6 +278,9 @@ class AppTheme {
       // body-md: 14/20, 400
       bodyMedium: base.bodyMedium?.copyWith(
           fontSize: 14, fontWeight: FontWeight.w400, height: 20 / 14, color: onSurfaceVariant),
+      // body-sm: 14/20, 400
+      bodySmall: base.bodySmall?.copyWith(
+          fontSize: 14, fontWeight: FontWeight.w400, height: 20 / 14, color: onSurfaceVariant),
       // label-sm: 12/16, 600, letterSpacing 0.05em (~0.6px @ 12px)
       labelSmall: base.labelSmall?.copyWith(
           fontSize: 12,

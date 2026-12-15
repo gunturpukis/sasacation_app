@@ -150,12 +150,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             children: [
               const CircularProgressIndicator(),
               const SizedBox(height: 20),
-              Text(l10n.fun_waitingPayment, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              Text(l10n.fun_waitingPayment, style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               Text(
                 l10n.fun_paymentBrowserDesc,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppTheme.onSurfaceVariant, fontSize: 13),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppTheme.onSurfaceVariant),
               ),
               const SizedBox(height: 20),
               OutlinedButton.icon(
@@ -249,12 +249,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     .read<CheckoutBloc>()
                     .add(CheckoutSaveCardChanged(save: v)),
                 activeThumbColor: AppTheme.primaryContainer,
-                title: Text(l10n.fun_saveCardTitle,
-                    style:
-                        const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                title: Text(
+                  l10n.fun_saveCardTitle,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
+                ),
                 subtitle: Text(
-                    l10n.fun_saveCardSubtitle,
-                    style: const TextStyle(fontSize: 12)),
+                  l10n.fun_saveCardSubtitle,
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
               ),
             ],
             const SizedBox(height: 100),
@@ -295,7 +300,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 Text(l10n.fun_totalPayment, style: const TextStyle(fontWeight: FontWeight.w500)),
                 MoneyText(state.session.pricing.total,
                     rate: state.session.pricing.fxRate,
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.accentColor),
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.accentColor),
                     estimateSuffix: l10n.fun_estimateSuffix),
               ],
             ),
@@ -313,8 +320,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   _step == _CheckoutStep.review
                       ? l10n.fun_continueToPayment
                       : (state.canPay ? l10n.fun_payNow : l10n.fun_selectPayMethod),
-                  style: const TextStyle(
-                      fontSize: 16,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppTheme.onCta),
                 ),
@@ -375,10 +381,9 @@ class _StepDot extends StatelessWidget {
         ),
         const SizedBox(width: 6),
         Text(label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: active ? FontWeight.bold : FontWeight.normal,
-              color: active ? AppTheme.primary : AppTheme.outline,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                fontWeight: active ? FontWeight.bold : FontWeight.normal,
+                color: active ? AppTheme.primary : AppTheme.outline,
             )),
       ],
     );
@@ -408,20 +413,20 @@ class _HotelSummaryCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(hotel['name'] ?? '',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 4),
                 Row(children: [
                   const Icon(Icons.location_on, size: 13, color: AppTheme.onSurfaceVariant),
                   const SizedBox(width: 4),
                   Text(hotel['location'] ?? '',
-                      style: const TextStyle(fontSize: 12, color: AppTheme.onSurfaceVariant)),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.onSurfaceVariant)),
                 ]),
                 const SizedBox(height: 4),
                 Row(children: [
                   const Icon(Icons.star, size: 13, color: AppTheme.ratingColor),
                   const SizedBox(width: 4),
                   Text('${hotel['rating']}',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold)),
                 ]),
               ],
             ),
@@ -482,10 +487,12 @@ class _PriceBreakdownCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(l10n.fun_totalRowLabel, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              Text(l10n.fun_totalRowLabel, style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
               MoneyText(pricing.total,
                   rate: pricing.fxRate,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppTheme.primary),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.primary),
                   estimateSuffix: l10n.fun_estimateSuffix),
             ],
           ),
@@ -518,8 +525,7 @@ class _PolicyBox extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(text,
-                style: const TextStyle(
-                    fontSize: 12,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppTheme.onSurfaceVariant,
                     height: 1.5)),
           ),
@@ -542,7 +548,7 @@ class _EstimateNote extends StatelessWidget {
         return Align(
           alignment: Alignment.centerRight,
           child: Text(AppLocalizations.of(context).fun_estimateRateNote,
-              style: const TextStyle(fontSize: 11, color: AppTheme.outline)),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.outline)),
         );
       },
     );
@@ -561,10 +567,10 @@ class _MoneyRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(color: AppTheme.onSurfaceVariant, fontSize: 14)),
+          Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.onSurfaceVariant)),
           MoneyText(usd,
               rate: rate,
-              style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 14)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
         ],
       ),
     );
@@ -612,7 +618,9 @@ class _PaymentMethodsCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 8, top: 4),
                 child: Text(entry.key,
-                    style: TextStyle(fontSize: 12, color: AppTheme.outline, fontWeight: FontWeight.w600)),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AppTheme.outline,
+                        fontWeight: FontWeight.w600)),
               ),
               ...entry.value.map((m) => _MethodTile(
                     method: m,
@@ -697,13 +705,10 @@ class _SavedMethodsCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(m.displayName,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14)),
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
                             if (m.exp != null)
                               Text(l10n.fun_cardExp(m.exp!),
-                                  style: const TextStyle(
-                                      fontSize: 12,
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
                                       color: AppTheme.onSurfaceVariant)),
                           ],
                         ),
@@ -714,13 +719,12 @@ class _SavedMethodsCard extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: AppTheme.primary.withOpacity(0.1),
+                            color: AppTheme.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(
                                 AppTheme.radiusFull),
                           ),
                           child: Text(l10n.fun_primaryBadge,
-                              style: const TextStyle(
-                                  fontSize: 11,
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
                                   fontWeight: FontWeight.w700,
                                   color: AppTheme.primary)),
                         ),
@@ -766,7 +770,9 @@ class _MethodTile extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primary.withOpacity(0.06) : AppTheme.surfaceContainerLow,
+          color: isSelected
+              ? AppTheme.primary.withValues(alpha: 0.06)
+              : AppTheme.surfaceContainerLow,
           borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           border: Border.all(
             color: isSelected ? AppTheme.primaryContainer : AppTheme.outlineVariant,
@@ -805,7 +811,7 @@ class _Card extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (title != null) ...[
-            Text(title!, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            Text(title!, style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 14),
           ],
           child,
@@ -825,8 +831,8 @@ class _Row extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(color: AppTheme.onSurfaceVariant, fontSize: 14)),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 14)),
+          Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.onSurfaceVariant)),
+          Text(value, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
         ],
       ),
     );

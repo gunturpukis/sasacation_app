@@ -369,22 +369,22 @@ class _SavedDestinationCard extends StatelessWidget {
                   Positioned(
                     bottom: 44,
                     left: 14,
-                    child: PillBadge(
-                      label: badge,
-                      backgroundColor: _badgeColor(context, badge),
-                      foregroundColor: _badgeColor(context, badge) ==
-                              AppTheme.secondaryContainer
-                          ? AppTheme.onCta
-                          : Colors.white,
-                    ),
+                      child: PillBadge(
+                        label: badge,
+                        backgroundColor: _badgeColor(context, badge),
+                        foregroundColor: _badgeColor(context, badge) ==
+                                AppTheme.secondaryContainer
+                            ? AppTheme.onCta
+                            : Colors.white,
+                      ),
                   ),
                 Positioned(
                   left: 14,
                   bottom: 12,
                   right: 12,
-                  child: Text(hotel.name,
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
+                child: Text(hotel.name,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        color: Colors.white, fontWeight: FontWeight.w700)),
                 ),
                 Positioned(
                   top: 10,
@@ -442,18 +442,16 @@ class _SavedDestinationCard extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 4),
-                        MoneyText(
-                          hotel.price,
-                          style: const TextStyle(
-                              color: AppTheme.secondary,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 15),
-                          suffix: l10n.common_perNight,
-                          suffixStyle: const TextStyle(
-                              color: AppTheme.onSurfaceVariant,
-                              fontWeight: FontWeight.w400,
-                              fontSize: 12),
-                        ),
+                         MoneyText(
+                           hotel.price,
+                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                               color: AppTheme.secondary,
+                               fontWeight: FontWeight.w700),
+                           suffix: l10n.common_perNight,
+                           suffixStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
+                               color: AppTheme.onSurfaceVariant,
+                               fontWeight: FontWeight.w400),
+                         ),
                       ],
                     ),
                   ),
@@ -466,7 +464,7 @@ class _SavedDestinationCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusFull)),
                     ),
-                    child: Text(l10n.common_bookNow, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                    child: Text(l10n.common_bookNow, style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700)),
                   ),
                 ],
               ),
@@ -552,9 +550,8 @@ class _SavedExploreCard extends StatelessWidget {
                   bottom: 12,
                   right: 12,
                   child: Text(item.name,
-                      style: const TextStyle(
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           color: Colors.white,
-                          fontSize: 18,
                           fontWeight: FontWeight.w700)),
                 ),
               ],
@@ -590,24 +587,21 @@ class _SavedExploreCard extends StatelessWidget {
                         item.price > 0
                             ? MoneyText(
                                 item.price,
-                                style: const TextStyle(
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     color: AppTheme.secondary,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 15),
+                                    fontWeight: FontWeight.w700),
                                 suffix: isRestaurant ? l10n.fun_perPerson : '',
-                                suffixStyle: const TextStyle(
+                                suffixStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
                                     color: AppTheme.onSurfaceVariant,
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 12),
+                                    fontWeight: FontWeight.w400),
                               )
                             : Text(
                                 isRestaurant
                                     ? l10n.fun_priceVaried
                                     : l10n.fun_freeLabel,
-                                style: const TextStyle(
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     color: AppTheme.secondary,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 15),
+                                    fontWeight: FontWeight.w700),
                               ),
                       ],
                     ),

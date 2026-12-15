@@ -127,20 +127,20 @@ class _TopBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          IconButton(
-            // FIX dari TODO batch 1: sebelumnya kosong karena app tidak
-            // punya Drawer. Sekarang buka quick-menu bottom sheet berisi
-            // shortcut ke screen yang sudah nyata ada (bukan Drawer, tapi
-            // menyelesaikan kebutuhan yang sama tanpa refactor Scaffold).
-            onPressed: () => _showQuickMenu(context),
-            tooltip: 'Menu',
-            icon: const Icon(Icons.menu, color: AppTheme.primary),
-          ),
-          Text('Sasacation',
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineMedium
-                  ?.copyWith(color: AppTheme.primary, fontSize: 22)),
+          // IconButton(
+          //   // FIX dari TODO batch 1: sebelumnya kosong karena app tidak
+          //   // punya Drawer. Sekarang buka quick-menu bottom sheet berisi
+          //   // shortcut ke screen yang sudah nyata ada (bukan Drawer, tapi
+          //   // menyelesaikan kebutuhan yang sama tanpa refactor Scaffold).
+          //   onPressed: () => _showQuickMenu(context),
+          //   tooltip: 'Menu',
+          //   icon: const Icon(Icons.menu, color: AppTheme.primary),
+          // ),
+Text('Sasacation',
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineMedium
+                    ?.copyWith(color: AppTheme.primary)),
           // Sesuai mockup home: wordmark di tengah, avatar foto di kanan
           // (lonceng tidak ditampilkan di header — notifikasi punya layar sendiri).
           GestureDetector(
@@ -249,7 +249,7 @@ class _SearchBar extends StatelessWidget {
             const SizedBox(width: AppTheme.spacingMd),
             Expanded(
               child: Text(l10n.fun_searchHint,
-                  style: const TextStyle(color: AppTheme.textTertiary, fontSize: 14)),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.textTertiary)),
             ),
             Container(
               padding: const EdgeInsets.all(8),
@@ -282,7 +282,7 @@ class _SectionHeader extends StatelessWidget {
       children: [
         Text(title, style: Theme.of(context).textTheme.titleLarge),
         if (actionLabel != null)
-          Text(actionLabel!, style: const TextStyle(color: AppTheme.primary, fontSize: 13)),
+          Text(actionLabel!, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.primary)),
         if (badgeLabel != null)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -291,7 +291,7 @@ class _SectionHeader extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppTheme.radiusFull),
             ),
             child: Text(badgeLabel!,
-                style: const TextStyle(fontSize: 11, color: AppTheme.onSurfaceVariant)),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppTheme.onSurfaceVariant)),
           ),
       ],
     );
