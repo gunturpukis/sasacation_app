@@ -7,6 +7,22 @@ import 'package:path_provider/path_provider.dart';
 import '../api/api_client.dart';
 import '../model/payment_model.dart';
 
+bool _isNetwork(DioException e) =>
+    e.type == DioExceptionType.connectionError ||
+    e.type == DioExceptionType.connectionTimeout ||
+    e.type == DioExceptionType.sendTimeout ||
+    e.type == DioExceptionType.receiveTimeout;
+
+String _msg(DioException e, String fallback) {
+  final data = e.response?.data;
+  if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+    return data['message'] as String;
+  }
+  return _isNetwork(e)
+      ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+      : fallback;
+}
+
 /// Repository: PaymentRepository
 /// Riwayat pembayaran REAL — pengganti jujur dari konsep "Travel Wallet"
 /// di mockup yang datanya fiktif (lihat catatan di payment_history_screen.dart).
@@ -14,27 +30,27 @@ class PaymentRepository {
   Future<Map<String, dynamic>> getPaymentHistory() async {
     try {
       final res = await ApiClient.get('/payments');
-      final list = (res.data['data'] as List)
-          .map((p) => PaymentModel.fromJson(p as Map<String, dynamic>))
+      final raw = res.data['data'];
+      if (raw is! List) {
+        return {
+          'payments': <PaymentModel>[],
+          'totalSpent': 0.0,
+          'error': 'Format data pembayaran tidak valid.',
+        };
+      }
+      final list = raw
+          .whereType<Map>()
+          .map((p) => PaymentModel.fromJson(Map<String, dynamic>.from(p)))
           .toList();
       return {
         'payments': list,
         'totalSpent': double.parse((res.data['totalSpent'] ?? 0).toString()),
       };
     } on DioException catch (e) {
-      final data = e.response?.data;
-      final msg = data is Map && data['message'] is String
-          ? data['message'] as String
-          : (e.type == DioExceptionType.connectionError ||
-                  e.type == DioExceptionType.connectionTimeout ||
-                  e.type == DioExceptionType.sendTimeout ||
-                  e.type == DioExceptionType.receiveTimeout)
-              ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
-              : 'Gagal memuat riwayat pembayaran.';
       return {
         'payments': <PaymentModel>[],
         'totalSpent': 0.0,
-        'error': msg,
+        'error': _msg(e, 'Gagal memuat riwayat pembayaran.'),
       };
     } catch (_) {
       return {
@@ -68,10 +84,7 @@ class PaymentRepository {
             ? 'Invoice tidak ditemukan'
             : code == 422
                 ? 'Invoice hanya tersedia untuk pembayaran sukses'
-                : e.response?.data is Map
-                    ? (e.response?.data['message'] ??
-                        'Gagal mengunduh invoice')
-                    : 'Gagal mengunduh invoice',
+                : _msg(e, 'Gagal mengunduh invoice.'),
       };
     } catch (_) {
       return {'success': false, 'message': 'Gagal menyimpan berkas invoice'};
@@ -166,8 +179,10 @@ class WalletRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.response?.data?['message'] ?? 'Transfer gagal',
+        'message': _msg(e, 'Transfer gagal. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Transfer gagal. Coba lagi.'};
     }
   }
 }

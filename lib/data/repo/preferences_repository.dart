@@ -24,7 +24,11 @@ class PreferencesRepository {
   Future<bool> savePreferences(Map<String, dynamic> body) async {
     try {
       final res = await ApiClient.put('/preferences', data: body);
-      return res.data['success'] == true;
+      final data = res.data;
+      if (data is Map) return data['success'] == true;
+      return false;
+    } on DioException {
+      return false;
     } catch (_) {
       return false;
     }

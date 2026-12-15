@@ -16,6 +16,22 @@ class CheckoutRepoResult<T> {
   bool get ok => message == null;
 }
 
+bool _isNetwork(DioException e) =>
+    e.type == DioExceptionType.connectionError ||
+    e.type == DioExceptionType.connectionTimeout ||
+    e.type == DioExceptionType.sendTimeout ||
+    e.type == DioExceptionType.receiveTimeout;
+
+String _msg(DioException e, String fallback) {
+  final data = e.response?.data;
+  if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+    return data['message'] as String;
+  }
+  return _isNetwork(e)
+      ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+      : fallback;
+}
+
 class CheckoutRepository {
   // Initiate checkout session
   Future<Map<String, dynamic>> initiateCheckout({
@@ -40,8 +56,10 @@ class CheckoutRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.response?.data?['message'] ?? 'Gagal memulai checkout',
+        'message': _msg(e, 'Gagal memulai checkout. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal memulai checkout. Coba lagi.'};
     }
   }
 
@@ -79,8 +97,10 @@ class CheckoutRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.response?.data?['message'] ?? 'Pembayaran gagal',
+        'message': _msg(e, 'Pembayaran gagal. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Pembayaran gagal. Coba lagi.'};
     }
   }
 
@@ -100,7 +120,12 @@ class CheckoutRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.response?.data?['message'] ?? 'Gagal mengecek status pembayaran',
+        'message': _msg(e, 'Gagal mengecek status pembayaran. Coba lagi.'),
+      };
+    } catch (_) {
+      return {
+        'success': false,
+        'message': 'Gagal mengecek status pembayaran. Coba lagi.',
       };
     }
   }
@@ -111,19 +136,15 @@ class CheckoutRepository {
       final res = await ApiClient.get('/checkout/methods');
       final data = res.data['data'];
       if (data is! List) {
-        return const CheckoutRepoResult<List<PaymentMethod>>.success(<PaymentMethod>[]);
+        return const CheckoutRepoResult<List<PaymentMethod>>.failure(
+            'Format data metode pembayaran tidak valid.');
       }
       return CheckoutRepoResult<List<PaymentMethod>>.success(
           data.map((m) => PaymentMethod.fromJson(m)).toList());
     } on DioException catch (e) {
       return CheckoutRepoResult<List<PaymentMethod>>.failure(
-        e.response?.data is Map && e.response?.data['message'] is String
-            ? e.response?.data['message'] as String
-            : 'Gagal memuat metode pembayaran. Coba lagi.',
-        isNetworkError: e.type == DioExceptionType.connectionError ||
-            e.type == DioExceptionType.connectionTimeout ||
-            e.type == DioExceptionType.sendTimeout ||
-            e.type == DioExceptionType.receiveTimeout,
+        _msg(e, 'Gagal memuat metode pembayaran. Coba lagi.'),
+        isNetworkError: _isNetwork(e),
       );
     } catch (_) {
       return const CheckoutRepoResult<List<PaymentMethod>>.failure(
@@ -137,21 +158,16 @@ class CheckoutRepository {
       final res = await ApiClient.get('/payment-methods');
       final raw = res.data['data'];
       if (raw is! List) {
-        return const CheckoutRepoResult<List<SavedPaymentMethod>>.success(
-            <SavedPaymentMethod>[]);
+        return const CheckoutRepoResult<List<SavedPaymentMethod>>.failure(
+            'Format data kartu tersimpan tidak valid.');
       }
       return CheckoutRepoResult<List<SavedPaymentMethod>>.success(
         raw.whereType<Map<String, dynamic>>().map(SavedPaymentMethod.fromJson).toList(),
       );
     } on DioException catch (e) {
       return CheckoutRepoResult<List<SavedPaymentMethod>>.failure(
-        e.response?.data is Map && e.response?.data['message'] is String
-            ? e.response?.data['message'] as String
-            : 'Gagal memuat kartu tersimpan. Coba lagi.',
-        isNetworkError: e.type == DioExceptionType.connectionError ||
-            e.type == DioExceptionType.connectionTimeout ||
-            e.type == DioExceptionType.sendTimeout ||
-            e.type == DioExceptionType.receiveTimeout,
+        _msg(e, 'Gagal memuat kartu tersimpan. Coba lagi.'),
+        isNetworkError: _isNetwork(e),
       );
     } catch (_) {
       return const CheckoutRepoResult<List<SavedPaymentMethod>>.failure(
@@ -171,8 +187,10 @@ class CheckoutRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.response?.data?['message'] ?? 'Gagal mengganti nama kartu',
+        'message': _msg(e, 'Gagal mengganti nama kartu. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal mengganti nama kartu. Coba lagi.'};
     }
   }
 }

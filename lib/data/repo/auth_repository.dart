@@ -53,19 +53,6 @@ class AuthRepository {
     }
   }
 
-    Future<Map<String, dynamic>> sendPasswordResetEmail(String email) async {
-    try {
-      await _firebaseAuth.sendPasswordResetEmail(email: email.trim());
-      return {
-        'success': true,
-        'message': 'Link reset password telah dikirim ke $email',
-      };
-    } on fb.FirebaseAuthException catch (e) {
-      return {'success': false, 'message': _firebaseMsg(e)};
-    } catch (_) {
-      return {'success': false, 'message': 'Gagal mengirim email reset password'};
-    }
-  }
 
   // ── Google Sign In (via Firebase Auth) ───────────────────────────────────
   Future<Map<String, dynamic>> signInWithGoogle() async {
@@ -165,9 +152,22 @@ class AuthRepository {
         'name': ?name,
         'avatar': ?avatar,
       });
-      return {'success': true, 'user': UserModel.fromJson(res.data['data']['user'])};
+      final raw = res.data['data'];
+      if (raw is! Map) {
+        return {'success': false, 'message': 'Respons profil tidak valid.'};
+      }
+      final userRaw = raw['user'];
+      if (userRaw is! Map) {
+        return {'success': false, 'message': 'Respons profil tidak valid.'};
+      }
+      return {
+        'success': true,
+        'user': UserModel.fromJson(Map<String, dynamic>.from(userRaw)),
+      };
     } on DioException catch (e) {
       return {'success': false, 'message': _msg(e)};
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal memperbarui profil. Coba lagi.'};
     }
   }
 

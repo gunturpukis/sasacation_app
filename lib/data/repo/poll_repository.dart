@@ -14,18 +14,16 @@ class PollRepository {
   }
 
   Future<List<PollModel>> getOpenPolls() async {
-    try {
-      final res = await ApiClient.get('/polls/open');
-      final raw = res.data['data'];
-      if (raw is! List) return [];
-      return raw
-          .whereType<Map>()
-          .map((e) => _parse(e))
-          .whereType<PollModel>()
-          .toList();
-    } catch (_) {
-      return [];
+    final res = await ApiClient.get('/polls/open');
+    final raw = res.data['data'];
+    if (raw is! List) {
+      throw const FormatException('Format data polling tidak valid.');
     }
+    return raw
+        .whereType<Map>()
+        .map((e) => _parse(e))
+        .whereType<PollModel>()
+        .toList();
   }
 
   Future<PollModel?> getPoll(String id) async {

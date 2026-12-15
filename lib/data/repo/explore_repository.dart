@@ -65,9 +65,12 @@ class ExploreRepository {
   Future<List<Map<String, dynamic>>> getCategories() async {
     try {
       final res = await ApiClient.get('/explore/categories');
-      return List<Map<String, dynamic>>.from(res.data['data']);
+      final data = res.data['data'];
+      if (data is! List) return const [];
+      return data.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
     } catch (_) {
-      return [];
+      // Fallback sengaja: caller (filter/chip) memakai daftar lokal bila kosong.
+      return const [];
     }
   }
 

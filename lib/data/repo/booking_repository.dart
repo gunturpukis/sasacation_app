@@ -73,7 +73,7 @@ class BookingRepository {
       final res = await ApiClient.get('/bookings/my');
       final data = res.data['data'];
       if (data is! List) {
-        return const BookingRepoResult.success(<BookingModel>[]);
+        return const BookingRepoResult.failure('Format data booking tidak valid.');
       }
       return BookingRepoResult.success(
           data.map((e) => BookingModel.fromJson(e)).toList());
@@ -118,8 +118,10 @@ class BookingRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message': e.response?.data?['message'] ?? 'Gagal membatalkan booking',
+        'message': _message(e, 'Gagal membatalkan booking. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal membatalkan booking. Coba lagi.'};
     }
   }
 
@@ -151,9 +153,10 @@ class BookingRepository {
     } on DioException catch (e) {
       return {
         'success': false,
-        'message':
-            e.response?.data?['message'] ?? 'Gagal menjadwalkan ulang',
+        'message': _message(e, 'Gagal menjadwalkan ulang. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal menjadwalkan ulang. Coba lagi.'};
     }
   }
 
@@ -186,16 +189,24 @@ class BookingRepository {
   Future<Map<String, dynamic>> resumePayment(String bookingId) async {
     try {
       final res = await ApiClient.get('/checkout/resume/$bookingId');
-      final data = res.data['data'] as Map<String, dynamic>;
-      return {'success': true, 'redirectUrl': data['redirectUrl'] as String};
+      final raw = res.data['data'];
+      if (raw is! Map || raw['redirectUrl'] is! String) {
+        return {
+          'success': false,
+          'message': 'Respons pembayaran tidak valid. Coba lagi.',
+        };
+      }
+      return {'success': true, 'redirectUrl': raw['redirectUrl'] as String};
     } on DioException catch (e) {
       final code = e.response?.statusCode;
       return {
         'success': false,
         'message': code == 404
             ? 'Tidak ada pembayaran aktif untuk booking ini'
-            : e.response?.data?['message'] ?? 'Gagal melanjutkan pembayaran',
+            : _message(e, 'Gagal melanjutkan pembayaran. Coba lagi.'),
       };
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal melanjutkan pembayaran. Coba lagi.'};
     }
   }
 }

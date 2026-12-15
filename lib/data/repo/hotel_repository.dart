@@ -86,8 +86,15 @@ class HotelRepository {
     try {
       final res = await ApiClient.get('/hotels/$id');
       final data = res.data['data'];
+      if (data == null) {
+        return const HotelRepoResult<HotelModel?>.success(null);
+      }
+      if (data is! Map) {
+        return const HotelRepoResult<HotelModel?>.failure(
+            'Format data hotel tidak valid.');
+      }
       return HotelRepoResult<HotelModel?>.success(
-          data is Map ? HotelModel.fromJson(Map<String, dynamic>.from(data)) : null);
+          HotelModel.fromJson(Map<String, dynamic>.from(data)));
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
         return const HotelRepoResult<HotelModel?>.success(null);
