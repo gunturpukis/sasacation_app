@@ -76,20 +76,30 @@ class _TasksScreenState extends State<TasksScreen> {
   }
 
   Future<void> _toggle(TaskModel t) async {
-    final ok = await _repo.setDone(id: t.id, done: !t.done);
-    if (ok) _load();
-  }
-
-  Future<void> _delete(TaskModel t) async {
-    final l10n = AppLocalizations.of(context);
-    final ok = await _repo.deleteTask(t.id);
+    final result = await _repo.setDone(id: t.id, done: !t.done);
     if (!mounted) return;
-    if (ok) {
+    if (result['success'] == true) {
       _load();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l10n.ait_taskDeleteFailed),
+          content: Text((result['message'] as String?) ?? 'Gagal memperbarui task.'),
+          backgroundColor: AppTheme.error,
+        ),
+      );
+    }
+  }
+
+  Future<void> _delete(TaskModel t) async {
+    final l10n = AppLocalizations.of(context);
+    final result = await _repo.deleteTask(t.id);
+    if (!mounted) return;
+    if (result['success'] == true) {
+      _load();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text((result['message'] as String?) ?? l10n.ait_taskDeleteFailed),
           backgroundColor: AppTheme.error,
         ),
       );

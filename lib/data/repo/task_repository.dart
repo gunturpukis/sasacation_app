@@ -59,25 +59,25 @@ class TaskRepository {
     }
   }
 
-  Future<bool> setDone({required String id, required bool done}) async {
+  Future<Map<String, dynamic>> setDone({required String id, required bool done}) async {
     try {
       await ApiClient.patch('/tasks/$id/done', data: {'done': done});
-      return true;
-    } on DioException {
-      return false;
+      return {'success': true};
+    } on DioException catch (e) {
+      return {'success': false, 'message': _msg(e, 'Gagal memperbarui task. Coba lagi.')};
     } catch (_) {
-      return false;
+      return {'success': false, 'message': 'Gagal memperbarui task. Coba lagi.'};
     }
   }
 
-  Future<bool> deleteTask(String id) async {
+  Future<Map<String, dynamic>> deleteTask(String id) async {
     try {
       await ApiClient.delete('/tasks/$id');
-      return true;
-    } on DioException {
-      return false;
+      return {'success': true};
+    } on DioException catch (e) {
+      return {'success': false, 'message': _msg(e, 'Gagal menghapus task. Coba lagi.')};
     } catch (_) {
-      return false;
+      return {'success': false, 'message': 'Gagal menghapus task. Coba lagi.'};
     }
   }
 }
