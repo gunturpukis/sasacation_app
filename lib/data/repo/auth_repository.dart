@@ -112,10 +112,22 @@ class AuthRepository {
     try {
       final idToken = await user.getIdToken();
       final res = await ApiClient.post('/auth/firebase', data: {'idToken': idToken});
-      await _saveSession(res.data['data']['token'], res.data['data']['user']);
-      return {'success': true, 'user': UserModel.fromJson(res.data['data']['user'])};
+      final data = res.data['data'];
+      if (data is! Map) {
+        return {'success': false, 'message': 'Respons autentikasi tidak valid.'};
+      }
+      final token = data['token'];
+      final userRaw = data['user'];
+      if (token is! String || token.isEmpty || userRaw is! Map) {
+        return {'success': false, 'message': 'Respons autentikasi tidak valid.'};
+      }
+      final userMap = Map<String, dynamic>.from(userRaw);
+      await _saveSession(token, userMap);
+      return {'success': true, 'user': UserModel.fromJson(userMap)};
     } on DioException catch (e) {
-      return {'success': false, 'message': e.response?.data?['message'] ?? 'Gagal menghubungi server'};
+      return {'success': false, 'message': _msg(e, 'Gagal menghubungi server. Coba lagi.')};
+    } catch (_) {
+      return {'success': false, 'message': 'Gagal menghubungi server. Coba lagi.'};
     }
   }
 
@@ -211,7 +223,17 @@ class AuthRepository {
     await SessionStore.saveSession(token: token, userId: '${user['id']}');
   }
 
-  String _msg(DioException e) => e.response?.data?['message'] ?? 'Terjadi kesalahan jaringan';
+  String _msg(DioException e, [String fallback = 'Terjadi kesalahan jaringan']) {
+    final data = e.response?.data;
+    if (data is Map && data['message'] is String && (data['message'] as String).trim().isNotEmpty) {
+      return data['message'] as String;
+    }
+    final isNetwork = e.type == DioExceptionType.connectionError ||
+        e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout;
+    return isNetwork ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.' : fallback;
+  }
 
   String _firebaseMsg(fb.FirebaseAuthException e) {
     switch (e.code) {
