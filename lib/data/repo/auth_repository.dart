@@ -41,6 +41,8 @@ class AuthRepository {
       return _exchangeFirebaseToken(cred.user);
     } on fb.FirebaseAuthException catch (e) {
       return {'success': false, 'message': _firebaseMsg(e)};
+    } catch (_) {
+      return {'success': false, 'message': 'Registrasi gagal. Coba lagi.'};
     }
   }
 
@@ -50,6 +52,8 @@ class AuthRepository {
       return _exchangeFirebaseToken(cred.user);
     } on fb.FirebaseAuthException catch (e) {
       return {'success': false, 'message': _firebaseMsg(e)};
+    } catch (_) {
+      return {'success': false, 'message': 'Login gagal. Coba lagi.'};
     }
   }
 
@@ -69,8 +73,8 @@ class AuthRepository {
       return _exchangeFirebaseToken(cred.user);
     } on fb.FirebaseAuthException catch (e) {
       return {'success': false, 'message': _firebaseMsg(e)};
-    } catch (e) {
-      return {'success': false, 'message': 'Google Sign In gagal'};
+    } catch (_) {
+      return {'success': false, 'message': 'Google Sign In gagal. Coba lagi.'};
     }
   }
 
@@ -99,7 +103,7 @@ class AuthRepository {
       return {'success': false, 'message': _firebaseMsg(e)};
     } catch (e) {
       if (e.toString().contains('canceled')) return {'success': false, 'message': 'Login Apple dibatalkan'};
-      return {'success': false, 'message': 'Apple Sign In gagal'};
+      return {'success': false, 'message': 'Apple Sign In gagal. Coba lagi.'};
     }
   }
 
