@@ -21,16 +21,26 @@ class PreferencesRepository {
     }
   }
 
-  Future<bool> savePreferences(Map<String, dynamic> body) async {
+  Future<Map<String, dynamic>> savePreferences(Map<String, dynamic> body) async {
     try {
       final res = await ApiClient.put('/preferences', data: body);
       final data = res.data;
-      if (data is Map) return data['success'] == true;
-      return false;
-    } on DioException {
-      return false;
+      final ok = data is Map && data['success'] == true;
+      if (ok) return {'success': true};
+      return {'success': false, 'message': 'Gagal menyimpan preferensi. Coba lagi.'};
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      final msg = (data is Map && data['message'] is String)
+          ? data['message'] as String
+          : (e.type == DioExceptionType.connectionError ||
+                  e.type == DioExceptionType.connectionTimeout ||
+                  e.type == DioExceptionType.sendTimeout ||
+                  e.type == DioExceptionType.receiveTimeout)
+              ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+              : 'Gagal menyimpan preferensi. Coba lagi.';
+      return {'success': false, 'message': msg};
     } catch (_) {
-      return false;
+      return {'success': false, 'message': 'Gagal menyimpan preferensi. Coba lagi.'};
     }
   }
 }

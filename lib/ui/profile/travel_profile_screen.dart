@@ -97,7 +97,7 @@ class _TravelProfileScreenState extends State<TravelProfileScreen> {
 
   Future<void> _save() async {
     setState(() => _saving = true);
-    final ok = await _repo.savePreferences({
+    final result = await _repo.savePreferences({
       'budgetTier': _budgetTier,
       'tripTypes': _tripTypes.toList(),
       'amenityPrefs': _amenityPrefs.toList(),
@@ -107,12 +107,15 @@ class _TravelProfileScreenState extends State<TravelProfileScreen> {
     });
     if (!mounted) return;
     setState(() => _saving = false);
+    final ok = result['success'] == true;
     final isEn = Localizations.localeOf(context).languageCode == 'en';
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(ok
             ? (isEn ? 'Travel profile saved' : 'Profil travel tersimpan')
-            : (isEn ? 'Failed to save. Try again.' : 'Gagal menyimpan. Coba lagi.')),
+            : ((result['message'] as String?) ??
+                (isEn ? 'Failed to save. Try again.' : 'Gagal menyimpan. Coba lagi.'))),
+        backgroundColor: ok ? null : AppTheme.error,
       ),
     );
     if (ok) _load();
