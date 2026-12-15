@@ -825,13 +825,13 @@ class _WeatherAlertCardState extends State<_WeatherAlertCard> {
   }
 
   Future<void> _load() async {
-    final info = await WeatherRepository().getWeather(
+    final result = await WeatherRepository().getWeather(
       lat: widget.latitude,
       lng: widget.longitude,
     );
     if (!mounted) return;
     setState(() {
-      _info = info;
+      _info = result.data;
       _loaded = true;
     });
   }

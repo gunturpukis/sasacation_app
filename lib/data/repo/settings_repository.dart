@@ -3,16 +3,40 @@ import 'package:sasacation/utils/money.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../api/api_client.dart';
 
+class SettingsLoadResult {
+  final Map<String, dynamic>? data;
+  final String? message;
+  final bool isNetworkError;
+
+  const SettingsLoadResult.success(this.data)
+      : message = null,
+        isNetworkError = false;
+  const SettingsLoadResult.failure(this.message, {this.isNetworkError = false})
+      : data = null;
+
+  bool get ok => message == null;
+}
+
+bool _isNetwork(DioException e) =>
+    e.type == DioExceptionType.connectionError ||
+    e.type == DioExceptionType.connectionTimeout ||
+    e.type == DioExceptionType.sendTimeout ||
+    e.type == DioExceptionType.receiveTimeout;
+
 /// F5: pengaturan user tersimpan di server (GET/PUT /api/settings, parsial).
 /// Cache lokal dipakai agar layar lain (mis. kartu AI Pick di search) bisa
 /// membaca preferensi tanpa request jaringan di setiap build.
 class SettingsRepository {
   static const localAiKey = 'ai_personalization';
 
-  Future<Map<String, dynamic>?> getSettings() async {
+  Future<SettingsLoadResult> getSettings() async {
     try {
       final res = await ApiClient.get('/settings');
-      final data = Map<String, dynamic>.from(res.data['data'] as Map);
+      final raw = res.data['data'];
+      if (raw is! Map) {
+        return const SettingsLoadResult.failure('Format data pengaturan tidak valid.');
+      }
+      final data = Map<String, dynamic>.from(raw);
       // Sinkronkan cache lokal untuk konsumen sinkron.
       final prefs = await SharedPreferences.getInstance();
       if (data['ai_personalization'] is bool) {
@@ -29,9 +53,17 @@ class SettingsRepository {
       if (rate != null && rate > 0) {
         ForexService.setRate(rate);
       }
-      return data;
+      return SettingsLoadResult.success(data);
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      final msg = (data is Map && data['message'] is String)
+          ? data['message'] as String
+          : (_isNetwork(e)
+              ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+              : 'Gagal memuat pengaturan. Coba lagi.');
+      return SettingsLoadResult.failure(msg, isNetworkError: _isNetwork(e));
     } catch (_) {
-      return null;
+      return const SettingsLoadResult.failure('Gagal memuat pengaturan. Coba lagi.');
     }
   }
 

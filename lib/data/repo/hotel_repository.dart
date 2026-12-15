@@ -61,7 +61,8 @@ class HotelRepository {
       });
       final data = res.data['data'];
       if (data is! List) {
-        return const HotelRepoResult<List<HotelModel>>.success(<HotelModel>[]);
+        return const HotelRepoResult<List<HotelModel>>.failure(
+            'Format data hotel tidak valid.');
       }
       return HotelRepoResult<List<HotelModel>>.success(
           data.map((e) => HotelModel.fromJson(e)).toList());
@@ -118,7 +119,8 @@ class HotelRepository {
       });
       final data = res.data['data'];
       if (data is! List) {
-        return const HotelRepoResult<List<HotelModel>>.success(<HotelModel>[]);
+        return const HotelRepoResult<List<HotelModel>>.failure(
+            'Format data hotel tidak valid.');
       }
       return HotelRepoResult<List<HotelModel>>.success(
           data.map((e) => HotelModel.fromJson(e)).toList());

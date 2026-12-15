@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:sasacation/data/api/api_client.dart';
 
 /// F13: cuaca destinasi (publik, cache server 10 menit).
@@ -67,8 +68,28 @@ class WeatherInfo {
   }
 }
 
+class WeatherRepoResult {
+  final WeatherInfo? data;
+  final String? message;
+  final bool isNetworkError;
+
+  const WeatherRepoResult.success(this.data)
+      : message = null,
+        isNetworkError = false;
+  const WeatherRepoResult.failure(this.message, {this.isNetworkError = false})
+      : data = null;
+
+  bool get ok => message == null;
+}
+
+bool _isNetwork(DioException e) =>
+    e.type == DioExceptionType.connectionError ||
+    e.type == DioExceptionType.connectionTimeout ||
+    e.type == DioExceptionType.sendTimeout ||
+    e.type == DioExceptionType.receiveTimeout;
+
 class WeatherRepository {
-  Future<WeatherInfo?> getWeather({
+  Future<WeatherRepoResult> getWeather({
     required double lat,
     required double lng,
   }) async {
@@ -78,11 +99,21 @@ class WeatherRepository {
         'lng': lng,
       });
       final raw = res.data['data'];
-      if (raw is! Map) return null;
-      return WeatherInfo.fromJson(
-          Map<String, dynamic>.from(raw));
+      if (raw is! Map) {
+        return const WeatherRepoResult.failure('Format data cuaca tidak valid.');
+      }
+      return WeatherRepoResult.success(
+          WeatherInfo.fromJson(Map<String, dynamic>.from(raw)));
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      final msg = (data is Map && data['message'] is String)
+          ? data['message'] as String
+          : (_isNetwork(e)
+              ? 'Koneksi bermasalah. Periksa jaringan lalu coba lagi.'
+              : 'Gagal memuat cuaca. Coba lagi.');
+      return WeatherRepoResult.failure(msg, isNetworkError: _isNetwork(e));
     } catch (_) {
-      return null;
+      return const WeatherRepoResult.failure('Gagal memuat cuaca. Coba lagi.');
     }
   }
 }

@@ -14,26 +14,31 @@ class GroupRepository {
   }
 
   Future<List<GroupModel>> getMyGroups() async {
-    try {
-      final res = await ApiClient.get('/groups/my');
-      final raw = res.data['data'];
-      if (raw is! List) return [];
-      return raw
-          .whereType<Map>()
-          .map((e) => _parse(e))
-          .whereType<GroupModel>()
-          .toList();
-    } catch (_) {
-      return [];
+    final res = await ApiClient.get('/groups/my');
+    final raw = res.data['data'];
+    if (raw is! List) {
+      throw const FormatException('Format data grup tidak valid.');
     }
+    return raw
+        .whereType<Map>()
+        .map((e) => _parse(e))
+        .whereType<GroupModel>()
+        .toList();
   }
 
   Future<GroupModel?> getGroup(String id) async {
     try {
       final res = await ApiClient.get('/groups/$id');
-      return _parse(res.data['data']);
-    } catch (_) {
-      return null;
+      final raw = res.data['data'];
+      if (raw == null) return null;
+      final group = _parse(raw);
+      if (group == null) {
+        throw const FormatException('Format data grup tidak valid.');
+      }
+      return group;
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) return null;
+      rethrow;
     }
   }
 

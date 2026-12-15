@@ -3,6 +3,7 @@ import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/group_model.dart';
 import 'package:sasacation/data/repo/group_repository.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 import 'package:sasacation/utils/money.dart';
 
 /// F8: detail budget grup — kartu "Spending Gap Detected" bila over
@@ -20,6 +21,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
   final _repo = GroupRepository();
   GroupModel? _group;
   bool _loading = true;
+  String? _error;
 
   @override
   void initState() {
@@ -28,13 +30,24 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final group = await _repo.getGroup(widget.groupId);
-    if (!mounted) return;
     setState(() {
-      _group = group;
-      _loading = false;
+      _loading = true;
+      _error = null;
     });
+    try {
+      final group = await _repo.getGroup(widget.groupId);
+      if (!mounted) return;
+      setState(() {
+        _group = group;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Gagal memuat detail grup. Periksa koneksi lalu coba lagi.';
+        _loading = false;
+      });
+    }
   }
 
   Future<void> _addExpense() async {
@@ -147,27 +160,33 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
               ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : _group == null
-              ? Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.group_off_outlined,
-                        size: 56,
-                        color: AppTheme.outlineVariant),
-                    const SizedBox(height: 12),
-                    Text(l10n.ait_groupNotFound,
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleLarge),
-                    const SizedBox(height: 12),
-                    ElevatedButton(
-                      onPressed: _load,
-                      child: Text(l10n.common_retry),
+          : _error != null
+              ? SasaErrorStateView(
+                  title: 'Gagal memuat grup',
+                  message: _error,
+                  onRetry: _load,
+                )
+              : _group == null
+                  ? Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.group_off_outlined,
+                            size: 56,
+                            color: AppTheme.outlineVariant),
+                        const SizedBox(height: 12),
+                        Text(l10n.ait_groupNotFound,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleLarge),
+                        const SizedBox(height: 12),
+                        ElevatedButton(
+                          onPressed: _load,
+                          child: Text(l10n.common_retry),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              )
+                  )
               : RefreshIndicator(
                 onRefresh: _load,
                 child: ListView(

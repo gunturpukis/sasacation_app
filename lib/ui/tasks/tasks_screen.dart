@@ -3,6 +3,7 @@ import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/task_model.dart';
 import 'package:sasacation/data/repo/task_repository.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 
 /// F10: daftar travel task (check-in penerbangan, pengingat, pembayaran,
 /// dokumen). Kartu flight_checkin merender payload { flight_no, seats[] }
@@ -20,6 +21,7 @@ class _TasksScreenState extends State<TasksScreen> {
   List<TaskModel> _tasks = [];
   bool _loading = true;
   bool _showDone = false;
+  String? _error;
 
   static String _kindLabel(AppLocalizations l10n, String kind) {
     switch (kind) {
@@ -53,13 +55,24 @@ class _TasksScreenState extends State<TasksScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final tasks = await _repo.getMyTasks();
-    if (!mounted) return;
     setState(() {
-      _tasks = tasks;
-      _loading = false;
+      _loading = true;
+      _error = null;
     });
+    try {
+      final tasks = await _repo.getMyTasks();
+      if (!mounted) return;
+      setState(() {
+        _tasks = tasks;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Gagal memuat task. Periksa koneksi lalu coba lagi.';
+        _loading = false;
+      });
+    }
   }
 
   Future<void> _toggle(TaskModel t) async {
@@ -208,36 +221,42 @@ class _TasksScreenState extends State<TasksScreen> {
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : visible.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.task_alt_outlined,
-                          size: 64,
-                          color: AppTheme.outlineVariant),
-                      const SizedBox(height: 12),
-                      Text(
-                        _tasks.isEmpty
-                            ? l10n.ait_tasksEmptyTitle
-                            : l10n.ait_tasksAllDone,
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleLarge,
-                      ),
-                    ],
-                  ),
+          : _error != null
+              ? SasaErrorStateView(
+                  title: 'Gagal memuat task',
+                  message: _error,
+                  onRetry: _load,
                 )
-              : RefreshIndicator(
-                  onRefresh: _load,
-                  child: ListView.builder(
-                    padding:
-                        const EdgeInsets.fromLTRB(20, 16, 20, 90),
-                    itemCount: visible.length,
-                    itemBuilder: (context, i) =>
-                        _taskCard(context, visible[i]),
-                  ),
-                ),
+              : visible.isEmpty
+                  ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.task_alt_outlined,
+                              size: 64,
+                              color: AppTheme.outlineVariant),
+                          const SizedBox(height: 12),
+                          Text(
+                            _tasks.isEmpty
+                                ? l10n.ait_tasksEmptyTitle
+                                : l10n.ait_tasksAllDone,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleLarge,
+                          ),
+                        ],
+                      ),
+                    )
+                  : RefreshIndicator(
+                      onRefresh: _load,
+                      child: ListView.builder(
+                        padding:
+                            const EdgeInsets.fromLTRB(20, 16, 20, 90),
+                        itemCount: visible.length,
+                        itemBuilder: (context, i) =>
+                            _taskCard(context, visible[i]),
+                      ),
+                    ),
     );
   }
 

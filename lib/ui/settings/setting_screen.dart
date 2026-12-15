@@ -49,6 +49,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _aiPersonalization = true;
   String _language = 'id';
   bool _loading = true;
+  String? _loadError;
 
   @override
   void initState() {
@@ -59,12 +60,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// Sumber kebenaran: server (F5). Cache lokal hanya fallback bila offline
   /// saat membuka layar — agar toggle tidak tampil salah.
   Future<void> _loadPref() async {
+    setState(() {
+      _loading = true;
+      _loadError = null;
+    });
     final prefs = await SharedPreferences.getInstance();
     final localPush = prefs.getBool(_prefKey) ?? true;
     final localAi =
         prefs.getBool(SettingsRepository.localAiKey) ?? true;
-    final remote = await _settingsRepo.getSettings();
+    final result = await _settingsRepo.getSettings();
     if (!mounted) return;
+    if (!result.ok) {
+      setState(() {
+        _pushEnabled = localPush;
+        _aiPersonalization = localAi;
+        _language = prefs.getString(AppLocale.prefKey) ?? 'id';
+        _loadError = result.message;
+        _loading = false;
+      });
+      return;
+    }
+    final remote = result.data;
     setState(() {
       _pushEnabled = (remote?['push_enabled'] as bool?) ?? localPush;
       _aiPersonalization =
@@ -172,6 +188,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
+                if (_loadError != null) ...[
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: AppTheme.error.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                      border: Border.all(color: AppTheme.error.withValues(alpha: 0.3)),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.cloud_off_outlined, color: AppTheme.error),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(_loadError!,
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppTheme.error)),
+                        ),
+                        TextButton(onPressed: _loadPref, child: Text(l10n.common_retry)),
+                      ],
+                    ),
+                  ),
+                ],
                 _sectionLabel(l10n.me_sectionAccountMgmt),
                 _card([
                   ListTile(

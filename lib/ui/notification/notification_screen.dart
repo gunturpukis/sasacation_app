@@ -26,6 +26,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   final _repo = NotificationRepository();
   List<NotificationModel> _notifications = [];
   bool _loading = true;
+  String? _error;
   String _filter = 'Semua';
 
   /// Kategori mengikuti desain (All/Budget/Weather/Travel) tapi dipetakan ke
@@ -44,10 +45,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
  
   Future<void> _load() async {
-    setState(() => _loading = true);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     final result = await _repo.getNotifications();
+    if (!mounted) return;
     setState(() {
       _notifications = result['notifications'] as List<NotificationModel>;
+      _error = result['success'] == true ? null : result['message'] as String?;
       _loading = false;
     });
   }
@@ -80,13 +86,19 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               padding: EdgeInsets.all(AppTheme.spacingGutter),
               child: SasaShimmerList(itemCount: 5),
             )
-          : _notifications.isEmpty
-              ? SasaEmptyStateView(
-                  icon: Icons.notifications_none_rounded,
-                  title: l10n.me_emptyTitle,
-                  message: l10n.me_emptySubtitle,
+          : _error != null
+              ? SasaErrorStateView(
+                  title: 'Gagal memuat notifikasi',
+                  message: _error,
+                  onRetry: _load,
                 )
-              : _buildFilteredBody(),
+              : _notifications.isEmpty
+                  ? SasaEmptyStateView(
+                      icon: Icons.notifications_none_rounded,
+                      title: l10n.me_emptyTitle,
+                      message: l10n.me_emptySubtitle,
+                    )
+                  : _buildFilteredBody(),
     );
   }
 

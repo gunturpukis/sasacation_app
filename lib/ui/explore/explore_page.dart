@@ -220,19 +220,20 @@ class _ExploreWeatherSectionState
   Future<void> _load() async {
     final loc = await LocationService.instance.getCurrentLocation();
     if (!mounted || !loc.isSuccess) return;
-    final info = await WeatherRepository().getWeather(
+    final result = await WeatherRepository().getWeather(
       lat: loc.position!.latitude,
       lng: loc.position!.longitude,
     );
     if (!mounted) return;
     setState(() {
-      _info = info;
+      _info = result.data;
       _loaded = true;
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    // Gagal muat / data tidak ada: sembunyikan (tidak ada data palsu).
     if (!_loaded || _info == null) return const SizedBox.shrink();
     final info = _info!;
     final l10n = AppLocalizations.of(context);

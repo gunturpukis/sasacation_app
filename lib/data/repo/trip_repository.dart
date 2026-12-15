@@ -75,9 +75,11 @@ class TripRepository {
   Future<List<TripModel>> getTrips() async {
     final res = await ApiClient.get('/itineraries/my');
     final raw = res.data['data'];
-    final list = raw is List ? raw : const [];
+    if (raw is! List) {
+      throw const FormatException('Format data itinerary tidak valid.');
+    }
     final extras = await _readExtras();
-    final trips = list
+    final trips = raw
         .whereType<Map>()
         .map((e) => TripModel.fromItineraryJson(
             Map<String, dynamic>.from(e)))
@@ -118,8 +120,13 @@ class TripRepository {
   Future<TripModel?> getTripById(String id) async {
     try {
       final res = await ApiClient.get('/itineraries/$id');
-      final trip = TripModel.fromItineraryJson(
-          Map<String, dynamic>.from(res.data['data'] as Map));
+      final raw = res.data['data'];
+      if (raw == null) return null;
+      if (raw is! Map) {
+        throw const FormatException('Format data trip tidak valid.');
+      }
+      final trip =
+          TripModel.fromItineraryJson(Map<String, dynamic>.from(raw));
       if (trip.id.isEmpty) return null;
       final extras = await _readExtras();
       final extra = extras[trip.id];
@@ -127,20 +134,30 @@ class TripRepository {
           trip, extra is Map ? Map<String, dynamic>.from(extra) : null);
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
-        throw Exception('Trip tidak ditemukan');
+        return null; // not found: UI menampilkan state "tidak ditemukan"
       }
+      final data = e.response?.data;
       throw Exception(
-          e.response?.data is Map && e.response?.data['message'] is String
-              ? e.response?.data['message'] as String
+          data is Map && data['message'] is String
+              ? data['message'] as String
               : 'Gagal memuat trip');
     }
   }
 
-  Future<bool> deleteTrip(String id) async {
+  Future<void> deleteTrip(String id) async {
     try {
       await ApiClient.delete('/itineraries/$id');
-    } on DioException {
-      return false;
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) {
+        // Sudah tidak ada di server; tetap bersihkan cache lokal.
+      } else {
+        final data = e.response?.data;
+        throw Exception(
+          data is Map && data['message'] is String
+              ? data['message'] as String
+              : 'Gagal menghapus trip. Coba lagi.',
+        );
+      }
     }
     final extras = await _readExtras();
     extras.remove(id);
@@ -149,11 +166,10 @@ class TripRepository {
     if (prefs.getString(_lastTripIdKey) == id) {
       await prefs.remove(_lastTripIdKey);
     }
-    return true;
   }
 
   /// F6: "Add to Itinerary" — tambah satu item ke itinerary tersimpan.
-  Future<bool> addItem({
+  Future<void> addItem({
     required String itineraryId,
     required int day,
     required String title,
@@ -171,9 +187,13 @@ class TripRepository {
         if (location != null) 'location': location,
         'kind': kind,
       });
-      return true;
-    } catch (_) {
-      return false;
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      throw Exception(
+        data is Map && data['message'] is String
+            ? data['message'] as String
+            : 'Gagal menambah item itinerary. Coba lagi.',
+      );
     }
   }
 

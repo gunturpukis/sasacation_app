@@ -5,26 +5,24 @@ import 'package:sasacation/data/model/task_model.dart';
 /// F10: repository travel tasks.
 class TaskRepository {
   Future<List<TaskModel>> getMyTasks({bool? upcoming}) async {
-    try {
-      final res = await ApiClient.get('/tasks/my', params: {
-        if (upcoming != null) 'upcoming': upcoming,
-      });
-      final raw = res.data['data'];
-      if (raw is! List) return [];
-      return raw
-          .whereType<Map>()
-          .map((e) {
-            try {
-              return TaskModel.fromJson(Map<String, dynamic>.from(e));
-            } catch (_) {
-              return null;
-            }
-          })
-          .whereType<TaskModel>()
-          .toList();
-    } catch (_) {
-      return [];
+    final res = await ApiClient.get('/tasks/my', params: {
+      if (upcoming != null) 'upcoming': upcoming,
+    });
+    final raw = res.data['data'];
+    if (raw is! List) {
+      throw const FormatException('Format data task tidak valid.');
     }
+    return raw
+        .whereType<Map>()
+        .map((e) {
+          try {
+            return TaskModel.fromJson(Map<String, dynamic>.from(e));
+          } catch (_) {
+            return null;
+          }
+        })
+        .whereType<TaskModel>()
+        .toList();
   }
 
   Future<Map<String, dynamic>> createTask({

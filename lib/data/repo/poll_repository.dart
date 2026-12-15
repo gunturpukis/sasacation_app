@@ -31,9 +31,16 @@ class PollRepository {
   Future<PollModel?> getPoll(String id) async {
     try {
       final res = await ApiClient.get('/polls/$id');
-      return _parse(res.data['data']);
-    } catch (_) {
-      return null;
+      final raw = res.data['data'];
+      if (raw == null) return null;
+      final poll = _parse(raw);
+      if (poll == null) {
+        throw const FormatException('Format data polling tidak valid.');
+      }
+      return poll;
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) return null;
+      rethrow;
     }
   }
 

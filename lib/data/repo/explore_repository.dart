@@ -46,7 +46,7 @@ class ExploreRepository {
       });
       final data = res.data['data'];
       if (data is! List) {
-        return const ExploreRepoResult.success(<ExploreItemModel>[]);
+        return const ExploreRepoResult.failure('Format data destinasi tidak valid.');
       }
       return ExploreRepoResult.success(
           data.map((e) => ExploreItemModel.fromJson(e)).toList());

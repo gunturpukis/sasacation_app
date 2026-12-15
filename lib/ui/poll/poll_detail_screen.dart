@@ -3,6 +3,7 @@ import 'package:sasacation/l10n/app_localizations.dart';
 import 'package:sasacation/core/apptheme.dart';
 import 'package:sasacation/data/model/poll_model.dart';
 import 'package:sasacation/data/repo/poll_repository.dart';
+import 'package:sasacation/ui/widget/sasa_state_views.dart';
 
 /// F7: detail voting grup + tombol "Vote now".
 /// Dibuka dari kartu "New Vote" di notifikasi (data.action poll_detail)
@@ -21,6 +22,7 @@ class _PollDetailScreenState extends State<PollDetailScreen> {
   PollModel? _poll;
   bool _loading = true;
   String? _votingOptionId;
+  String? _error;
 
   @override
   void initState() {
@@ -31,13 +33,22 @@ class _PollDetailScreenState extends State<PollDetailScreen> {
   Future<void> _load() async {
     setState(() {
       _loading = true;
+      _error = null;
     });
-    final poll = await _repo.getPoll(widget.pollId);
-    if (!mounted) return;
-    setState(() {
-      _poll = poll;
-      _loading = false;
-    });
+    try {
+      final poll = await _repo.getPoll(widget.pollId);
+      if (!mounted) return;
+      setState(() {
+        _poll = poll;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Gagal memuat polling. Periksa koneksi lalu coba lagi.';
+        _loading = false;
+      });
+    }
   }
 
   Future<void> _vote(String optionId) async {
@@ -70,25 +81,31 @@ class _PollDetailScreenState extends State<PollDetailScreen> {
       appBar: AppBar(title: Text(l10n.ait_pollTitle), centerTitle: true),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : _poll == null
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.how_to_vote_outlined,
-                          size: 56, color: AppTheme.outlineVariant),
-                      const SizedBox(height: 12),
-                      Text(l10n.ait_pollNotFound,
-                          style:
-                              Theme.of(context).textTheme.titleLarge),
-                      const SizedBox(height: 12),
-                      ElevatedButton(
-                        onPressed: _load,
-                        child: Text(l10n.common_retry),
-                      ),
-                    ],
-                  ),
+          : _error != null
+              ? SasaErrorStateView(
+                  title: 'Gagal memuat polling',
+                  message: _error,
+                  onRetry: _load,
                 )
+              : _poll == null
+                  ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.how_to_vote_outlined,
+                              size: 56, color: AppTheme.outlineVariant),
+                          const SizedBox(height: 12),
+                          Text(l10n.ait_pollNotFound,
+                              style:
+                                  Theme.of(context).textTheme.titleLarge),
+                          const SizedBox(height: 12),
+                          ElevatedButton(
+                            onPressed: _load,
+                            child: Text(l10n.common_retry),
+                          ),
+                        ],
+                      ),
+                    )
               : RefreshIndicator(
                   onRefresh: _load,
                   child: ListView(

@@ -66,16 +66,43 @@ class NotificationRepository {
   Future<Map<String, dynamic>> getNotifications() async {
     try {
       final res = await ApiClient.get('/notifications');
-      final list = (res.data['data'] as List)
-          .map((n) => NotificationModel.fromJson(n as Map<String, dynamic>))
+      final raw = res.data['data'];
+      if (raw is! List) {
+        return {
+          'success': false,
+          'message': 'Format data notifikasi tidak valid.',
+          'notifications': <NotificationModel>[],
+          'unreadCount': 0,
+        };
+      }
+      final list = raw
+          .whereType<Map>()
+          .map((n) =>
+              NotificationModel.fromJson(Map<String, dynamic>.from(n)))
           .toList();
       return {
         'success': true,
         'notifications': list,
         'unreadCount': res.data['unreadCount'] as int? ?? 0,
       };
-    } on DioException catch (_) {
-      return {'success': false, 'notifications': <NotificationModel>[], 'unreadCount': 0};
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      final msg = (data is Map && data['message'] is String)
+          ? data['message'] as String
+          : 'Gagal memuat notifikasi. Coba lagi.';
+      return {
+        'success': false,
+        'message': msg,
+        'notifications': <NotificationModel>[],
+        'unreadCount': 0,
+      };
+    } catch (_) {
+      return {
+        'success': false,
+        'message': 'Gagal memuat notifikasi. Coba lagi.',
+        'notifications': <NotificationModel>[],
+        'unreadCount': 0,
+      };
     }
   }
  

@@ -88,12 +88,25 @@ class BookingRepository {
   }
 
   // Detail booking
-  Future<BookingModel?> getBookingById(String id) async {
+  Future<BookingRepoResult<BookingModel?>> getBookingById(String id) async {
     try {
       final res = await ApiClient.get('/bookings/$id');
-      return BookingModel.fromJson(res.data['data']);
+      final raw = res.data['data'];
+      if (raw is! Map) {
+        return const BookingRepoResult.failure('Format data booking tidak valid.');
+      }
+      return BookingRepoResult.success(
+          BookingModel.fromJson(Map<String, dynamic>.from(raw)));
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) {
+        return const BookingRepoResult.success(null);
+      }
+      return BookingRepoResult.failure(
+        _message(e, 'Gagal memuat detail booking. Coba lagi.'),
+        isNetworkError: _isNetwork(e),
+      );
     } catch (_) {
-      return null;
+      return const BookingRepoResult.failure('Gagal memuat detail booking. Coba lagi.');
     }
   }
 
